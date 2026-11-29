@@ -1,11 +1,21 @@
+
+# ==========================================
+# LAMINA - GIT IGNORE
+# ==========================================
+
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
+# Python virtual environments
+.venv/
+venv/
+
 # Python cache
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Dependencies
 node_modules/

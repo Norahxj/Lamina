@@ -79,6 +79,48 @@ CREATE TABLE plant_traits (
 );
 
 
+-- PLANT TRAIT TRANSLATIONS
+CREATE TABLE plant_trait_translations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    trait_id INTEGER NOT NULL,
+    language_code VARCHAR(5) NOT NULL,
+    display_name VARCHAR(150) NOT NULL,
+
+    CONSTRAINT trait_translations_trait_fk
+        FOREIGN KEY (trait_id)
+        REFERENCES plant_traits(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT trait_translations_language_check
+        CHECK (language_code IN ('ar', 'en')),
+
+    CONSTRAINT trait_translations_unique
+        UNIQUE (trait_id, language_code)
+);
+
+
+-- PLANT TRAIT VALUE TRANSLATIONS
+CREATE TABLE plant_trait_value_translations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+
+    trait_id INTEGER NOT NULL,
+    value_code VARCHAR(150) NOT NULL,
+    language_code VARCHAR(5) NOT NULL,
+    display_name VARCHAR(150) NOT NULL,
+
+    CONSTRAINT trait_value_translations_trait_fk
+        FOREIGN KEY (trait_id)
+        REFERENCES plant_traits(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT trait_value_translations_language_check
+        CHECK (language_code IN ('ar', 'en')),
+
+    CONSTRAINT trait_value_translations_unique
+        UNIQUE (trait_id, value_code, language_code)
+);
+
+
 -- 6. PLANT TRAIT VALUES
 CREATE TABLE plant_trait_values (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -201,6 +243,29 @@ CREATE TABLE learning_contents (
 );
 
 
+-- 2. PLANT TRANSLATIONS
+CREATE TABLE plant_translations (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    plant_id UUID NOT NULL,
+    language_code VARCHAR(5) NOT NULL,
+    common_name VARCHAR(255) NOT NULL,
+    description TEXT,
+    native_habitat TEXT,
+    toxicity_information TEXT,
+    care_instructions TEXT,
+
+    CONSTRAINT plant_translations_plant_fk
+        FOREIGN KEY (plant_id)
+        REFERENCES plants(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT plant_translations_language_check
+        CHECK (language_code IN ('ar', 'en')),
+
+    CONSTRAINT plant_translations_unique
+        UNIQUE (plant_id, language_code)
+);
+
 -- ==========================================
 -- INDEXES
 -- ==========================================
@@ -217,6 +282,9 @@ CREATE INDEX idx_distributions_region
 CREATE INDEX idx_trait_values_search
     ON plant_trait_values(trait_id, trait_value);
 
+-- Improve searches by translated plant names
+CREATE INDEX idx_plant_translations_name
+    ON plant_translations(common_name);
 
 -- ==========================================
 -- END OF LAMINA DATABASE SCHEMA
