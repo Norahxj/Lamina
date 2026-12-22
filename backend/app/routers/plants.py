@@ -89,6 +89,81 @@ def get_plants(
         "plants": plants
     }
 
+@router.get("/search/by-traits")
+def search_plants_by_traits(
+    lang: Literal["ar", "en"] = "ar",
+    leaf_color: str | None = None,
+    flower_color: str | None = None,
+    leaf_shape: str | None = None,
+    plant_type: str | None = None
+):
+    filters = {
+        "leaf_color": leaf_color,
+        "flower_color": flower_color,
+        "leaf_shape": leaf_shape,
+        "plant_type": plant_type
+    }
+
+    query_sql = """
+        SELECT
+            p.id,
+            p.scientific_name,
+            p.family,
+            COALESCE(pt.common_name, p.common_name)
+                AS common_name
+        FROM plants p
+        LEFT JOIN plant_translations pt
+            ON pt.plant_id = p.id
+            AND pt.language_code = :lang
+        WHERE TRUE
+    """
+
+    parameters = {"lang": lang}
+    applied_filters = {}
+
+    for trait_name, value in filters.items():
+        if value is None:
+            continue
+
+        # Parameter names are generated from fixed,
+        # trusted Python field names.
+        parameter_name = f"value_{trait_name}"
+
+        query_sql += f"""
+            AND EXISTS (
+                SELECT 1
+                FROM plant_trait_values ptv
+                JOIN plant_traits t
+                    ON t.id = ptv.trait_id
+                WHERE ptv.plant_id = p.id
+                  AND t.trait_name = '{trait_name}'
+                  AND ptv.trait_value = :{parameter_name}
+            )
+        """
+
+        parameters[parameter_name] = value
+        applied_filters[trait_name] = value
+
+    query_sql += " ORDER BY p.scientific_name"
+
+    with engine.connect() as connection:
+        results = connection.execute(
+            text(query_sql),
+            parameters
+        )
+
+        plants = [
+            dict(row)
+            for row in results.mappings()
+        ]
+
+    return {
+        "language": lang,
+        "filters": applied_filters,
+        "count": len(plants),
+        "plants": plants
+    }
+
 @router.get("/{plant_id}/traits")
 def get_plant_traits(
     plant_id: UUID,
