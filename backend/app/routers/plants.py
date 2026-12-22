@@ -1,4 +1,6 @@
 
+from uuid import UUID
+from fastapi import HTTPException
 from typing import Literal
 
 from fastapi import APIRouter, Query
@@ -85,4 +87,81 @@ def get_plants(
         "language": lang,
         "count": len(plants),
         "plants": plants
+    }
+
+@router.get("/{plant_id}/traits")
+def get_plant_traits(
+    plant_id: UUID,
+    lang: Literal["ar", "en"] = Query(
+        default="ar",
+        description="Language for plant traits"
+    )
+):
+    with engine.connect() as connection:
+
+        plant = connection.execute(
+            text("""
+                SELECT scientific_name
+                FROM plants
+                WHERE id = CAST(:plant_id AS UUID)
+            """),
+            {"plant_id": str(plant_id)}
+        ).mappings().first()
+
+        if plant is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Plant not found"
+            )
+
+        query = text("""
+            SELECT
+                t.trait_name,
+                COALESCE(
+                    tt.display_name,
+                    t.trait_name
+                ) AS trait_label,
+                ptv.trait_value AS value_code,
+                COALESCE(
+                    tvt.display_name,
+                    ptv.trait_value
+                ) AS value_label
+            FROM plant_trait_values ptv
+
+            JOIN plant_traits t
+                ON ptv.trait_id = t.id
+
+            LEFT JOIN plant_trait_translations tt
+                ON t.id = tt.trait_id
+                AND tt.language_code = :lang
+
+            LEFT JOIN plant_trait_value_translations tvt
+                ON t.id = tvt.trait_id
+                AND ptv.trait_value = tvt.value_code
+                AND tvt.language_code = :lang
+
+            WHERE ptv.plant_id = CAST(:plant_id AS UUID)
+
+            ORDER BY t.id, ptv.trait_value
+        """)
+
+        results = connection.execute(
+            query,
+            {
+                "plant_id": str(plant_id),
+                "lang": lang
+            }
+        )
+
+        traits = [
+            dict(row)
+            for row in results.mappings()
+        ]
+
+    return {
+        "plant_id": str(plant_id),
+        "scientific_name": plant["scientific_name"],
+        "language": lang,
+        "count": len(traits),
+        "traits": traits
     }
