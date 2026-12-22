@@ -1,0 +1,126 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:lamina/catalog.dart';
+import 'package:lamina/components.dart';
+import 'package:lamina/main.dart';
+
+void main() {
+  test('catalog uses language, decodes UTF-8 and limits preview', () async {
+    final catalog = Catalog(
+      MockClient((request) async {
+        expect(request.url.path, '/plants/');
+        expect(request.url.queryParameters, {'lang': 'ar'});
+        return http.Response.bytes(
+          utf8.encode(
+            jsonEncode({
+              'plants': [
+                {'scientific_name': 'A', 'common_name': 'اختبار'},
+                {'scientific_name': 'B'},
+                {'scientific_name': 'C'},
+              ],
+            }),
+          ),
+          200,
+        );
+      }),
+    );
+    final rows = await catalog.preview('ar');
+    expect(rows.map((p) => p.commonName), ['اختبار', null]);
+  });
+
+  for (final width in [320.0, 390.0, 1200.0]) {
+    testWidgets('localized preview and direction at $width', (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 900);
+      addTearDown(tester.view.reset);
+      final languages = <String>[];
+      await tester.pumpWidget(
+        Lamina(
+          load: (lang) async {
+            languages.add(lang);
+            return [
+              Plant('A', lang == 'ar' ? 'اختبار' : 'Test'),
+              const Plant('B', null),
+            ];
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      TextDirection direction() =>
+          Directionality.of(tester.element(find.byType(PlantSearch)));
+      expect(direction(), TextDirection.rtl);
+      expect(find.byType(PlantCard), findsNWidgets(2));
+      expect(find.text('اختبار'), findsOneWidget);
+      expect(find.text('قريبًا'), findsOneWidget);
+      await tester.tap(find.byTooltip('English'));
+      await tester.pumpAndSettle();
+      expect(direction(), TextDirection.ltr);
+      expect(find.text('Test'), findsOneWidget);
+      expect(languages, ['ar', 'en']);
+      await tester.tap(find.byTooltip('العربية'));
+      await tester.pumpAndSettle();
+      expect(direction(), TextDirection.rtl);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('large text on a narrow screen', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 720);
+    tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(Lamina(load: (_) async => []));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('English'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('navigation and Home shortcuts show planned states', (
+    tester,
+  ) async {
+    await tester.pumpWidget(Lamina(load: (_) async => []));
+    await tester.pumpAndSettle();
+    for (final label in [
+      'ابحث عن نبات باسمه…',
+      'البحث بالخصائص',
+      'نباتات السعودية',
+      'عرض الكل',
+      'اكتشف المزيد',
+      'استكشف',
+      'الخصائص',
+      'تعلّم',
+    ]) {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.pumpAndSettle();
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      expect(find.text('قريبًا'), findsOneWidget);
+      await tester.tap(find.text('العودة للرئيسية'));
+      await tester.pumpAndSettle();
+      expect(find.byType(PlantSearch), findsOneWidget);
+    }
+  });
+
+  testWidgets('loading, failure, retry and empty catalog', (tester) async {
+    final request = Completer<List<Plant>>();
+    var calls = 0;
+    await tester.pumpWidget(
+      Lamina(load: (_) => calls++ == 0 ? request.future : Future.value([])),
+    );
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    request.completeError(Exception('offline'));
+    await tester.pumpAndSettle();
+    expect(find.text('تعذّر تحميل النباتات'), findsOneWidget);
+    await tester.tap(find.text('إعادة المحاولة'));
+    await tester.pumpAndSettle();
+    expect(find.text('لا تتوفر نباتات حاليًا'), findsOneWidget);
+  });
+}

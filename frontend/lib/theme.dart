@@ -1,0 +1,56 @@
+import 'package:flutter/material.dart';
+
+abstract final class Palette {
+  static const green = Color(0xff35765B);
+  static const yellow = Color(0xffF4C430);
+  static const sage = Color(0xffDCE9DD);
+  static const butter = Color(0xffF8EAB8);
+  static const ivory = Color(0xffF8F9F4);
+  static const ink = Color(0xff24352E);
+  static const muted = Color(0xff53685C);
+  static const ochre = Color(0xff70561D);
+  static const white = Colors.white;
+}
+
+abstract final class Space {
+  static const xs = 4.0, sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, xxl = 32.0;
+  static const radius = 18.0, maxWidth = 720.0;
+}
+
+ThemeData laminaTheme(bool arabic) {
+  final theme = ThemeData(
+    useMaterial3: true,
+    fontFamily: arabic ? 'Plex' : 'Inter',
+    fontFamilyFallback: [arabic ? 'Inter' : 'Plex'],
+    colorScheme: ColorScheme.fromSeed(seedColor: Palette.green).copyWith(
+      primary: Palette.green,
+      surface: Palette.white,
+      onSurface: Palette.ink,
+      secondaryContainer: Palette.butter,
+    ),
+    scaffoldBackgroundColor: Palette.ivory,
+  );
+  TextStyle style(
+    double size, {
+    bool bold = false,
+    Color color = Palette.ink,
+  }) => TextStyle(
+    fontSize: size,
+    height: 1.45,
+    color: color,
+    letterSpacing: 0,
+    fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
+  );
+  return theme.copyWith(
+    textTheme: theme.textTheme.merge(
+      TextTheme(
+        headlineSmall: style(arabic ? 23 : 22, bold: true),
+        titleLarge: style(19, bold: true),
+        titleMedium: style(16, bold: true),
+        bodyLarge: style(16, color: Palette.muted),
+        bodyMedium: style(14, color: Palette.muted),
+        bodySmall: style(12, color: Palette.muted),
+      ),
+    ),
+  );
+}
