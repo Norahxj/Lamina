@@ -15,19 +15,7 @@ router = APIRouter(
 )
 
 
-@router.get("/")
-def get_plants(
-    lang: Literal["ar", "en"] = Query(
-        default="ar",
-        description="Language for plant information"
-    ),
-    search: str | None = Query(
-        default=None,
-        min_length=1,
-        description="Search by scientific or common name"
-    )
-):
-    query_sql = """
+PLANT_SELECT = """
         SELECT
             p.id,
             p.scientific_name,
@@ -52,6 +40,19 @@ def get_plants(
             AND pt.language_code = :lang
     """
 
+@router.get("/")
+def get_plants(
+    lang: Literal["ar", "en"] = Query(
+        default="ar",
+        description="Language for plant information"
+    ),
+    search: str | None = Query(
+        default=None,
+        min_length=1,
+        description="Search by scientific or common name"
+    )
+):
+    query_sql = PLANT_SELECT
     parameters = {"lang": lang}
 
     if search is not None:
@@ -164,6 +165,37 @@ def search_plants_by_traits(
         "plants": plants
     }
 
+@router.get("/traits/options")
+def get_trait_options(lang: Literal["ar", "en"] = "ar"):
+    query = text("""
+        SELECT DISTINCT t.id, t.trait_name,
+            COALESCE(tt.display_name, t.trait_name) AS trait_label,
+            v.trait_value AS value_code,
+            COALESCE(vt.display_name, v.trait_value) AS value_label
+        FROM plant_trait_values v
+        JOIN plant_traits t ON t.id = v.trait_id
+        LEFT JOIN plant_trait_translations tt
+            ON tt.trait_id = t.id AND tt.language_code = :lang
+        LEFT JOIN plant_trait_value_translations vt
+            ON vt.trait_id = t.id AND vt.value_code = v.trait_value
+            AND vt.language_code = :lang
+        ORDER BY t.id, value_code
+    """)
+    groups = {}
+    with engine.connect() as connection:
+        for row in connection.execute(query, {"lang": lang}).mappings():
+            group = groups.setdefault(row["trait_name"], {
+                "trait_name": row["trait_name"],
+                "trait_label": row["trait_label"],
+                "values": [],
+            })
+            group["values"].append({
+                "value_code": row["value_code"],
+                "value_label": row["value_label"],
+            })
+    return {"language": lang, "count": len(groups), "traits": list(groups.values())}
+
+
 @router.get("/{plant_id}/traits")
 def get_plant_traits(
     plant_id: UUID,
@@ -239,4 +271,41 @@ def get_plant_traits(
         "language": lang,
         "count": len(traits),
         "traits": traits
+    }
+
+
+@router.get("/{plant_id}")
+def get_plant(plant_id: UUID, lang: Literal["ar", "en"] = "ar"):
+    params = {"plant_id": str(plant_id), "lang": lang}
+    with engine.connect() as connection:
+        plant = connection.execute(
+            text(PLANT_SELECT + " WHERE p.id = CAST(:plant_id AS UUID)"),
+            params,
+        ).mappings().first()
+        if plant is None:
+            raise HTTPException(status_code=404, detail="Plant not found")
+
+        images = connection.execute(text("""
+            SELECT id, image_url, image_type, attribution
+            FROM plant_images
+            WHERE plant_id = CAST(:plant_id AS UUID)
+            ORDER BY id
+        """), params).mappings().all()
+        distributions = connection.execute(text("""
+            SELECT d.region_id,
+                CASE WHEN :lang = 'ar' THEN r.name_ar ELSE r.name_en END AS region_name,
+                d.occurrence_status, d.source, d.last_verified
+            FROM plant_distributions d
+            JOIN regions r ON r.id = d.region_id
+            WHERE d.plant_id = CAST(:plant_id AS UUID)
+            ORDER BY d.region_id
+        """), params).mappings().all()
+
+    return {
+        "language": lang,
+        "plant": {
+            **plant,
+            "images": [dict(row) for row in images],
+            "distributions": [dict(row) for row in distributions],
+        },
     }
