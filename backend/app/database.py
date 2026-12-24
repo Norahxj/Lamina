@@ -1,45 +1,45 @@
-
 import os
 from pathlib import Path
 
 from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
-from sqlalchemy.engine import URL
+from sqlalchemy.exc import SQLAlchemyError
 
-# Load environment variables from backend/.env
-BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+if __package__:
+    from .config import production_mode, settings_from_env
+else:  # Also support the existing python app/database.py diagnostic.
+    from config import production_mode, settings_from_env
 
-# Build the PostgreSQL connection URL
-database_url = URL.create(
-    drivername="postgresql+psycopg",
-    username=os.environ["DB_USER"],
-    password=os.environ["DB_PASSWORD"],
-    host=os.getenv("DB_HOST", "localhost"),
-    port=int(os.getenv("DB_PORT", "5432")),
-    database=os.environ["DB_NAME"],
-)
+# Hosted deployments must set LAMINA_ENV in the process before startup.
+if not production_mode(os.environ):
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env")
+    # Preserve the original local startup requirements. Missing keys must
+    # never redirect a connection to implicit libpq user or database defaults.
+    for key in ("DB_USER", "DB_PASSWORD", "DB_NAME"):
+        if key not in os.environ:
+            raise ValueError(f"Missing database setting: {key}")
 
-# Create the database engine
+settings = settings_from_env(os.environ)
+timeouts = {}
+if settings.production:
+    timeouts = {"pool_timeout": 2, "connect_args": {"connect_timeout": 3}}
+
 engine = create_engine(
-    database_url,
+    settings.database_url,
     pool_pre_ping=True,
+    hide_parameters=True,
+    **timeouts,
 )
 
 
 def test_connection():
-    with engine.connect() as connection:
-        database_name = connection.execute(
-            text("SELECT current_database()")
-        ).scalar_one()
-
-        plant_count = connection.execute(
-            text("SELECT COUNT(*) FROM plants")
-        ).scalar_one()
-
-        print("Database connection successful!")
-        print(f"Connected database: {database_name}")
-        print(f"Plants in database: {plant_count}")
+    """Local diagnostic. Do not print connection details or exception text."""
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1 FROM plants LIMIT 1"))
+    except (SQLAlchemyError, OSError):
+        raise SystemExit("Database connection failed") from None
+    print("Database connection successful!")
 
 
 if __name__ == "__main__":

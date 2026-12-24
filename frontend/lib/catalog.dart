@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
+import 'api_config.dart';
 
 typedef Json = Map<String, dynamic>;
 typedef PlantList = ({int count, List<Plant> plants});
@@ -70,10 +71,7 @@ class PlantNotFound implements Exception {}
 class Catalog {
   Catalog(this.client);
   final http.Client client;
-  static const base = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:8001',
-  );
+  static const base = apiBaseUrl;
   static const supported = {
     'leaf_color',
     'flower_color',

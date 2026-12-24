@@ -1,14 +1,16 @@
 """Exercise the API with synthetic rows and no import of the real database module."""
 
 import sys
-from pathlib import Path
 from types import ModuleType
 from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.pool import StaticPool
+
+from app.config import settings_from_env
 
 
 SIDR = "00000000-0000-0000-0000-000000000001"
@@ -54,14 +56,55 @@ def client():
 
     database = ModuleType("app.database")
     database.engine = engine
-    with pytest.MonkeyPatch.context() as config, patch.dict(sys.modules, {"app.database": database}):
-        config.syspath_prepend(str(Path(__file__).resolve().parents[1]))
-        config.setenv("LAMINA_CORS_ORIGINS", ORIGIN + ", http://127.0.0.1:5173")
+    with patch.dict(sys.modules, {"app.database": database}):
+        database.settings = settings_from_env({
+            "LAMINA_CORS_ORIGINS": ORIGIN + ", http://127.0.0.1:5173",
+        })
         from app.main import app
 
         with TestClient(app) as session:
             yield session
     engine.dispose()
+
+
+def test_ready(client):
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ready"}
+
+
+@pytest.mark.parametrize("failure", [
+    OperationalError(None, None, Exception("private diagnostics")),
+    TimeoutError("private diagnostics"),
+])
+def test_health_independent_of_database(client, failure):
+    engine = sys.modules["app.database"].engine
+    with patch.object(engine, "connect", side_effect=failure) as connect:
+        assert client.get("/health").json() == {"status": "healthy"}
+        connect.assert_not_called()
+        response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json() == {"status": "unavailable"}
+
+
+@pytest.mark.parametrize("table, replacement, status", [
+    ("plants", "plants WHERE 0", 503),
+    ("plant_images", "missing_images", 503),
+    ("plant_images", "plant_images WHERE 0", 200),
+])
+def test_ready_catalog_requirements(client, table, replacement, status):
+    engine = sys.modules["app.database"].engine
+
+    def adjust_fixture(conn, cursor, statement, parameters, context, executemany):
+        return statement.replace(f"FROM {table}", f"FROM {replacement}"), parameters
+
+    event.listen(engine, "before_cursor_execute", adjust_fixture, retval=True)
+    try:
+        response = client.get("/ready")
+    finally:
+        event.remove(engine, "before_cursor_execute", adjust_fixture)
+    assert response.status_code == status
+    assert response.json() == {"status": "ready" if status == 200 else "unavailable"}
 
 
 @pytest.mark.parametrize("query,lang,name,region,description", [

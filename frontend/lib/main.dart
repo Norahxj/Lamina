@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'api_config.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'details.dart';
@@ -8,7 +10,11 @@ import 'home.dart';
 import 'l10n/generated/strings.dart';
 import 'theme.dart';
 
-void main() => runApp(const Lamina());
+void main() {
+  // A raw release build may bypass the pre-build tool. Fail before any request.
+  if (kReleaseMode) requireProductionApiBase(apiBaseUrl);
+  runApp(const Lamina());
+}
 
 class Lamina extends StatefulWidget {
   const Lamina({super.key, this.load, this.catalog});

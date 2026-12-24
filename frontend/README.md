@@ -2,7 +2,10 @@
 
 Arabic-first Flutter catalog with English switching. Tested with Flutter 3.44.4 and Dart 3.12.2.
 
-From the repository root in Git Bash, run
+## Local development
+
+Start the [FastAPI backend](../backend/README.md#local-flutter-web-development)
+on port 8001. From the repository root in Git Bash, run
 
 ```bash
 cd frontend
@@ -10,9 +13,47 @@ flutter pub get
 flutter run -d chrome --web-hostname localhost --web-port 5173 --dart-define=API_BASE_URL=http://127.0.0.1:8001
 ```
 
-The default API base URL is `http://127.0.0.1:8001`. To use a different server, change the `API_BASE_URL` value and restart Flutter. Home requests `GET /plants/?lang=ar` or `GET /plants/?lang=en` and reads the `language`, `count` and `plants` fields.
+The development build defaults to `http://127.0.0.1:8001`. To use a different server, change the `--dart-define` value and restart Flutter. Home requests `GET /plants/?lang=ar` or `GET /plants/?lang=en` and reads the `language`, `count` and `plants` fields.
 
 Use `http://localhost:5173` for Flutter Web to match the API’s allowed browser origin. If the API is unreachable, Home displays a retry button.
+
+## Production web build
+
+Run from `frontend/`. Replace the example with the public HTTPS API base.
+Everything compiled into Flutter is public. Keep all database settings, keys
+and private tokens on the backend.
+
+**Git Bash or Linux**
+
+```bash
+flutter pub get
+API_BASE_URL='https://api.example.org' dart tool/build_web.dart
+```
+
+**PowerShell**
+
+```powershell
+flutter pub get
+$env:API_BASE_URL = 'https://api.example.org'
+dart tool/build_web.dart
+```
+
+Use `tool/build_web.dart` for every release. It checks the URL before calling
+`flutter build web --release --no-pub --no-web-resources-cdn` with the validated
+`--dart-define=API_BASE_URL`. A missing or invalid value exits with code 64.
+Only use `build/web/` after a successful command. A failed check can leave a
+previous build in place.
+
+- Supply a non-local HTTPS DNS name with an optional port and path prefix.
+  The app appends `/plants/`. Omit that suffix from the base.
+- Localhost, IP literals, credentials, query strings, fragments and malformed
+  URLs are rejected. Validation checks syntax without contacting the server.
+- Running Flutter's build command directly bypasses the pre-build check.
+  Release startup validates the compiled URL again before making any requests.
+  There is no local fallback in release mode. Rebuild to change the URL.
+- Add the exact HTTPS origin serving the frontend to the backend's
+  `LAMINA_CORS_ORIGINS`. Verify the API's `/ready` and a browser catalog request
+  before sharing a build.
 
 ## Discovery
 
@@ -24,6 +65,6 @@ Current catalog entries are unverified demo data. Regional records do not establ
 
 List responses contain no photos. Cards use a sage leaf placeholder. Details use the first API image when available and fall back to the leaf if it fails to load.
 
-Run `flutter analyze`, `flutter test` and `flutter build web` from this directory. Flutter generates localizations from the ARB files. Run `flutter gen-l10n` after editing them if necessary.
+Run `flutter analyze` and `flutter test` from this directory before the validated build. Flutter generates localizations from the ARB files. Run `flutter gen-l10n` after editing them if necessary.
 
 [IBM Plex Sans Arabic](https://github.com/google/fonts/tree/main/ofl/ibmplexsansarabic) and [Inter](https://github.com/google/fonts/tree/main/ofl/inter) are bundled with their SIL Open Font Licenses in `assets/fonts/`.
