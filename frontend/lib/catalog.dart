@@ -12,7 +12,7 @@ class Catalog {
   final http.Client client;
   static const base = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://127.0.0.1:8000',
+    defaultValue: 'http://127.0.0.1:8001',
   );
 
   Future<List<Plant>> preview(String language) async {
@@ -24,7 +24,11 @@ class Catalog {
       throw http.ClientException('Catalog unavailable', uri);
     }
     final body = jsonDecode(utf8.decode(response.bodyBytes));
-    if (body case {'plants': List rows}) {
+    if (body case {
+      'language': String locale,
+      'count': int count,
+      'plants': List rows,
+    } when locale == language && count == rows.length) {
       return [
         for (final row in rows.take(2))
           if (row case {
@@ -33,6 +37,6 @@ class Catalog {
             Plant(name, row['common_name'] as String?),
       ];
     }
-    throw const FormatException('Expected plant list');
+    throw const FormatException('Invalid catalog response');
   }
 }

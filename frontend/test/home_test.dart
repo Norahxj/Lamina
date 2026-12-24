@@ -12,11 +12,14 @@ void main() {
   test('catalog uses language, decodes UTF-8 and limits preview', () async {
     final catalog = Catalog(
       MockClient((request) async {
+        expect(request.method, 'GET');
         expect(request.url.path, '/plants/');
         expect(request.url.queryParameters, {'lang': 'ar'});
         return http.Response.bytes(
           utf8.encode(
             jsonEncode({
+              'language': 'ar',
+              'count': 3,
               'plants': [
                 {'scientific_name': 'A', 'common_name': 'اختبار'},
                 {'scientific_name': 'B'},
@@ -29,7 +32,28 @@ void main() {
       }),
     );
     final rows = await catalog.preview('ar');
+    expect(rows.map((p) => p.scientificName), ['A', 'B']);
     expect(rows.map((p) => p.commonName), ['اختبار', null]);
+  });
+
+  test('empty English catalog returns an empty preview', () async {
+    final catalog = Catalog(
+      MockClient((request) async {
+        expect(request.url.queryParameters, {'lang': 'en'});
+        return http.Response('{"language":"en","count":0,"plants":[]}', 200);
+      }),
+    );
+    expect(await catalog.preview('en'), isEmpty);
+  });
+
+  test('inconsistent catalog is an error, not an empty preview', () async {
+    final catalog = Catalog(
+      MockClient(
+        (_) async =>
+            http.Response('{"language":"ar","count":1,"plants":[]}', 200),
+      ),
+    );
+    await expectLater(catalog.preview('ar'), throwsFormatException);
   });
 
   for (final width in [320.0, 390.0, 1200.0]) {
