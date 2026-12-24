@@ -167,6 +167,80 @@ def test_name_search(client, term):
     assert result["plants"][0]["common_name"] == "سدر"
 
 
+def test_development_docs(client):
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert client.get(path).status_code == 200
+
+
+@pytest.mark.parametrize("field,limit", [
+    ("search", 255), ("leaf_color", 150), ("flower_color", 150),
+    ("leaf_shape", 150), ("plant_type", 150),
+])
+def test_text_limits(client, field, limit):
+    path = "/plants/" if field == "search" else "/plants/search/by-traits"
+    value = "س" * limit
+    response = client.get(path, params={field: value})
+    assert response.status_code == 200
+    assert response.json()["count"] == 0
+    with patch.object(sys.modules["app.database"].engine, "connect") as connect:
+        for invalid in (value + "س", "", "   ", "abc\x00def", "a\nb"):
+            response = client.get(path, params={field: invalid})
+            assert response.status_code == 422
+            error = response.json()["detail"][0]
+            assert error["loc"] == ["query", field]
+            assert "input" not in error and "ctx" not in error
+            assert value not in response.text
+        connect.assert_not_called()
+
+
+@pytest.mark.parametrize("query,status", [
+    ("search=a&search=b", 400),
+    ("lang=en&lang=ar", 400),
+    ("search=%GG", 400),
+    ("search=%FF", 422),
+    ("search=" + "x" * 8192, 414),
+    ("&".join(f"key{i}=x" for i in range(17)), 400),
+])
+def test_bad_query_rejected_before_database(client, query, status):
+    with patch.object(sys.modules["app.database"].engine, "connect") as connect:
+        response = client.get("/plants/?" + query, headers={"Origin": ORIGIN})
+        connect.assert_not_called()
+    assert response.status_code == status
+    assert response.headers["access-control-allow-origin"] == ORIGIN
+    assert len(response.content) < 300
+
+
+def test_safe_local_diagnostics(client, caplog):
+    failure = OperationalError("SELECT private_sql", None, Exception("private failure"))
+    with patch.object(sys.modules["app.database"].engine, "connect", side_effect=failure):
+        response = client.get("/plants/?search=private_term")
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Catalog unavailable"}
+    assert "OperationalError" in caplog.text
+    assert "private" not in caplog.text
+
+
+def test_query_values_remain_bound(client):
+    engine = sys.modules["app.database"].engine
+    captured = []
+
+    def capture(conn, cursor, statement, parameters, context, executemany):
+        captured.append((statement, parameters))
+
+    event.listen(engine, "before_cursor_execute", capture)
+    try:
+        value = "O'Brien"
+        assert client.get("/plants/", params={"search": value}).status_code == 200
+        response = client.get("/plants/search/by-traits", params={"plant_type": value})
+        assert response.json()["filters"] == {"plant_type": value}
+    finally:
+        event.remove(engine, "before_cursor_execute", capture)
+    assert len(captured) == 2
+    for statement, parameters in captured:
+        assert value not in statement
+        assert any(value in param for param in parameters)
+
+
 def test_combined_filters(client):
     filters = {"leaf_color": "green", "plant_type": "tree"}
     path = "/plants/search/by-traits"
@@ -183,3 +257,6 @@ def test_cors(client):
     assert response.headers["access-control-allow-origin"] == ORIGIN
     response = client.get("/plants/", headers={"Origin": "https://example.org"})
     assert "access-control-allow-origin" not in response.headers
+    headers["Access-Control-Request-Method"] = "POST"
+    assert client.options("/plants/", headers=headers).status_code == 400
+    assert client.post("/plants/").status_code == 405

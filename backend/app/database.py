@@ -22,7 +22,11 @@ if not production_mode(os.environ):
 settings = settings_from_env(os.environ)
 timeouts = {}
 if settings.production:
-    timeouts = {"pool_timeout": 2, "connect_args": {"connect_timeout": 3}}
+    # Bound queries and lock waits on API connections only.
+    timeouts = {
+        "pool_timeout": 2,
+        "connect_args": {"connect_timeout": 3, "options": "-c statement_timeout=5000"},
+    }
 
 engine = create_engine(
     settings.database_url,

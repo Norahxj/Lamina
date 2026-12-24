@@ -11,6 +11,7 @@ from sqlalchemy.engine import URL
 @dataclass(frozen=True)
 class Settings:
     production: bool
+    docs_enabled: bool
     origins: tuple[str, ...]
     database_url: URL = field(repr=False)
 
@@ -62,6 +63,10 @@ def _production_origin(origin: str) -> str:
 
 def settings_from_env(env: Mapping[str, str]) -> Settings:
     production = production_mode(env)
+    docs = env.get("LAMINA_ENABLE_DOCS", "false" if production else "true").strip().lower()
+    if docs not in {"true", "false"}:
+        raise ValueError("LAMINA_ENABLE_DOCS must be true or false")
+
     origins = tuple(s.strip() for s in env.get("LAMINA_CORS_ORIGINS", "").split(","))
     if production:
         required = ("DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME")
@@ -96,4 +101,6 @@ def settings_from_env(env: Mapping[str, str]) -> Settings:
         database=env.get("DB_NAME"),
         query=query,
     )
-    return Settings(production, origins, url)
+    return Settings(
+        production=production, docs_enabled=docs == "true", origins=origins, database_url=url
+    )

@@ -1,9 +1,9 @@
-
+import re
+from typing import Annotated, Literal
 from uuid import UUID
-from fastapi import HTTPException
-from typing import Literal
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
+from pydantic import AfterValidator
 from sqlalchemy import text
 
 from app.database import engine
@@ -13,6 +13,25 @@ router = APIRouter(
     prefix="/plants",
     tags=["Plants"]
 )
+
+
+def _validate_text(value: str | None) -> str | None:
+    if value is not None and (
+        not value.strip() or re.search(r"[\x00-\x1f\x7f-\x9f\ufffd]", value)
+    ):
+        raise ValueError("Expected nonblank text without control characters")
+    return value
+
+
+# Match the schema limits without restricting Arabic or scientific names.
+SearchTerm = Annotated[
+    str | None,
+    Query(min_length=1, max_length=255, description="Search by scientific or common name"),
+    AfterValidator(_validate_text),
+]
+TraitValue = Annotated[
+    str | None, Query(min_length=1, max_length=150), AfterValidator(_validate_text),
+]
 
 
 PLANT_SELECT = """
@@ -46,11 +65,7 @@ def get_plants(
         default="ar",
         description="Language for plant information"
     ),
-    search: str | None = Query(
-        default=None,
-        min_length=1,
-        description="Search by scientific or common name"
-    )
+    search: SearchTerm = None,
 ):
     query_sql = PLANT_SELECT
     parameters = {"lang": lang}
@@ -93,10 +108,10 @@ def get_plants(
 @router.get("/search/by-traits")
 def search_plants_by_traits(
     lang: Literal["ar", "en"] = "ar",
-    leaf_color: str | None = None,
-    flower_color: str | None = None,
-    leaf_shape: str | None = None,
-    plant_type: str | None = None
+    leaf_color: TraitValue = None,
+    flower_color: TraitValue = None,
+    leaf_shape: TraitValue = None,
+    plant_type: TraitValue = None,
 ):
     filters = {
         "leaf_color": leaf_color,
@@ -137,11 +152,12 @@ def search_plants_by_traits(
                 JOIN plant_traits t
                     ON t.id = ptv.trait_id
                 WHERE ptv.plant_id = p.id
-                  AND t.trait_name = '{trait_name}'
+                  AND t.trait_name = :name_{trait_name}
                   AND ptv.trait_value = :{parameter_name}
             )
         """
 
+        parameters[f"name_{trait_name}"] = trait_name
         parameters[parameter_name] = value
         applied_filters[trait_name] = value
 

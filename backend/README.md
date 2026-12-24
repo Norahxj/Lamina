@@ -14,7 +14,7 @@ your existing local PostgreSQL settings and start the API with reload enabled.
 python -m pip install -r requirements-dev.txt
 $env:LAMINA_ENV = 'development'
 $env:LAMINA_CORS_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001 --no-access-log
 ```
 
 Development is the default when `LAMINA_ENV` is unset. It loads local
@@ -33,6 +33,7 @@ logs and Flutter builds.
 | Variable | Production setting |
 | --- | --- |
 | `LAMINA_ENV` | Set to `production` to skip local dotenv loading and enforce startup checks. Unknown modes fail startup. |
+| `LAMINA_ENABLE_DOCS` | Optional. Defaults to `false` in production and `true` in development. Only `true` and `false` are accepted, case-insensitively. |
 | `DB_HOST`, `DB_PORT` | Required single PostgreSQL hostname or IP address and a port from 1 to 65535. Socket paths and connection URLs are rejected. |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Required individual PostgreSQL settings. Use a role with read access to the catalog. |
 | `LAMINA_CORS_ORIGINS` | Required comma-separated list of exact HTTPS frontend origins with DNS names and optional ports. No wildcards, IP literals, localhost, paths or trailing slashes. Only GET is allowed across origins. |
@@ -59,7 +60,61 @@ On a host that provides `PORT` and terminates HTTPS, use this start command.
 python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-access-log
 ```
 
-These commands assume an existing catalog. They do not create or seed a database.
+These commands assume an [existing catalog](../database/README.md). They do not create or seed a database.
+
+## Public beta safeguards
+
+### API documentation
+
+Development serves `/docs`, `/redoc` and `/openapi.json`. Production returns
+404 for these routes and the Swagger OAuth redirect. Only set
+`LAMINA_ENABLE_DOCS=true` if publishing the API schema is intentional.
+Restart after configuration changes. The catalog remains publicly readable
+regardless of this setting.
+
+### Request limits and errors
+
+| Input | Limit | Rejection |
+| --- | --- | --- |
+| `search` | 1–255 Unicode characters when present | 422 |
+| Each of `leaf_color`, `flower_color`, `leaf_shape`, `plant_type` | 1–150 Unicode characters when present | 422 |
+| Encoded query string | 8,192 bytes | 414 |
+| Query parameters | Up to 16 fields, each key once, valid percent escapes | 400 |
+
+Omit unused filters. Blank values, control characters and invalid UTF-8
+replacement characters in search or trait values are rejected before a
+catalog query. Field validation errors retain the location and constraint
+without returning the supplied input. Catalog database failures return a
+generic 503. Other unexpected handler failures return a generic 500.
+
+Production waits up to 2 seconds for a pooled connection, uses a 3-second
+connection timeout and sets a 5-second [PostgreSQL statement timeout](https://www.postgresql.org/docs/current/runtime-config-client.html#GUC-STATEMENT-TIMEOUT)
+on API connections. Confirm the database endpoint accepts the startup
+`options` parameter. These are individual limits. A detail request runs
+multiple queries. The small demo catalog still returns complete results,
+and substring searches can scan rows. Review pagination and search indexes
+before increasing catalog size.
+
+### Hosting checklist
+
+- Terminate HTTPS at the trusted edge, redirect or reject plain HTTP there,
+  restrict direct access to the backend and trust forwarded headers only from
+  known proxies. Permit GET and CORS OPTIONS preflights. Check the exact
+  frontend origin. CORS provides neither authentication nor rate limiting.
+- Configure a shared [request rate limit](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
+  at the gateway or reverse proxy. A starting policy for the beta is 60
+  catalog requests per minute per trusted client IP with a short burst of 10.
+  Tune against browser traffic and shared networks. Return 429 with
+  `Retry-After`. Apply a separate policy to readiness probes. Per-process
+  counters cannot coordinate across workers or restarts.
+- Set request-line, header, body, connection and upstream time limits at the
+  edge. The API expects no request bodies. Monitor 429, 5xx, query latency
+  and pool saturation. Use a read-only database role and verify database TLS.
+- Keep `--no-access-log` in the server command. Production disables Uvicorn's
+  access logger and records the HTTP status on unexpected request failures.
+  Local diagnostics add the route template and exception class. Keep raw
+  URLs, search terms, SQL parameters, credentials and tracebacks out of
+  proxy, database, tracing and error-reporting logs too.
 
 ## Health checks
 
@@ -108,7 +163,8 @@ Both arrays are empty when no corresponding rows exist.
 
 ## Tests
 
-Install `requirements-dev.txt` and run `python -m pytest -q`. Configuration
+Install `requirements-dev.txt` and run `python -m pip check` and
+`python -m pytest -q`. Configuration
 tests use synthetic settings and a mocked engine. Catalog and readiness tests
 use in-memory SQLite fixtures with adapted UUID casts and `ILIKE`. The suite
 does not require a live PostgreSQL database.
