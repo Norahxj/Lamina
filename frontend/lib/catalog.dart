@@ -1,11 +1,56 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
+typedef Json = Map<String, dynamic>;
+typedef PlantList = ({int count, List<Plant> plants});
+typedef TraitOption = ({String code, String label, Map<String, String> values});
+typedef Trait = ({String label, String value});
+
+String? _text(Object? value) =>
+    value is String && value.trim().isNotEmpty ? value.trim() : null;
+
 class Plant {
-  const Plant(this.scientificName, this.commonName);
-  final String scientificName;
+  const Plant(this.scientificName, this.commonName, {required this.id});
+  final String id, scientificName;
   final String? commonName;
+
+  factory Plant.fromJson(Json row) {
+    final id = _text(row['id']);
+    final name = _text(row['scientific_name']);
+    if (id == null || name == null) {
+      throw const FormatException('Invalid plant');
+    }
+    return Plant(name, _text(row['common_name']), id: id);
+  }
 }
+
+class PlantDetails {
+  PlantDetails.fromJson(Json row)
+    : plant = Plant.fromJson(row),
+      family = _text(row['family']),
+      description = _text(row['description']),
+      habitat = _text(row['native_habitat']),
+      care = _text(row['care_instructions']),
+      toxicity = _text(row['toxicity_information']),
+      regions = [
+        for (final region in (row['distributions'] as List? ?? const []))
+          if (_text(region['region_name']) case final String name) name,
+      ],
+      images = [
+        for (final image in (row['images'] as List? ?? const []))
+          if (_text(image['image_url']) case final String url)
+            (
+              url: Uri.parse(Catalog.base).resolve(url).toString(),
+              credit: _text(image['attribution']),
+            ),
+      ];
+  final Plant plant;
+  final String? family, description, habitat, care, toxicity;
+  final List<String> regions;
+  final List<({String url, String? credit})> images;
+}
+
+class PlantNotFound implements Exception {}
 
 class Catalog {
   Catalog(this.client);
@@ -14,29 +59,102 @@ class Catalog {
     'API_BASE_URL',
     defaultValue: 'http://127.0.0.1:8001',
   );
+  static const supported = {
+    'leaf_color',
+    'flower_color',
+    'leaf_shape',
+    'plant_type',
+  };
 
-  Future<List<Plant>> preview(String language) async {
+  Future<Json> _get(
+    String path,
+    String language, [
+    Map<String, String> params = const {},
+  ]) async {
     final uri = Uri.parse(
-      '${base.replaceFirst(RegExp(r'/$'), '')}/plants/',
-    ).replace(queryParameters: {'lang': language});
+      '${base.replaceFirst(RegExp(r'/$'), '')}/plants/$path',
+    ).replace(queryParameters: {'lang': language, ...params});
     final response = await client.get(uri).timeout(const Duration(seconds: 8));
+    if (response.statusCode == 404 &&
+        (path.endsWith('/traits') || !path.contains('/') && path.isNotEmpty)) {
+      throw PlantNotFound();
+    }
     if (response.statusCode != 200) {
       throw http.ClientException('Catalog unavailable', uri);
     }
     final body = jsonDecode(utf8.decode(response.bodyBytes));
+    if (body is! Json || body['language'] != language) {
+      throw const FormatException('Invalid catalog response');
+    }
+    return body;
+  }
+
+  Future<PlantList> _plants(
+    String path,
+    String language,
+    Map<String, String> params,
+  ) async {
+    final body = await _get(path, language, params);
     if (body case {
-      'language': String locale,
       'count': int count,
       'plants': List rows,
-    } when locale == language && count == rows.length) {
-      return [
-        for (final row in rows.take(2))
-          if (row case {
-            'scientific_name': String name,
-          } when name.trim().isNotEmpty)
-            Plant(name, row['common_name'] as String?),
-      ];
+    } when count == rows.length) {
+      return (
+        count: count,
+        plants: rows.cast<Json>().map(Plant.fromJson).toList(),
+      );
     }
-    throw const FormatException('Invalid catalog response');
+    throw const FormatException('Invalid plant list');
+  }
+
+  Future<PlantList> explore(String language, [String search = '']) => _plants(
+    '',
+    language,
+    {if (search.trim().isNotEmpty) 'search': search.trim()},
+  );
+
+  Future<List<Plant>> preview(String language) async =>
+      (await explore(language)).plants.take(2).toList();
+
+  Future<PlantList> searchTraits(
+    String language,
+    Map<String, String> filters,
+  ) => _plants('search/by-traits', language, {
+    for (final e in filters.entries)
+      if (supported.contains(e.key) && e.value.trim().isNotEmpty)
+        e.key: e.value,
+  });
+
+  Future<List<TraitOption>> options(String language) async {
+    final data = await _get('traits/options', language);
+    return [
+      for (final row in data['traits'] as List)
+        if (supported.contains(row['trait_name']) &&
+            (row['values'] as List).isNotEmpty)
+          (
+            code: row['trait_name'] as String,
+            label: row['trait_label'] as String,
+            values: {
+              for (final v in row['values'])
+                v['value_code'] as String: v['value_label'] as String,
+            },
+          ),
+    ];
+  }
+
+  Future<PlantDetails> details(String language, String id) async {
+    final data = await _get(Uri.encodeComponent(id), language);
+    return PlantDetails.fromJson(data['plant'] as Json);
+  }
+
+  Future<List<Trait>> traits(String language, String id) async {
+    final data = await _get('${Uri.encodeComponent(id)}/traits', language);
+    return [
+      for (final row in data['traits'] as List)
+        (
+          label: row['trait_label'] as String,
+          value: row['value_label'] as String,
+        ),
+    ];
   }
 }

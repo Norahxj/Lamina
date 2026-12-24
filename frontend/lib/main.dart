@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'catalog.dart';
 import 'components.dart';
+import 'details.dart';
+import 'discovery.dart';
 import 'home.dart';
 import 'l10n/generated/strings.dart';
 import 'theme.dart';
@@ -9,7 +11,8 @@ import 'theme.dart';
 void main() => runApp(const Lamina());
 
 class Lamina extends StatefulWidget {
-  const Lamina({super.key, this.load});
+  const Lamina({super.key, this.load, this.catalog});
+  final Catalog? catalog;
   final Future<List<Plant>> Function(String)? load;
   @override
   State<Lamina> createState() => _LaminaState();
@@ -17,6 +20,7 @@ class Lamina extends StatefulWidget {
 
 class _LaminaState extends State<Lamina> {
   final client = http.Client();
+  late final catalog = widget.catalog ?? Catalog(client);
   bool arabic = true;
   PageTab tab = PageTab.home;
   Future<List<Plant>>? preview;
@@ -33,6 +37,11 @@ class _LaminaState extends State<Lamina> {
 
   void select(PageTab value) => setState(() => tab = value);
 
+  void toggle() => setState(() {
+    arabic = !arabic;
+    preview = null;
+  });
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Lamina',
@@ -44,6 +53,15 @@ class _LaminaState extends State<Lamina> {
     home: Builder(
       builder: (context) {
         final s = Strings.of(context);
+        void open(Plant plant) {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  PlantPage(catalog: catalog, id: plant.id, toggle: toggle),
+            ),
+          );
+        }
+
         final titles = [s.home, s.explore, s.traits, s.learn, s.saudi];
         const icons = [
           Icons.home_outlined,
@@ -95,10 +113,7 @@ class _LaminaState extends State<Lamina> {
                               foregroundColor: Palette.green,
                               minimumSize: const Size.square(48),
                             ),
-                            onPressed: () => setState(() {
-                              arabic = !arabic;
-                              preview = null;
-                            }),
+                            onPressed: toggle,
                             icon: const Icon(Icons.translate, size: 20),
                           ),
                         ],
@@ -106,13 +121,17 @@ class _LaminaState extends State<Lamina> {
                       const SizedBox(height: Space.lg),
                       if (tab == PageTab.home)
                         Home(
-                          preview: preview ??=
-                              (widget.load ?? Catalog(client).preview)(
-                                arabic ? 'ar' : 'en',
-                              ),
+                          preview: preview ??= (widget.load ?? catalog.preview)(
+                            arabic ? 'ar' : 'en',
+                          ),
                           retry: () => setState(refresh),
                           select: select,
+                          open: open,
                         )
+                      else if (tab == PageTab.explore)
+                        Explore(catalog: catalog, open: open)
+                      else if (tab == PageTab.traits)
+                        TraitSearch(catalog: catalog, open: open)
                       else ...[
                         const SizedBox(height: Space.xxl),
                         Panel(
@@ -129,7 +148,14 @@ class _LaminaState extends State<Lamina> {
                                 titles[tab.index],
                                 style: Theme.of(context).textTheme.titleLarge,
                               ),
-                              Text(s.pending),
+                              if (tab == PageTab.saudi) ...[
+                                Text(s.saudiNote, textAlign: TextAlign.center),
+                                ActionLink(
+                                  s.catalog,
+                                  () => select(PageTab.explore),
+                                ),
+                              ] else
+                                Text(s.pending),
                               const SizedBox(height: Space.lg),
                               FilledButton(
                                 onPressed: () => select(PageTab.home),

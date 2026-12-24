@@ -21,9 +21,9 @@ void main() {
               'language': 'ar',
               'count': 3,
               'plants': [
-                {'scientific_name': 'A', 'common_name': 'اختبار'},
-                {'scientific_name': 'B'},
-                {'scientific_name': 'C'},
+                {'id': '1', 'scientific_name': 'A', 'common_name': 'اختبار'},
+                {'id': '2', 'scientific_name': 'B'},
+                {'id': '3', 'scientific_name': 'C'},
               ],
             }),
           ),
@@ -67,8 +67,8 @@ void main() {
           load: (lang) async {
             languages.add(lang);
             return [
-              Plant('A', lang == 'ar' ? 'اختبار' : 'Test'),
-              const Plant('B', null),
+              Plant('A', lang == 'ar' ? 'اختبار' : 'Test', id: '1'),
+              const Plant('B', null, id: '2'),
             ];
           },
         ),
@@ -105,27 +105,23 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('navigation and Home shortcuts show planned states', (
+  testWidgets('Learn and Saudi shortcuts explain pending content', (
     tester,
   ) async {
     await tester.pumpWidget(Lamina(load: (_) async => []));
     await tester.pumpAndSettle();
-    for (final label in [
-      'ابحث عن نبات باسمه…',
-      'البحث بالخصائص',
-      'نباتات السعودية',
-      'عرض الكل',
-      'اكتشف المزيد',
-      'استكشف',
-      'الخصائص',
-      'تعلّم',
-    ]) {
+    for (final label in ['نباتات السعودية', 'اكتشف المزيد', 'تعلّم']) {
       final target = find.text(label);
       await tester.ensureVisible(target);
       await tester.pumpAndSettle();
       await tester.tap(target);
       await tester.pumpAndSettle();
-      expect(find.text('قريبًا'), findsOneWidget);
+      expect(
+        label == 'نباتات السعودية'
+            ? find.textContaining('نعمل على توثيق')
+            : find.text('قريبًا'),
+        findsOneWidget,
+      );
       await tester.tap(find.text('العودة للرئيسية'));
       await tester.pumpAndSettle();
       expect(find.byType(PlantSearch), findsOneWidget);

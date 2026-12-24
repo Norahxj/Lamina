@@ -126,32 +126,20 @@ class Pair extends StatelessWidget {
 }
 
 class PlantCard extends StatelessWidget {
-  const PlantCard(this.plant, {super.key});
+  const PlantCard(this.plant, {super.key, required this.open});
+  final ValueChanged<Plant> open;
   final Plant plant;
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final common = plant.commonName?.trim();
     return Panel(
+      onTap: () => open(plant),
       padding: Space.sm,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          AspectRatio(
-            aspectRatio: 1.25,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Palette.sage,
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(
-                Icons.eco_outlined,
-                size: 44,
-                color: Palette.green,
-                semanticLabel: Strings.of(context).noPhoto,
-              ),
-            ),
-          ),
+          const PlantPhoto(),
           const SizedBox(height: Space.sm),
           if (common != null && common.isNotEmpty)
             Text(common, style: t.titleMedium),
@@ -165,6 +153,85 @@ class PlantCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class PlantPhoto extends StatelessWidget {
+  const PlantPhoto({super.key, this.url, this.large = false});
+  final String? url;
+  final bool large;
+  @override
+  Widget build(BuildContext context) {
+    final placeholder = ColoredBox(
+      color: Palette.sage,
+      child: Icon(
+        Icons.eco_outlined,
+        size: large ? 72 : 44,
+        color: Palette.green,
+        semanticLabel: Strings.of(context).noPhoto,
+      ),
+    );
+    return AspectRatio(
+      aspectRatio: large ? 1.7 : 1.25,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: url == null
+            ? placeholder
+            : Image.network(
+                url!,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => placeholder,
+              ),
+      ),
+    );
+  }
+}
+
+/// Key each request by its language and inputs so late responses stay isolated.
+class RequestView<T extends Object> extends StatefulWidget {
+  const RequestView({super.key, required this.load, required this.content});
+  final Future<T> Function() load;
+  final Widget Function(T) content;
+  @override
+  State<RequestView<T>> createState() => _RequestViewState<T>();
+}
+
+class _RequestViewState<T extends Object> extends State<RequestView<T>> {
+  late Future<T> request = widget.load();
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    return FutureBuilder<T>(
+      future: request,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return Padding(
+            padding: const EdgeInsets.all(Space.xxl),
+            child: Center(
+              child: CircularProgressIndicator(semanticsLabel: s.loading),
+            ),
+          );
+        }
+        if (snapshot.hasError) {
+          return Panel(
+            child: Column(
+              children: [
+                Text(
+                  snapshot.error is PlantNotFound ? s.notFound : s.loadError,
+                ),
+                ActionLink(
+                  s.retry,
+                  () => setState(() {
+                    request = widget.load();
+                  }),
+                ),
+              ],
+            ),
+          );
+        }
+        return widget.content(snapshot.requireData);
+      },
     );
   }
 }

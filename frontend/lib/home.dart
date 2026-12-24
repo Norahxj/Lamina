@@ -12,10 +12,12 @@ class Home extends StatelessWidget {
     required this.preview,
     required this.retry,
     required this.select,
+    required this.open,
   });
   final Future<List<Plant>> preview;
   final VoidCallback retry;
   final ValueChanged<PageTab> select;
+  final ValueChanged<Plant> open;
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +116,14 @@ class Home extends StatelessWidget {
                 ),
               );
             }
-            return Pair([for (final p in plants) PlantCard(p)]);
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Pair([for (final p in plants) PlantCard(p, open: open)]),
+                const SizedBox(height: Space.xs),
+                Text(s.demo, style: t.bodySmall),
+              ],
+            );
           },
         ),
         const SizedBox(height: Space.lg),
