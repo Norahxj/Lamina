@@ -20,13 +20,19 @@ class Panel extends StatelessWidget {
     final content = Padding(padding: EdgeInsets.all(padding), child: child);
     return Material(
       color: color,
+      elevation: onTap == null ? 0 : 1,
+      shadowColor: Palette.ink.withValues(alpha: 0.10),
       borderRadius: BorderRadius.circular(Space.radius),
       clipBehavior: Clip.antiAlias,
       child: onTap == null
           ? content
           : Semantics(
               button: true,
-              child: InkWell(onTap: onTap, child: content),
+              child: InkWell(
+                onTap: onTap,
+                focusColor: Palette.green.withValues(alpha: 0.21),
+                child: content,
+              ),
             ),
     );
   }
@@ -62,13 +68,14 @@ class SectionHeader extends StatelessWidget {
   final String title;
   final Widget action;
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.spaceBetween,
+    crossAxisAlignment: WrapCrossAlignment.center,
+    spacing: Space.sm,
     children: [
-      Expanded(
-        child: Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
-        ),
+      Semantics(
+        header: true,
+        child: Text(title, style: Theme.of(context).textTheme.titleLarge),
       ),
       action,
     ],
@@ -96,65 +103,199 @@ class PlantSearch extends StatelessWidget {
   );
 }
 
-class Pair extends StatelessWidget {
-  const Pair(this.items, {super.key});
+/// Equal-height rows that grow with their text and keep the last card aligned.
+class CardRows extends StatelessWidget {
+  const CardRows(
+    this.items, {
+    super.key,
+    this.columns = 2,
+    this.gap = Space.md,
+  });
   final List<Widget> items;
+  final int columns;
+  final double gap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: gap,
+      children: [
+        for (var i = 0; i < items.length; i += columns)
+          if (columns == 1)
+            items[i]
+          else
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: gap,
+                children: [
+                  for (var j = i; j < i + columns; j++)
+                    if (j < items.length)
+                      Expanded(child: items[j])
+                    else
+                      const Spacer(),
+                ],
+              ),
+            ),
+      ],
+    );
+  }
+}
+
+class PlantGrid extends StatelessWidget {
+  const PlantGrid(
+    this.plants, {
+    super.key,
+    required this.open,
+    this.preview = false,
+  });
+  final List<Plant> plants;
+  final ValueChanged<Plant> open;
+  final bool preview;
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      if (box.maxWidth < 270 ||
-          (box.maxWidth < 450 &&
-              MediaQuery.textScalerOf(context).scale(16) > 22)) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Space.sm,
-          children: items,
-        );
-      }
-      return IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: Space.sm,
-          children: [
-            for (final item in items) Expanded(child: item),
-            if (items.length == 1) const Spacer(),
-          ],
-        ),
+      final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+      final columns = plants.length == 1 || box.maxWidth < 280 * scale
+          ? 1
+          : !preview && plants.length >= 3 && box.maxWidth >= 620 * scale
+          ? 3
+          : 2;
+      return CardRows(
+        [
+          for (final plant in plants)
+            PlantCard(plant, open: open, horizontal: columns == 1),
+        ],
+        columns: columns,
+        gap: box.maxWidth < 380 ? Space.sm : Space.lg,
       );
     },
   );
 }
 
 class PlantCard extends StatelessWidget {
-  const PlantCard(this.plant, {super.key, required this.open});
+  const PlantCard(
+    this.plant, {
+    super.key,
+    required this.open,
+    this.horizontal = false,
+  });
   final ValueChanged<Plant> open;
   final Plant plant;
+  final bool horizontal;
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final common = plant.commonName?.trim();
+    final names = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.xs,
+      children: [
+        if (plant.commonName case final String common)
+          Text(common, style: horizontal ? t.titleLarge : t.titleMedium),
+        Text(
+          plant.scientificName,
+          textDirection: TextDirection.ltr,
+          textAlign: Directionality.of(context) == TextDirection.rtl
+              ? TextAlign.right
+              : TextAlign.left,
+          style: (horizontal ? t.bodyMedium : t.bodySmall)!.copyWith(
+            fontStyle: FontStyle.italic,
+            fontFamily: 'Inter',
+          ),
+        ),
+      ],
+    );
     return Panel(
       onTap: () => open(plant),
-      padding: Space.sm,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const PlantPhoto(),
-          const SizedBox(height: Space.sm),
-          if (common != null && common.isNotEmpty)
-            Text(common, style: t.titleMedium),
-          Text(
-            plant.scientificName,
-            textDirection: TextDirection.ltr,
-            style: t.bodySmall!.copyWith(
-              fontStyle: FontStyle.italic,
-              fontFamily: 'Inter',
+      padding: horizontal ? Space.md : Space.sm,
+      child: horizontal
+          ? Row(
+              spacing: Space.md,
+              children: [
+                const SizedBox.square(dimension: 88, child: PlantPhoto()),
+                Expanded(child: names),
+                const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 16,
+                  color: Palette.green,
+                ),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const PlantPhoto(),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
+                  child: names,
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
+}
+
+class DemoNotice extends StatelessWidget {
+  const DemoNotice({super.key});
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      const Icon(Icons.info_outline, size: 16, color: Palette.muted),
+      const SizedBox(width: Space.xs),
+      Flexible(
+        child: Text(
+          Strings.of(context).demo,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
+    ],
+  );
+}
+
+class CatalogStatus extends StatelessWidget {
+  const CatalogStatus(
+    this.message, {
+    super.key,
+    this.loading = false,
+    this.icon = Icons.eco_outlined,
+    this.action,
+    this.label,
+  });
+  final String message;
+  final bool loading;
+  final IconData icon;
+  final VoidCallback? action;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    child: Panel(
+      child: Column(
+        spacing: Space.sm,
+        children: [
+          if (loading)
+            const SizedBox.square(
+              dimension: 26,
+              child: CircularProgressIndicator(strokeWidth: 3),
+            )
+          else
+            Icon(icon, color: Palette.green, size: 32),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+          if (action != null)
+            ActionLink(label ?? Strings.of(context).retry, action!),
+        ],
+      ),
+    ),
+  );
 }
 
 class PlantPhoto extends StatelessWidget {
@@ -172,17 +313,20 @@ class PlantPhoto extends StatelessWidget {
         semanticLabel: Strings.of(context).noPhoto,
       ),
     );
-    return AspectRatio(
-      aspectRatio: large ? 1.7 : 1.25,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: url == null
-            ? placeholder
-            : Image.network(
-                url!,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) => placeholder,
-              ),
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: large ? 252 : 162),
+      child: AspectRatio(
+        aspectRatio: large ? 1.7 : 1.25,
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: url == null
+              ? placeholder
+              : Image.network(
+                  url!,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => placeholder,
+                ),
+        ),
       ),
     );
   }
@@ -206,28 +350,16 @@ class _RequestViewState<T extends Object> extends State<RequestView<T>> {
       future: request,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return Padding(
-            padding: const EdgeInsets.all(Space.xxl),
-            child: Center(
-              child: CircularProgressIndicator(semanticsLabel: s.loading),
-            ),
-          );
+          return CatalogStatus(s.loadingData, loading: true);
         }
         if (snapshot.hasError) {
-          return Panel(
-            child: Column(
-              children: [
-                Text(
-                  snapshot.error is PlantNotFound ? s.notFound : s.loadError,
-                ),
-                ActionLink(
-                  s.retry,
-                  () => setState(() {
-                    request = widget.load();
-                  }),
-                ),
-              ],
-            ),
+          final missing = snapshot.error is PlantNotFound;
+          return CatalogStatus(
+            missing ? s.notFound : s.loadError,
+            icon: missing ? Icons.search_off : Icons.cloud_off_outlined,
+            action: () => setState(() {
+              request = widget.load();
+            }),
           );
         }
         return widget.content(snapshot.requireData);

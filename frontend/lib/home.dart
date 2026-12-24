@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'catalog.dart';
 import 'components.dart';
@@ -23,6 +25,7 @@ class Home extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final t = Theme.of(context).textTheme;
+    final lastSpace = s.welcome.lastIndexOf(' ');
     void explore() => select(PageTab.explore);
     void learn() => select(PageTab.learn);
     Widget shortcut(
@@ -60,29 +63,63 @@ class Home extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text('${s.welcome} 🌻', style: t.headlineSmall),
+          label: s.welcome,
+          excludeSemantics: true,
+          child: Wrap(
+            spacing: Space.xs,
+            children: [
+              if (lastSpace > 0)
+                Text(s.welcome.substring(0, lastSpace), style: t.headlineSmall),
+              // Wrap the flower together with the last word on small screens.
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: Space.xs,
+                children: [
+                  Flexible(
+                    child: Text(
+                      s.welcome.substring(lastSpace + 1),
+                      style: t.headlineSmall,
+                    ),
+                  ),
+                  const CustomPaint(
+                    key: ValueKey('welcomeSunflower'),
+                    size: Size.square(22),
+                    painter: _SunflowerPainter(),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: Space.xs),
         Text(s.intro, style: t.bodyLarge),
         const SizedBox(height: Space.lg),
         PlantSearch(open: explore),
         const SizedBox(height: Space.md),
-        Pair([
-          shortcut(
-            PageTab.traits,
-            Icons.tune,
-            s.byTrait,
-            s.traitHint,
-            Palette.sage,
-          ),
-          shortcut(
-            PageTab.saudi,
-            Icons.location_on_outlined,
-            s.saudi,
-            s.localHint,
-            Palette.butter,
-          ),
-        ]),
+        CardRows(
+          [
+            shortcut(
+              PageTab.traits,
+              Icons.tune,
+              s.byTrait,
+              s.traitHint,
+              Palette.sage,
+            ),
+            shortcut(
+              PageTab.saudi,
+              Icons.location_on_outlined,
+              s.saudi,
+              s.localHint,
+              Palette.butter,
+            ),
+          ],
+          columns:
+              MediaQuery.textScalerOf(context).scale(16) > 22 &&
+                  MediaQuery.sizeOf(context).width < 480
+              ? 1
+              : 2,
+          gap: Space.sm,
+        ),
         const SizedBox(height: Space.md),
         SectionHeader(s.catalog, ActionLink(s.all, explore)),
         const SizedBox(height: Space.xs),
@@ -90,38 +127,24 @@ class Home extends StatelessWidget {
           future: preview,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
-              return Panel(
-                child: Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Space.xl),
-                    child: CircularProgressIndicator(semanticsLabel: s.loading),
-                  ),
-                ),
-              );
+              return CatalogStatus(s.loading, loading: true);
             }
             final plants = snapshot.data;
             if (plants == null || plants.isEmpty) {
-              return Panel(
-                child: Column(
-                  children: [
-                    const Icon(
-                      Icons.eco_outlined,
-                      size: 36,
-                      color: Palette.green,
-                    ),
-                    const SizedBox(height: Space.sm),
-                    Text(snapshot.hasError ? s.unavailable : s.empty),
-                    ActionLink(s.retry, retry),
-                  ],
-                ),
+              return CatalogStatus(
+                snapshot.hasError ? s.unavailable : s.empty,
+                icon: snapshot.hasError
+                    ? Icons.cloud_off_outlined
+                    : Icons.eco_outlined,
+                action: retry,
               );
             }
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Pair([for (final p in plants) PlantCard(p, open: open)]),
-                const SizedBox(height: Space.xs),
-                Text(s.demo, style: t.bodySmall),
+                PlantGrid(plants, open: open, preview: true),
+                const SizedBox(height: Space.sm),
+                const DemoNotice(),
               ],
             );
           },
@@ -173,4 +196,35 @@ class Home extends StatelessWidget {
       ],
     );
   }
+}
+
+class _SunflowerPainter extends CustomPainter {
+  const _SunflowerPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 24, size.height / 24);
+    final paint = Paint()..color = Palette.green;
+    canvas.drawRect(const Rect.fromLTRB(11, 14, 13, 23), paint);
+    final leaves = Path()
+      ..moveTo(12, 23)
+      ..quadraticBezierTo(5, 23, 4, 17)
+      ..quadraticBezierTo(10, 17, 12, 22)
+      ..quadraticBezierTo(14, 17, 20, 17)
+      ..quadraticBezierTo(19, 23, 12, 23);
+    canvas.drawPath(leaves, paint);
+
+    canvas.translate(12, 9);
+    paint.color = Palette.yellow;
+    for (var i = 0; i < 12; i++) {
+      canvas.drawOval(const Rect.fromLTRB(-1.8, -8.5, 1.8, -3), paint);
+      canvas.rotate(math.pi / 6);
+    }
+    canvas.drawCircle(Offset.zero, 4.6, paint..color = Palette.ochre);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SunflowerPainter oldDelegate) => false;
 }

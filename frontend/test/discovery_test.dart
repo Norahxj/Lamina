@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -11,6 +12,9 @@ class Fixture {
   final requests = <Uri>[];
   bool offline = false;
   bool missing = false;
+  bool empty = false;
+  bool noSections = false;
+  int count = 1;
   late final catalog = Catalog(
     MockClient((request) async {
       final uri = request.url;
@@ -31,14 +35,27 @@ class Fixture {
         'value_code': 'code',
         'value_label': ar ? 'قيمة' : 'Value',
       };
-      final empty = uri.queryParameters['search'] == 'none';
+      final length = empty || uri.queryParameters['search'] == 'none'
+          ? 0
+          : count;
       final Json data;
       switch (uri.path) {
         case '/plants/':
         case '/plants/search/by-traits':
           data = {
-            'count': empty ? 0 : 1,
-            'plants': empty ? [] : [item],
+            'count': length,
+            'plants': [
+              if (length > 0) item,
+              for (var i = 1; i < length; i++)
+                {
+                  ...item,
+                  'id': 'id$i',
+                  'scientific_name': 'Long scientific name for layout test $i',
+                  'common_name': ar
+                      ? 'اسم طويل لاختبار عرض البطاقة'
+                      : 'Long name for card layout test',
+                },
+            ],
           };
         case '/plants/traits/options':
           data = {
@@ -61,26 +78,33 @@ class Fixture {
             'plant': {
               ...item,
               'family': 'Family A',
-              'description': null,
-              'care_instructions': 'Care A',
+              'description': 'Sample record for testing.',
+              'native_habitat': ' Sample habitat ',
+              'care_instructions': noSections
+                  ? 'Sample care instructions'
+                  : 'Care A',
               'images': [],
-              'distributions': [
-                {
-                  'region_name': 'Region A',
-                  'source': 'TEST_DATA',
-                  'occurrence_status': 'present',
-                },
-              ],
+              'distributions': noSections
+                  ? []
+                  : [
+                      {
+                        'region_name': 'Region A',
+                        'source': 'TEST_DATA',
+                        'occurrence_status': 'present',
+                      },
+                    ],
             },
           };
         case '/plants/abc/traits':
           data = {
             'plant_id': 'abc',
             'scientific_name': 'Test A',
-            'count': 1,
-            'traits': [
-              {...trait, ...value},
-            ],
+            'count': noSections ? 0 : 1,
+            'traits': noSections
+                ? []
+                : [
+                    {...trait, ...value},
+                  ],
           };
         default:
           throw StateError(uri.path);
@@ -116,9 +140,9 @@ void main() {
     expect((await f.catalog.traits('ar', 'abc')).single.value, 'قيمة');
   });
 
-  Future<void> start(WidgetTester tester) async {
+  Future<void> start(WidgetTester tester, {double width = 360}) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(360, 780);
+    tester.view.physicalSize = Size(width, 780);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(Lamina(catalog: f.catalog));
     await tester.pumpAndSettle();
@@ -176,22 +200,140 @@ void main() {
     expect(find.text('تفاصيل النبات'), findsOneWidget);
     await tap(tester, find.byTooltip('English'));
     expect(find.text('Family: Family A'), findsOneWidget);
-    expect(find.text('No description available yet'), findsOneWidget);
-    await tap(tester, find.text('Traits'));
-    expect(find.text('Color: Value'), findsOneWidget);
+    expect(
+      find.text('A verified description is not yet available.'),
+      findsOneWidget,
+    );
+    expect(find.text('Color'), findsOneWidget);
+    expect(find.text('Value'), findsOneWidget);
+    await tap(tester, find.text('Care'));
+    expect(find.text('Care A'), findsOneWidget);
     await tap(tester, find.text('Regional records'));
-    expect(find.textContaining('Region A'), findsOneWidget);
+    expect(find.text('Region A'), findsOneWidget);
+    expect(find.textContaining('do not confirm'), findsOneWidget);
     expect(find.textContaining('present'), findsNothing);
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Color: Value'), findsOneWidget);
-    await tap(tester, find.byIcon(Icons.cancel));
+    await tap(tester, find.text('Color: Value'));
     expect(f.requests.last.queryParameters, {'lang': 'en'});
     await tap(tester, find.text('Edit filters'));
     expect(
       tester.widget<ChoiceChip>(find.byType(ChoiceChip)).selected,
       isFalse,
     );
+  });
+
+  for (final width in [360.0, 390.0, 430.0, 768.0, 1280.0]) {
+    testWidgets('responsive discovery at $width in both languages', (
+      tester,
+    ) async {
+      f.count = 3;
+      await start(tester, width: width);
+      final cards = find.byType(PlantCard);
+      expect(cards, findsNWidgets(2));
+      expect(
+        tester.getTopLeft(cards.first).dy,
+        tester.getTopLeft(cards.last).dy,
+      );
+      await tap(tester, find.byType(PlantSearch));
+      for (final locale in ['ar', 'en']) {
+        if (locale == 'en') await tap(tester, find.byTooltip('English'));
+        expect(cards, findsNWidgets(3));
+        expect(tester.getSize(cards.first), tester.getSize(cards.at(1)));
+        final positions = List.generate(
+          3,
+          (i) => tester.getTopLeft(cards.at(i)),
+        );
+        expect(
+          positions[0].dx,
+          locale == 'ar'
+              ? greaterThan(positions[1].dx)
+              : lessThan(positions[1].dx),
+        );
+        expect(positions[0].dy == positions[2].dy, width >= 768);
+        expect(
+          tester.getSize(find.byType(PlantPhoto).first).height,
+          lessThanOrEqualTo(162),
+        );
+        expect(
+          tester.getBottomRight(find.byType(NavigationBar)).dy,
+          lessThanOrEqualTo(780),
+        );
+        expect(tester.takeException(), isNull);
+      }
+      f.count = 1;
+      await tester.enterText(find.byType(TextField), 'abc');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(cards, findsOneWidget);
+      expect(tester.getSize(find.byType(PlantPhoto)), const Size.square(88));
+      expect(tester.getSize(cards).height, lessThan(160));
+      await tap(tester, cards);
+      expect(
+        tester.getSize(find.byType(PlantPhoto)).height,
+        lessThanOrEqualTo(252),
+      );
+      expect(find.text('Demo data awaiting scientific review'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+    'placeholder fields and empty sections are hidden in both languages',
+    (tester) async {
+      f.noSections = true;
+      await start(tester);
+      await tap(tester, find.byType(PlantCard));
+      expect(find.textContaining('لا يتوفر وصف موثّق'), findsOneWidget);
+      expect(find.textContaining('بانتظار المراجعة العلمية'), findsOneWidget);
+      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.textContaining('Sample'), findsNothing);
+      await tap(tester, find.byTooltip('English'));
+      expect(find.textContaining('A verified description'), findsOneWidget);
+      expect(find.byType(ExpansionTile), findsNothing);
+      expect(find.textContaining('Sample'), findsNothing);
+    },
+  );
+
+  testWidgets('empty filter results can be cleared and use localized counts', (
+    tester,
+  ) async {
+    await start(tester);
+    await tap(tester, find.text('الخصائص'));
+    await tap(tester, find.byType(ChoiceChip));
+    final choice = tester.widget<ChoiceChip>(find.byType(ChoiceChip));
+    expect(choice.selected, isTrue);
+    expect(choice.showCheckmark, isTrue);
+    f.empty = true;
+    await tap(tester, find.text('عرض النتائج'));
+    expect(find.text('عدد النتائج: 0'), findsOneWidget);
+    expect(find.textContaining('إزالة إحدى الخصائص'), findsOneWidget);
+    await tap(tester, find.byTooltip('English'));
+    expect(find.text('Results: 0'), findsOneWidget);
+    expect(find.text('No matches. Try removing a trait.'), findsOneWidget);
+    expect(
+      tester.getSize(find.byTooltip('Remove Color: Value')).height,
+      greaterThanOrEqualTo(48),
+    );
+    f.empty = false;
+    await tap(tester, find.text('Clear all'));
+    expect(f.requests.last.queryParameters, {'lang': 'en'});
+    expect(find.text('Results: 1'), findsOneWidget);
+  });
+
+  testWidgets('keyboard focus and activation on Home', (tester) async {
+    await start(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('العربية'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   testWidgets('Home card handles missing details and retries', (tester) async {

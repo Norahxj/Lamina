@@ -14,12 +14,14 @@ abstract final class Palette {
 
 abstract final class Space {
   static const xs = 4.0, sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, xxl = 32.0;
-  static const radius = 18.0, maxWidth = 720.0;
+  static const radius = 18.0, maxWidth = 720.0, catalogWidth = 840.0;
 }
 
 ThemeData laminaTheme(bool arabic) {
   final theme = ThemeData(
     useMaterial3: true,
+    materialTapTargetSize: MaterialTapTargetSize.padded,
+    visualDensity: VisualDensity.standard,
     fontFamily: arabic ? 'Plex' : 'Inter',
     fontFamilyFallback: [arabic ? 'Inter' : 'Plex'],
     colorScheme: ColorScheme.fromSeed(seedColor: Palette.green).copyWith(
@@ -42,6 +44,15 @@ ThemeData laminaTheme(bool arabic) {
     fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
   );
   return theme.copyWith(
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        minimumSize: const Size.square(48),
+        foregroundColor: Palette.green,
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+    ),
     textTheme: theme.textTheme.merge(
       TextTheme(
         headlineSmall: style(arabic ? 23 : 22, bold: true),

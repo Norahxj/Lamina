@@ -18,110 +18,274 @@ class PlantPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    final t = Theme.of(context).textTheme;
     final lang = s.localeName;
-    Widget section(IconData icon, String title, String? text) => Panel(
-      padding: 0,
-      child: ExpansionTile(
-        shape: const Border(),
-        leading: Icon(icon, color: Palette.green),
-        title: Text(title, style: t.titleMedium),
-        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [Text(text ?? s.missing, style: t.bodyLarge)],
-      ),
-    );
+    final gutter = MediaQuery.sizeOf(context).width >= 680
+        ? Space.xl
+        : Space.lg;
     return Scaffold(
-      appBar: AppBar(
-        title: Text(s.details),
-        backgroundColor: Palette.ivory,
-        actions: [
-          IconButton(
-            tooltip: lang == 'ar' ? 'English' : 'العربية',
-            icon: const Icon(Icons.translate),
-            onPressed: toggle,
-          ),
-        ],
-      ),
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: Space.maxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+            child: Column(
               children: [
-                RequestView<PlantDetails>(
-                  key: ValueKey(lang),
-                  load: () => catalog.details(lang, id),
-                  content: (d) {
-                    final photo = d.images.firstOrNull;
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: Space.md,
-                      children: [
-                        PlantPhoto(large: true, url: photo?.url),
-                        if (photo?.credit case final String credit)
-                          Text(credit, style: t.bodySmall),
-                        Text(s.demo, style: t.bodySmall),
-                        if (d.plant.commonName case final String name)
-                          Text(name, style: t.headlineSmall),
-                        Align(
-                          alignment: AlignmentDirectional.centerStart,
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: gutter - Space.sm,
+                    vertical: Space.xs,
+                  ),
+                  child: Row(
+                    children: [
+                      const BackButton(),
+                      Expanded(
+                        child: Semantics(
+                          header: true,
                           child: Text(
-                            d.plant.scientificName,
-                            textDirection: TextDirection.ltr,
-                            style: t.titleLarge!.copyWith(
-                              fontFamily: 'Inter',
-                              fontStyle: FontStyle.italic,
-                              color: Palette.green,
+                            s.details,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: lang == 'ar' ? 'English' : 'العربية',
+                        icon: const Icon(Icons.translate),
+                        onPressed: toggle,
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: EdgeInsets.fromLTRB(
+                      gutter,
+                      Space.md,
+                      gutter,
+                      Space.xxl,
+                    ),
+                    children: [
+                      RequestView<PlantDetails>(
+                        key: ValueKey(lang),
+                        load: () => catalog.details(lang, id),
+                        content: (d) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Overview(d),
+                            const SizedBox(height: Space.xl),
+                            RequestView<List<Trait>>(
+                              load: () => catalog.traits(lang, id),
+                              content: (traits) => traits.isEmpty
+                                  ? const SizedBox.shrink()
+                                  : _Section(
+                                      Icons.tune,
+                                      s.traits,
+                                      expanded: true,
+                                      child: _TraitRows(traits),
+                                    ),
                             ),
-                          ),
+                            if (d.regions.isNotEmpty)
+                              _Section(
+                                Icons.location_on_outlined,
+                                s.distribution,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  spacing: Space.md,
+                                  children: [
+                                    Text(s.regionNote),
+                                    Wrap(
+                                      spacing: Space.sm,
+                                      runSpacing: Space.sm,
+                                      children: [
+                                        for (final region in d.regions)
+                                          Chip(
+                                            label: Text(region),
+                                            backgroundColor: Palette.ivory,
+                                            side: const BorderSide(
+                                              color: Palette.sage,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            if (d.habitat case final String habitat)
+                              _Section(
+                                Icons.landscape_outlined,
+                                s.habitat,
+                                child: Text(habitat),
+                              ),
+                            if (d.care case final String care)
+                              _Section(
+                                Icons.water_drop_outlined,
+                                s.care,
+                                child: Text(care),
+                              ),
+                            if (d.toxicity case final String toxicity)
+                              _Section(
+                                Icons.info_outline,
+                                s.toxicity,
+                                child: Text(toxicity),
+                              ),
+                          ],
                         ),
-                        if (d.family != null) Text('${s.family}: ${d.family}'),
-                        Text(
-                          d.description ?? s.noDescription,
-                          style: t.bodyLarge,
-                        ),
-                        const SizedBox(height: Space.sm),
-                        RequestView<List<Trait>>(
-                          load: () => catalog.traits(lang, id),
-                          content: (traits) => section(
-                            Icons.tune,
-                            s.traits,
-                            traits.isEmpty
-                                ? null
-                                : traits
-                                      .map((e) => '${e.label}: ${e.value}')
-                                      .join('\n'),
-                          ),
-                        ),
-                        section(
-                          Icons.location_on_outlined,
-                          s.distribution,
-                          d.regions.isEmpty
-                              ? null
-                              : '${s.regionNote}\n\n${d.regions.join('\n')}',
-                        ),
-                        if (d.habitat != null)
-                          section(
-                            Icons.landscape_outlined,
-                            s.habitat,
-                            d.habitat,
-                          ),
-                        if (d.care != null)
-                          section(Icons.water_drop_outlined, s.care, d.care),
-                        if (d.toxicity != null)
-                          section(Icons.info_outline, s.toxicity, d.toxicity),
-                      ],
-                    );
-                  },
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+class _Overview extends StatelessWidget {
+  const _Overview(this.data);
+  final PlantDetails data;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final t = Theme.of(context).textTheme;
+    final image = data.images.firstOrNull;
+    final photo = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.xs,
+      children: [
+        PlantPhoto(large: true, url: image?.url),
+        if (image?.credit case final String credit)
+          Text(credit, style: t.bodySmall),
+      ],
+    );
+    final names = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (data.plant.commonName case final String name)
+          Text(name, style: t.headlineSmall),
+        const SizedBox(height: Space.xs),
+        Text(
+          data.plant.scientificName,
+          textDirection: TextDirection.ltr,
+          style: t.titleLarge!.copyWith(
+            fontFamily: 'Inter',
+            fontStyle: FontStyle.italic,
+            color: Palette.green,
+          ),
+        ),
+        if (data.family case final String family) ...[
+          const SizedBox(height: Space.sm),
+          Text('${s.family}: $family', style: t.bodyLarge),
+        ],
+        const SizedBox(height: Space.lg),
+        const DemoNotice(),
+      ],
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.lg,
+      children: [
+        LayoutBuilder(
+          builder: (context, box) {
+            if (box.maxWidth < 580 ||
+                MediaQuery.textScalerOf(context).scale(16) > 22) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Space.lg,
+                children: [photo, names],
+              );
+            }
+            return Row(
+              spacing: Space.xl,
+              children: [
+                Expanded(child: photo),
+                Expanded(child: names),
+              ],
+            );
+          },
+        ),
+        Text(
+          data.description ?? s.noDescription,
+          style: data.description == null ? t.bodyMedium : t.bodyLarge,
+        ),
+      ],
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section(
+    this.icon,
+    this.title, {
+    required this.child,
+    this.expanded = false,
+  });
+  final IconData icon;
+  final String title;
+  final Widget child;
+  final bool expanded;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.md),
+      child: Panel(
+        padding: 0,
+        child: ExpansionTile(
+          initiallyExpanded: expanded,
+          shape: const Border(),
+          collapsedShape: const Border(),
+          iconColor: Palette.green,
+          collapsedIconColor: Palette.green,
+          tilePadding: const EdgeInsets.symmetric(
+            horizontal: Space.lg,
+            vertical: Space.xs,
+          ),
+          leading: Icon(icon, color: Palette.green),
+          title: Text(title, style: t.titleMedium),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [DefaultTextStyle(style: t.bodyLarge!, child: child)],
+        ),
+      ),
+    );
+  }
+}
+
+class _TraitRows extends StatelessWidget {
+  const _TraitRows(this.traits);
+  final List<Trait> traits;
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        for (final trait in traits) ...[
+          const Divider(color: Palette.sage, height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Space.md),
+            child: MergeSemantics(
+              child: Row(
+                spacing: Space.md,
+                children: [
+                  Expanded(child: Text(trait.label, style: t.bodyMedium)),
+                  Expanded(
+                    child: Text(
+                      trait.value,
+                      textAlign: TextAlign.end,
+                      style: t.titleMedium!.copyWith(color: Palette.green),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
     );
   }
 }

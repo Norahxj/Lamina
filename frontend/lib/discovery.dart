@@ -16,6 +16,11 @@ class _ExploreState extends State<Explore> {
   final controller = TextEditingController();
   String query = '';
   void search() => setState(() => query = controller.text.trim());
+  void clear() {
+    controller.clear();
+    search();
+  }
+
   @override
   void dispose() {
     controller.dispose();
@@ -31,47 +36,55 @@ class _ExploreState extends State<Explore> {
       spacing: Space.lg,
       children: [
         Text(s.catalog, style: Theme.of(context).textTheme.headlineSmall),
-        SearchBar(
-          controller: controller,
-          hintText: s.search,
-          backgroundColor: const WidgetStatePropertyAll(Palette.white),
-          elevation: const WidgetStatePropertyAll(0),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Space.radius),
-            ),
-          ),
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => search(),
-          onChanged: (text) {
-            if (text.isEmpty) search();
-          },
-          leading: IconButton(
-            tooltip: s.find,
-            onPressed: search,
-            icon: const Icon(Icons.search, color: Palette.green),
-          ),
-          trailing: [
-            ValueListenableBuilder(
-              valueListenable: controller,
-              builder: (context, value, _) => value.text.isEmpty
-                  ? const SizedBox.shrink()
+        ValueListenableBuilder(
+          valueListenable: controller,
+          builder: (context, value, _) => TextField(
+            controller: controller,
+            textInputAction: TextInputAction.search,
+            onSubmitted: (_) => search(),
+            onChanged: (text) {
+              if (text.isEmpty) search();
+            },
+            decoration: InputDecoration(
+              hintText: s.search,
+              hintMaxLines: 2,
+              filled: true,
+              fillColor: Palette.white,
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: Space.md,
+                vertical: Space.lg,
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Space.radius),
+                borderSide: const BorderSide(color: Palette.sage),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Space.radius),
+                borderSide: const BorderSide(color: Palette.green, width: 2),
+              ),
+              prefixIcon: IconButton(
+                tooltip: s.find,
+                onPressed: search,
+                icon: const Icon(Icons.search, color: Palette.green),
+              ),
+              suffixIcon: value.text.isEmpty
+                  ? null
                   : IconButton(
                       tooltip: s.clear,
                       icon: const Icon(Icons.close),
-                      onPressed: () {
-                        controller.clear();
-                        search();
-                      },
+                      onPressed: clear,
                     ),
             ),
-          ],
+          ),
         ),
         RequestView<PlantList>(
           key: ValueKey((lang, query)),
           load: () => widget.catalog.explore(lang, query),
-          content: (data) =>
-              _Matches(data, widget.open, filtered: query.isNotEmpty),
+          content: (data) => _Matches(
+            data,
+            widget.open,
+            resetSearch: query.isNotEmpty ? clear : null,
+          ),
         ),
       ],
     );
@@ -79,10 +92,10 @@ class _ExploreState extends State<Explore> {
 }
 
 class _Matches extends StatelessWidget {
-  const _Matches(this.data, this.open, {required this.filtered});
+  const _Matches(this.data, this.open, {this.resetSearch, this.resetFilters});
   final PlantList data;
   final ValueChanged<Plant> open;
-  final bool filtered;
+  final VoidCallback? resetSearch, resetFilters;
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
@@ -96,17 +109,26 @@ class _Matches extends StatelessWidget {
           spacing: Space.sm,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text(s.matches(data.count), style: t.titleMedium),
-            Text(s.demo, style: t.bodySmall),
+            Semantics(
+              liveRegion: true,
+              child: Text(s.matches(data.count), style: t.titleMedium),
+            ),
+            if (data.count > 0) const DemoNotice(),
           ],
         ),
         if (data.plants.isEmpty)
-          Panel(child: Text(filtered ? s.noMatch : s.empty)),
-        for (int i = 0; i < data.plants.length; i += 2)
-          Pair([
-            for (final p in data.plants.skip(i).take(2))
-              PlantCard(p, open: open),
-          ]),
+          CatalogStatus(
+            resetSearch != null
+                ? s.noMatch
+                : resetFilters != null
+                ? s.noTraitMatch
+                : s.empty,
+            icon: Icons.search_off,
+            action: resetSearch ?? resetFilters,
+            label: resetSearch != null ? s.clearSearch : s.clear,
+          )
+        else
+          PlantGrid(data.plants, open: open),
       ],
     );
   }
@@ -132,7 +154,9 @@ class _TraitSearchState extends State<TraitSearch> {
       key: ValueKey(lang),
       load: () => widget.catalog.options(lang),
       content: (options) {
-        if (options.isEmpty) return Panel(child: Text(s.noOptions));
+        if (options.isEmpty) {
+          return CatalogStatus(s.noOptions, icon: Icons.tune);
+        }
         final active = {
           for (final o in options)
             if (o.values.containsKey(selected[o.code]))
@@ -150,29 +174,31 @@ class _TraitSearchState extends State<TraitSearch> {
                   () => setState(() => results = false),
                 ),
               ),
-              if (active.isNotEmpty)
+              if (active.isNotEmpty) ...[
+                Text(s.activeFilters, style: t.titleMedium),
                 Wrap(
                   spacing: Space.sm,
-                  runSpacing: Space.xs,
+                  runSpacing: Space.sm,
                   children: [
                     for (final o in options)
                       if (active.containsKey(o.code))
-                        InputChip(
-                          deleteIcon: const Icon(Icons.cancel),
-                          backgroundColor: Palette.sage,
-                          label: Text(
-                            '${o.label}: ${o.values[active[o.code]]}',
-                          ),
-                          onDeleted: () =>
-                              setState(() => selected.remove(o.code)),
+                        _FilterButton(
+                          label: '${o.label}: ${o.values[active[o.code]]}',
+                          remove: () => setState(() => selected.remove(o.code)),
                         ),
                   ],
                 ),
+              ],
               RequestView<PlantList>(
                 key: ValueKey(Uri(queryParameters: active).query),
                 load: () => widget.catalog.searchTraits(lang, active),
-                content: (data) =>
-                    _Matches(data, widget.open, filtered: active.isNotEmpty),
+                content: (data) => _Matches(
+                  data,
+                  widget.open,
+                  resetFilters: active.isEmpty
+                      ? null
+                      : () => setState(selected.clear),
+                ),
               ),
             ],
           );
@@ -186,40 +212,71 @@ class _TraitSearchState extends State<TraitSearch> {
               ActionLink(s.clear, () => setState(selected.clear)),
             ),
             Text(s.optional),
-            for (final option in options)
-              Panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: Space.sm,
-                  children: [
-                    Text(option.label, style: t.titleMedium),
-                    Wrap(
-                      spacing: Space.sm,
-                      runSpacing: Space.xs,
-                      children: [
-                        for (final v in option.values.entries)
-                          ChoiceChip(
-                            label: Text(v.value),
-                            selectedColor: Palette.sage,
-                            selected: active[option.code] == v.key,
-                            onSelected: (on) => setState(() {
-                              if (on) {
-                                selected[option.code] = v.key;
-                              } else {
-                                selected.remove(option.code);
-                              }
-                            }),
+            LayoutBuilder(
+              builder: (context, box) => CardRows(
+                [
+                  for (final option in options)
+                    Panel(
+                      padding: Space.md,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: Space.sm,
+                        children: [
+                          Text(option.label, style: t.titleMedium),
+                          Wrap(
+                            spacing: Space.sm,
+                            runSpacing: Space.sm,
+                            children: [
+                              for (final v in option.values.entries)
+                                ChoiceChip(
+                                  label: Text(v.value),
+                                  showCheckmark: true,
+                                  checkmarkColor: Palette.white,
+                                  selectedColor: Palette.green,
+                                  backgroundColor: Palette.ivory,
+                                  side: BorderSide(
+                                    color: active[option.code] == v.key
+                                        ? Palette.green
+                                        : Palette.sage,
+                                  ),
+                                  shape: const StadiumBorder(),
+                                  labelStyle: t.bodyMedium!.copyWith(
+                                    color: active[option.code] == v.key
+                                        ? Palette.white
+                                        : Palette.ink,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: Space.sm,
+                                    vertical: Space.sm,
+                                  ),
+                                  selected: active[option.code] == v.key,
+                                  onSelected: (on) => setState(() {
+                                    if (on) {
+                                      selected[option.code] = v.key;
+                                    } else {
+                                      selected.remove(option.code);
+                                    }
+                                  }),
+                                ),
+                            ],
                           ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ],
-                ),
+                ],
+                columns:
+                    box.maxWidth >= 620 &&
+                        MediaQuery.textScalerOf(context).scale(16) <= 22
+                    ? 2
+                    : 1,
               ),
+            ),
             FilledButton.icon(
               style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
               onPressed: () {
                 setState(() => results = true);
-                Scrollable.ensureVisible(context, duration: Duration.zero);
+                Scrollable.of(context).position.jumpTo(0);
               },
               icon: const Icon(Icons.search),
               label: Text(s.showResults),
@@ -229,4 +286,30 @@ class _TraitSearchState extends State<TraitSearch> {
       },
     );
   }
+}
+
+class _FilterButton extends StatelessWidget {
+  const _FilterButton({required this.label, required this.remove});
+  final String label;
+  final VoidCallback remove;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: Strings.of(context).removeFilter(label),
+    child: TextButton.icon(
+      onPressed: remove,
+      style: TextButton.styleFrom(
+        backgroundColor: Palette.sage,
+        foregroundColor: Palette.ink,
+        padding: const EdgeInsets.symmetric(
+          horizontal: Space.lg,
+          vertical: Space.sm,
+        ),
+        minimumSize: const Size(48, 48),
+      ),
+      iconAlignment: IconAlignment.end,
+      icon: const Icon(Icons.cancel, size: 20, color: Palette.green),
+      label: Text(label),
+    ),
+  );
 }

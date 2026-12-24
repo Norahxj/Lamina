@@ -56,7 +56,7 @@ void main() {
     await expectLater(catalog.preview('ar'), throwsFormatException);
   });
 
-  for (final width in [320.0, 390.0, 1200.0]) {
+  for (final width in [320.0, 360.0, 390.0, 768.0, 1280.0]) {
     testWidgets('localized preview and direction at $width', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = Size(width, 900);
@@ -76,13 +76,32 @@ void main() {
       await tester.pumpAndSettle();
       TextDirection direction() =>
           Directionality.of(tester.element(find.byType(PlantSearch)));
+      void checkSunflower() {
+        final flower = find.byKey(const ValueKey('welcomeSunflower'));
+        expect(tester.widget<CustomPaint>(flower).painter, isNotNull);
+        final rtl = direction() == TextDirection.rtl;
+        final word = find.text(rtl ? 'اليوم؟' : 'today?');
+        expect(
+          tester.getCenter(flower).dy,
+          closeTo(tester.getCenter(word).dy, 1),
+        );
+        expect(
+          tester.getCenter(flower).dx,
+          rtl
+              ? lessThan(tester.getRect(word).left)
+              : greaterThan(tester.getRect(word).right),
+        );
+      }
+
       expect(direction(), TextDirection.rtl);
+      checkSunflower();
       expect(find.byType(PlantCard), findsNWidgets(2));
       expect(find.text('اختبار'), findsOneWidget);
       expect(find.text('قريبًا'), findsOneWidget);
       await tester.tap(find.byTooltip('English'));
       await tester.pumpAndSettle();
       expect(direction(), TextDirection.ltr);
+      checkSunflower();
       expect(find.text('Test'), findsOneWidget);
       expect(languages, ['ar', 'en']);
       await tester.tap(find.byTooltip('العربية'));

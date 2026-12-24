@@ -76,10 +76,18 @@ class _LaminaState extends State<Lamina> {
             child: Align(
               alignment: Alignment.topCenter,
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: Space.maxWidth),
+                constraints: BoxConstraints(
+                  maxWidth: tab == PageTab.explore || tab == PageTab.traits
+                      ? Space.catalogWidth
+                      : Space.maxWidth,
+                ),
                 child: SingleChildScrollView(
                   key: ValueKey(tab),
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  padding: MediaQuery.sizeOf(context).width >= 680
+                      ? const EdgeInsets.fromLTRB(24, 16, 24, 32)
+                      : const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -188,10 +196,14 @@ class _LaminaState extends State<Lamina> {
                     indicatorColor: Palette.butter,
                     selectedIndex: tab == PageTab.saudi ? 1 : tab.index,
                     onDestinationSelected: (i) => select(PageTab.values[i]),
-                    labelTextStyle: WidgetStatePropertyAll(
-                      Theme.of(
-                        context,
-                      ).textTheme.bodySmall!.copyWith(color: Palette.green),
+                    labelTextStyle: WidgetStateProperty.resolveWith(
+                      (states) =>
+                          Theme.of(context).textTheme.bodySmall!.copyWith(
+                            color: Palette.green,
+                            fontWeight: states.contains(WidgetState.selected)
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
                     ),
                     destinations: [
                       for (int i = 0; i < 4; i++)

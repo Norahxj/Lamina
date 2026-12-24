@@ -9,6 +9,21 @@ typedef Trait = ({String label, String value});
 String? _text(Object? value) =>
     value is String && value.trim().isNotEmpty ? value.trim() : null;
 
+// Seed text may also arrive as the fallback for a missing translation.
+final _placeholder = RegExp(
+  r'^(?:(?:sample|demo|test) (?:record(?: for testing)?|description|habitat|care instructions|toxicity(?: information)?|data)|placeholder|n/a|بيانات تجريبية|سجل تجريبي(?: للاختبار)?|وصف تجريبي|موطن تجريبي|تعليمات عناية تجريبية)[.!]?$',
+  caseSensitive: false,
+);
+
+String? _content(Object? value) {
+  final text = _text(value);
+  if (text == null ||
+      _placeholder.hasMatch(text.replaceAll(RegExp(r'\s+'), ' '))) {
+    return null;
+  }
+  return text;
+}
+
 class Plant {
   const Plant(this.scientificName, this.commonName, {required this.id});
   final String id, scientificName;
@@ -27,14 +42,14 @@ class Plant {
 class PlantDetails {
   PlantDetails.fromJson(Json row)
     : plant = Plant.fromJson(row),
-      family = _text(row['family']),
-      description = _text(row['description']),
-      habitat = _text(row['native_habitat']),
-      care = _text(row['care_instructions']),
-      toxicity = _text(row['toxicity_information']),
+      family = _content(row['family']),
+      description = _content(row['description']),
+      habitat = _content(row['native_habitat']),
+      care = _content(row['care_instructions']),
+      toxicity = _content(row['toxicity_information']),
       regions = [
         for (final region in (row['distributions'] as List? ?? const []))
-          if (_text(region['region_name']) case final String name) name,
+          if (_content(region['region_name']) case final String name) name,
       ],
       images = [
         for (final image in (row['images'] as List? ?? const []))
@@ -151,10 +166,11 @@ class Catalog {
     final data = await _get('${Uri.encodeComponent(id)}/traits', language);
     return [
       for (final row in data['traits'] as List)
-        (
-          label: row['trait_label'] as String,
-          value: row['value_label'] as String,
-        ),
+        if ((_content(row['trait_label']), _content(row['value_label'])) case (
+          String label,
+          String value,
+        ))
+          (label: label, value: value),
     ];
   }
 }
