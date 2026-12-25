@@ -19,7 +19,9 @@ Use `http://localhost:5173` for Flutter Web to match the API’s allowed browser
 
 ## Production web build
 
-Run from `frontend/`. Replace the example with the public HTTPS API base.
+Run from `frontend/`. For the [invite-only beta](../worker/README.md), use
+the approved Flutter HTTPS origin with the `/api` prefix. Replace the example
+hostname with the approved custom domain. Never use the direct Render URL.
 Everything compiled into Flutter is public. Keep all database settings, keys
 and private tokens on the backend.
 
@@ -27,14 +29,14 @@ and private tokens on the backend.
 
 ```bash
 flutter pub get
-API_BASE_URL='https://api.example.org' dart tool/build_web.dart
+API_BASE_URL='https://beta.example.org/api' dart tool/build_web.dart
 ```
 
 **PowerShell**
 
 ```powershell
 flutter pub get
-$env:API_BASE_URL = 'https://api.example.org'
+$env:API_BASE_URL = 'https://beta.example.org/api'
 dart tool/build_web.dart
 ```
 
@@ -52,8 +54,8 @@ previous build in place.
   Release startup validates the compiled URL again before making any requests.
   There is no local fallback in release mode. Rebuild to change the URL.
 - Add the exact HTTPS origin serving the frontend to the backend's
-  `LAMINA_CORS_ORIGINS`. Verify the API's `/ready` and a browser catalog request
-  before sharing a build.
+  `LAMINA_CORS_ORIGINS` without `/api`. Have the operator check authenticated
+  backend readiness separately, then verify an invited browser catalog request.
 
 ## Discovery
 

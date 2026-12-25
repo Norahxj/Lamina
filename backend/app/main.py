@@ -1,5 +1,6 @@
 import logging
 import re
+from secrets import compare_digest
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -66,13 +67,47 @@ async def protect_request(request: Request, call_next):
         return JSONResponse(status_code=status, content={"detail": message})
 
 
-# Keep CORS outside the request guard so approved clients can read errors.
+# Keep CORS outside validation so approved clients can read validation errors.
 if settings.origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
         allow_methods=["GET"],
     )
+
+if settings.production:
+    @app.middleware("http")
+    async def authenticate_origin(request: Request, call_next):
+        # Outermost guard, including CORS, slash redirects and future routes.
+        # Consume the credential here so handlers never see it.
+        headers = request.scope["headers"]
+        name = b"x-lamina-origin-token"
+        tokens = [value for key, value in headers if key.lower() == name]
+        request.scope["headers"] = [(k, v) for k, v in headers if k.lower() != name]
+        probe = (
+            request.method == "GET"
+            and request.scope["path"] == "/health"
+            and not request.scope["query_string"]
+        )
+        authenticated = (
+            settings.origin_token
+            and len(tokens) == 1
+            and compare_digest(tokens[0], settings.origin_token)
+        )
+        if not probe and not authenticated:
+            response = JSONResponse(status_code=403, content={"detail": "Forbidden"})
+        elif request.method != "GET":
+            response = JSONResponse(
+                status_code=405, content={"detail": "Method not allowed"}, headers={"Allow": "GET"}
+            )
+        elif "transfer-encoding" in request.headers or request.headers.get("content-length", "0") != "0":
+            response = JSONResponse(status_code=413, content={"detail": "Request body not allowed"})
+        else:
+            response = await call_next(request)
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+
 
 app.include_router(plants.router)
 

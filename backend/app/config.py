@@ -14,12 +14,17 @@ class Settings:
     docs_enabled: bool
     origins: tuple[str, ...]
     database_url: URL = field(repr=False)
+    origin_token: bytes | None = field(repr=False, default=None)
 
 
 def production_mode(env: Mapping[str, str]) -> bool:
     mode = env.get("LAMINA_ENV", "development").strip().lower()
     if mode not in {"development", "production"}:
         raise ValueError("LAMINA_ENV must be development or production")
+    # Render sets RENDER=true. Never silently use development defaults there,
+    # even before the local dotenv loader would run.
+    if env.get("RENDER") == "true" and mode != "production":
+        raise ValueError("Render requires LAMINA_ENV=production")
     return mode == "production"
 
 
@@ -68,7 +73,12 @@ def settings_from_env(env: Mapping[str, str]) -> Settings:
         raise ValueError("LAMINA_ENABLE_DOCS must be true or false")
 
     origins = tuple(s.strip() for s in env.get("LAMINA_CORS_ORIGINS", "").split(","))
+    origin_token = None
     if production:
+        token = env.get("LAMINA_ORIGIN_TOKEN", "")
+        if not re.fullmatch(r"[0-9a-f]{64}", token) or len(set(token)) == 1:
+            raise ValueError("LAMINA_ORIGIN_TOKEN requires 32 random bytes in lowercase hex")
+        origin_token = token.encode("ascii")
         required = ("DB_USER", "DB_PASSWORD", "DB_HOST", "DB_PORT", "DB_NAME")
         missing = [name for name in required if not env.get(name, "").strip()]
         if missing:
@@ -102,5 +112,6 @@ def settings_from_env(env: Mapping[str, str]) -> Settings:
         query=query,
     )
     return Settings(
-        production=production, docs_enabled=docs == "true", origins=origins, database_url=url
+        production=production, docs_enabled=docs == "true", origins=origins,
+        database_url=url, origin_token=origin_token,
     )

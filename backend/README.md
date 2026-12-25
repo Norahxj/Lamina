@@ -32,7 +32,8 @@ logs and Flutter builds.
 
 | Variable | Production setting |
 | --- | --- |
-| `LAMINA_ENV` | Set to `production` to skip local dotenv loading and enforce startup checks. Unknown modes fail startup. |
+| `LAMINA_ENV` | Set to `production` to skip local dotenv loading and enforce startup checks. Unknown modes fail startup. When Render sets `RENDER=true`, development and an unset mode also fail before dotenv loading. |
+| `LAMINA_ORIGIN_TOKEN` | Required in production. Use 32 cryptographically random bytes encoded as 64 lowercase hex characters, shared only with the Worker via separate secret stores. No default. |
 | `LAMINA_ENABLE_DOCS` | Optional. Defaults to `false` in production and `true` in development. Only `true` and `false` are accepted, case-insensitively. |
 | `DB_HOST`, `DB_PORT` | Required single PostgreSQL hostname or IP address and a port from 1 to 65535. Socket paths and connection URLs are rejected. |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Required individual PostgreSQL settings. Use a role with read access to the catalog. |
@@ -44,7 +45,8 @@ For certificate verification, configure the trusted root bundle for libpq
 (for example via `PGSSLROOTCERT`). See [PostgreSQL TLS verification](https://www.postgresql.org/docs/current/libpq-ssl.html).
 The browser origin belongs in `LAMINA_CORS_ORIGINS`. The public HTTPS API URL
 belongs in the [Flutter build](../frontend/README.md#production-web-build).
-CORS does not restrict direct API clients.
+For the invite-only beta use the [same-origin Worker](../worker/README.md).
+The browser never supplies the origin credential.
 
 Use `backend/` as the service root. Install only the runtime dependencies in
 a clean environment and check the result.
@@ -62,15 +64,28 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-ac
 
 These commands assume an [existing catalog](../database/README.md). They do not create or seed a database.
 
-## Public beta safeguards
+## Invite-only beta safeguards
+
+The production service accepts an anonymous, query-free `GET /health` for
+Render liveness probes. Treat this generic response as public. Every other
+HTTP request needs exactly one `X-Lamina-Origin-Token` header matching the
+server secret, including `/ready`, the root, redirects and any future routes.
+Missing, duplicate or incorrect credentials return the same 403 before
+validation, CORS or database work. Authenticated requests are GET-only.
+Production GETs with declared bodies are rejected with 413. Responses
+specify private, no-store caching.
+
+Only the trusted Worker and a controlled operator readiness probe should have
+this credential. An allowed CORS origin grants no access. Cloudflare Access
+checks who can use the Worker. The origin token authenticates the forwarding
+service. Development on localhost keeps direct GET and CORS preflights.
 
 ### API documentation
 
-Development serves `/docs`, `/redoc` and `/openapi.json`. Production returns
-404 for these routes and the Swagger OAuth redirect. Only set
-`LAMINA_ENABLE_DOCS=true` if publishing the API schema is intentional.
-Restart after configuration changes. The catalog remains publicly readable
-regardless of this setting.
+Development serves `/docs`, `/redoc` and `/openapi.json`. Authenticated
+production requests receive 404 for these routes and the Swagger OAuth
+redirect by default. Even if `LAMINA_ENABLE_DOCS=true`, the origin gate
+still applies. The Worker has no routes to the docs. Restart after changes.
 
 ### Request limits and errors
 
@@ -97,16 +112,12 @@ before increasing catalog size.
 
 ### Hosting checklist
 
-- Terminate HTTPS at the trusted edge, redirect or reject plain HTTP there,
-  restrict direct access to the backend and trust forwarded headers only from
-  known proxies. Permit GET and CORS OPTIONS preflights. Check the exact
-  frontend origin. CORS provides neither authentication nor rate limiting.
-- Configure a shared [request rate limit](https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/)
-  at the gateway or reverse proxy. A starting policy for the beta is 60
-  catalog requests per minute per trusted client IP with a short burst of 10.
-  Tune against browser traffic and shared networks. Return 429 with
-  `Retry-After`. Apply a separate policy to readiness probes. Per-process
-  counters cannot coordinate across workers or restarts.
+- Enforce HTTPS at the edge and on the Worker-to-Render connection. Trust
+  forwarded headers only from known proxies. The same-origin web client
+  needs no production cross-origin preflight.
+- Verify both Worker request limits and configure provider abuse protection.
+  Requests to the direct Render hostname reach Render outside those limits.
+  Monitor health probes separately. See the [Worker checklist](../worker/README.md).
 - Set request-line, header, body, connection and upstream time limits at the
   edge. The API expects no request bodies. Monitor 429, 5xx, query latency
   and pool saturation. Use a read-only database role and verify database TLS.
@@ -121,7 +132,7 @@ before increasing catalog size.
 | GET path | Purpose | Expected response |
 | --- | --- | --- |
 | `/health` | Process liveness, independent of PostgreSQL | HTTP 200 `{"status":"healthy"}` |
-| `/ready` | Traffic readiness, one read-only catalog query | HTTP 200 `{"status":"ready"}` or HTTP 503 `{"status":"unavailable"}` |
+| `/ready` | Operator readiness, authenticated in production, one read-only catalog query | HTTP 200 `{"status":"ready"}` or HTTP 503 `{"status":"unavailable"}` |
 
 Readiness requires at least one plant and read access to all nine tables used
 by the catalog routes. Related tables may be empty. A failed connection, missing

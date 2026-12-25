@@ -1,0 +1,32 @@
+{
+  "name": "lamina-beta",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "../frontend/build/web",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "LAMINA_API_ORIGIN": "",
+    "ACCESS_ISSUER": "",
+    "ACCESS_AUD": ""
+  },
+  "secrets": { "required": ["LAMINA_ORIGIN_TOKEN"] },
+  "ratelimits": [
+    {
+      "name": "CATALOG_BURST",
+      "namespace_id": "22601",
+      "simple": { "limit": 10, "period": 10 }
+    },
+    {
+      "name": "CATALOG_MINUTE",
+      "namespace_id": "22602",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ]
+}
