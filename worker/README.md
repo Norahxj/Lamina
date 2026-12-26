@@ -1,24 +1,33 @@
-# Lamina invite-only Web Beta
+# Lamina email-verified Web Beta
 
-This is an unconnected Worker configuration. There is no domain route, account
-ID or production value in the template. Both `workers.dev` and version preview
-URLs are disabled. Keep the service unexposed until hosting, spending, data
-location, TLS, deployment and invitations have each been approved.
+The planned pilot URL is `https://lamina-beta.lamina-n.workers.dev`.
+The Worker name is `lamina-beta`. The account subdomain is `lamina-n.workers.dev`.
+This configuration enables the primary `workers.dev` URL on deployment and
+explicitly disables version URLs. No custom domain or extra route is needed.
+Anyone who obtains the link and completes email verification can sign in.
+The link can be forwarded. Access requires no predefined email list.
+
+Changing this file locally does not create a Worker or set up Access.
+Keep it local until the hosting, privacy, TLS and deployment decisions are
+approved. A deployment makes the hostname reachable immediately.
 
 ## Request flow
 
 1. [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
-   enforces the tester allowlist before the Worker runs. The Worker also
+   enforces the account-wide One-time PIN policy before the Worker runs.
+   The Worker accepts only its configured pilot origin and also
    [verifies the Access application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
    on every request. Static Assets uses an internal router that does not
    propagate `ctx.access`. The signed `Cf-Access-Jwt-Assertion` must reach the
    Worker. It checks RS256, the team's rotating public keys, issuer, audience,
-   expiry, any not-before time, application token type and a nonempty subject.
+   expiry, any not-before time, application token type, a nonempty user subject
+   and a signed email claim. The login method is enforced by Access. No email
+   is logged, forwarded to Render or used as the rate-limit key by the Worker.
    Missing assertions and failed verification deny access.
 2. [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
    protects assets too. Only GET and HEAD go to the asset binding, without
    browser headers. Flutter uses fragment navigation. There is no SPA fallback.
-3. The browser uses `https://beta.example.org/api` as its example API base.
+3. The browser uses `https://lamina-beta.lamina-n.workers.dev/api` as its API base.
    Only GET is accepted under `/api`. The Worker removes that prefix and
    forwards the five [catalog routes](../backend/README.md#catalog) and
    their supported query keys to one fixed HTTPS Render hostname.
@@ -58,12 +67,13 @@ contains no development API URL, credentials or unrelated files.
 
 | Setting | Where to configure | Required value |
 | --- | --- | --- |
+| `LAMINA_WEB_ORIGIN` | Wrangler public variable, already set | `https://lamina-beta.lamina-n.workers.dev` |
 | `LAMINA_API_ORIGIN` | Worker binding | Exact approved `https://<service>.onrender.com` origin with no port, path or trailing slash |
-| `ACCESS_ISSUER` | Worker binding | Exact team issuer `https://<team>.cloudflareaccess.com` without a trailing slash |
-| `ACCESS_AUD` | Worker binding | The dedicated Access application's 64-character lowercase hex audience tag |
+| `ACCESS_ISSUER` | Worker binding | Exact Zero Trust team issuer `https://<team>.cloudflareaccess.com` without a trailing slash. Read the team domain independently of the Workers subdomain. |
+| `ACCESS_AUD` | Worker binding | The 64-character lowercase hex Application Audience tag of the effective account-wide Access application. Never substitute a policy ID, account ID or Worker name. |
 | `LAMINA_ORIGIN_TOKEN` | Worker secret and Render secret | Same securely generated 32-byte random value encoded as 64 lowercase hex characters |
-| `LAMINA_CORS_ORIGINS` | Render only | Exact HTTPS frontend origin without `/api` or trailing slash |
-| `API_BASE_URL` | Flutter build only | Same frontend origin with `/api` appended |
+| `LAMINA_CORS_ORIGINS` | Render only | `https://lamina-beta.lamina-n.workers.dev` |
+| `API_BASE_URL` | Flutter build only | `https://lamina-beta.lamina-n.workers.dev/api` |
 
 Supply the three non-secret bindings as reviewed deployment overrides to
 the empty Wrangler `vars`. Ensure a subsequent release cannot reset them
@@ -76,17 +86,24 @@ secrets for separate environments. Missing configuration fails closed.
 Keep Worker observability off until redaction has been tested. Disable
 request/response captures, ensure provider logs omit query strings, tokens,
 cookies and search terms, and retain Uvicorn's `--no-access-log`. Use aggregate
-counts, latency and status metrics. Enforce HTTPS on the custom domain and the
+counts, latency and status metrics. Enforce HTTPS on the pilot hostname and the
 origin. Disable caching rules that override private responses.
 
-## Invite policy and controls
+## Account-wide Access and controls
 
-- Configure a dedicated Access application for this Worker with **All traffic**
-  covering production and previews. Before making a route reachable, replace
-  broad default policies with a single Allow policy for the exact invited
-  addresses. Enable [email one-time PIN](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/)
-  or an approved identity provider. Set a short session lifetime. Avoid
-  Everyone, whole-domain rules, Bypass and service-token policies.
+- Confirm **Protect all Workers → All traffic** uses the Allow policy
+  `Lamina Beta - Email Verified Access` with **Include → Login methods →
+  One-time PIN**. This [matches any successful OTP login](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/common-policies/).
+  Check for additional Allow, Bypass, Everyone or service-token policies.
+  Hostname/path rules and Worker-specific rules take precedence over the
+  account default. Verify none overrides protection for this hostname or
+  its API. Review other Workers that inherit the same broad login policy.
+- In Zero Trust → Access controls → Applications, identify the matching
+  account-wide Workers application and copy its Application Audience tag
+  from Additional settings. Keep the expected issuer and audience pinned.
+  Verify the team domain in Zero Trust settings. An account-wide audience
+  may be shared by multiple Workers. Avoid other Workers that expose tokens.
+  Monitor Free-plan seats and request volume as the link circulates.
 - Leave alternative URLs disabled. Verify existing aliases, previous versions,
   preview links and any parallel static hosting cannot serve the build outside
   Access. If previews are later approved, isolate their audience, secrets and
@@ -106,17 +123,44 @@ origin. Disable caching rules that override private responses.
   Keep upstream header, body and connection limits enabled. The origin fetch
   timeout is six seconds. The existing Flutter client times out at eight.
 
+## Release sequence after separate approvals
+
+1. Verify the approved Frankfurt PostgreSQL target, initializer safeguards,
+   TLS and read-only role. Confirm the Render service is running with the
+   production origin guard and exact CORS origin. Test authenticated readiness.
+2. Follow the [production build instructions](../frontend/README.md#production-web-build)
+   in a clean release directory. For an offline build with a populated Flutter
+   cache, use `flutter pub get --offline --enforce-lockfile`. Verify that
+   `frontend/build/web/main.dart.js` contains the exact pilot API base above.
+   Rebuild if the hostname changes. Wrangler resolves `../frontend/build/web`
+   from this `worker/` directory. Always pair it with the matching release.
+3. From `worker/`, install the locked dependencies and run the tests above.
+   Use a current Wrangler 4 release supporting rate limits and required
+   secrets. Run `wrangler deploy --dry-run` locally and review the entry
+   point, asset directory, public origin, required bindings and target name.
+4. Stop for explicit approval before uploading, setting a remote secret or
+   deploying. For the approved first release, supply the three missing
+   public variables with Wrangler `--var` overrides and inject the required
+   secret through a protected deployment secret store. Wrangler supports a
+   [secrets file](https://developers.cloudflare.com/workers/configuration/secrets/)
+   generated outside the repo and asset tree by the secret manager. Keep its
+   contents out of command arguments and logs. A standalone `wrangler secret put`
+   can deploy a version immediately. Do not use it for local preparation.
+5. After approval, deploy the reviewed bundle to the selected account using
+   the same variables and verify the primary hostname before distributing it.
+
 ## Hosted checks still required
 
 Local tests cannot establish any of the following. Complete these checks
-before sending invitations.
+before sharing the pilot link.
 
 - [ ] Check the effective Wrangler configuration, release assets, TLS, DNS,
       Access policy order, audience, aliases and preview settings.
-- [ ] Verify anonymous, uninvited, expired and revoked users cannot retrieve
-      HTML, JS, individual assets or API results. Revoke active sessions when
-      removing a tester. Verify an invited browser can load Flutter and the
-      Worker receives a valid assertion on both navigation and asset requests.
+- [ ] Check an anonymous browser and expired or revoked sessions cannot
+      retrieve HTML, JS, fonts, WASM or API results without signing in again.
+      Verify a previously unlisted email can sign in by PIN, load Flutter
+      and call the API. Confirm valid assertions reach both assets and API.
+      Revocation alone does not prevent a user from verifying again.
 - [ ] Confirm direct Render `GET /health` returns only generic liveness.
       Check unauthenticated `/ready`, catalog, root and docs return 403.
       Use a trusted server-side probe with the origin credential for readiness.

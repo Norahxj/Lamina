@@ -45,7 +45,8 @@ For certificate verification, configure the trusted root bundle for libpq
 (for example via `PGSSLROOTCERT`). See [PostgreSQL TLS verification](https://www.postgresql.org/docs/current/libpq-ssl.html).
 The browser origin belongs in `LAMINA_CORS_ORIGINS`. The public HTTPS API URL
 belongs in the [Flutter build](../frontend/README.md#production-web-build).
-For the invite-only beta use the [same-origin Worker](../worker/README.md).
+For the email-verified beta use the [same-origin Worker](../worker/README.md)
+and set `LAMINA_CORS_ORIGINS=https://lamina-beta.lamina-n.workers.dev`.
 The browser never supplies the origin credential.
 
 Use `backend/` as the service root. Install only the runtime dependencies in
@@ -64,7 +65,7 @@ python -m uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-ac
 
 These commands assume an [existing catalog](../database/README.md). They do not create or seed a database.
 
-## Invite-only beta safeguards
+## Email-verified beta safeguards
 
 The production service accepts an anonymous, query-free `GET /health` for
 Render liveness probes. Treat this generic response as public. Every other
@@ -77,8 +78,9 @@ specify private, no-store caching.
 
 Only the trusted Worker and a controlled operator readiness probe should have
 this credential. An allowed CORS origin grants no access. Cloudflare Access
-checks who can use the Worker. The origin token authenticates the forwarding
-service. Development on localhost keeps direct GET and CORS preflights.
+allows anyone with the link who completes One-time PIN email authentication.
+The origin token authenticates the forwarding service. Local development
+keeps direct GET requests and CORS preflights.
 
 ### API documentation
 

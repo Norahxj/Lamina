@@ -2,7 +2,7 @@
   "name": "lamina-beta",
   "main": "index.mjs",
   "compatibility_date": "2026-11-01",
-  "workers_dev": false,
+  "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
   "assets": {
@@ -12,6 +12,7 @@
     "not_found_handling": "none"
   },
   "vars": {
+    "LAMINA_WEB_ORIGIN": "https://lamina-beta.lamina-n.workers.dev",
     "LAMINA_API_ORIGIN": "",
     "ACCESS_ISSUER": "",
     "ACCESS_AUD": ""

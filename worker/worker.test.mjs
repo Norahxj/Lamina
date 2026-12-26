@@ -6,6 +6,8 @@ import { exportJWK, generateKeyPair, SignJWT } from "jose";
 import worker from "./index.mjs";
 
 // Ephemeral test credentials. No account, local dotenv files or network needed.
+const config = JSON.parse(readFileSync(new URL("./wrangler.jsonc", import.meta.url)));
+const web = config.vars.LAMINA_WEB_ORIGIN;
 const origin = "https://beta-test.onrender.com";
 const issuer = "https://test-team.cloudflareaccess.com";
 const audience = randomBytes(32).toString("hex");
@@ -15,7 +17,8 @@ const jwk = { ...(await exportJWK(publicKey)), kid: "test", alg: "RS256" };
 const now = Math.floor(Date.now() / 1000);
 function sign(changes = {}, key = privateKey) {
   return new SignJWT({
-    iss: issuer, aud: [audience], type: "app", sub: "tester", exp: now + 300, ...changes,
+    iss: issuer, aud: [audience], type: "app", sub: "tester",
+    email: "tester@example.org", exp: now + 300, ...changes,
   }).setProtectedHeader({ alg: "RS256", kid: jwk.kid }).sign(key);
 }
 const valid = await sign();
@@ -42,6 +45,7 @@ beforeEach(() => {
     return { success: true };
   } };
   env = {
+    LAMINA_WEB_ORIGIN: web,
     ACCESS_ISSUER: issuer, ACCESS_AUD: audience,
     LAMINA_API_ORIGIN: origin, LAMINA_ORIGIN_TOKEN: token,
     CATALOG_BURST: limiter, CATALOG_MINUTE: limiter,
@@ -53,25 +57,29 @@ beforeEach(() => {
 });
 after(() => { globalThis.fetch = originalFetch; });
 
-function visit(path, { method = "GET", jwt = valid, headers = {} } = {}) {
-  const request = new Request("https://beta.example.org" + path, {
+function visit(path, { method = "GET", jwt = valid, headers = {}, host = web } = {}) {
+  const request = new Request(host + path, {
     method, headers: { ...headers, ...(jwt ? { "Cf-Access-Jwt-Assertion": jwt } : {}) },
   });
   return worker.fetch(request, env);
 }
 
-test("deployment defaults protect all assets and have no active host or credential", () => {
-  const config = JSON.parse(readFileSync(new URL("./wrangler.jsonc", import.meta.url)));
-  assert.equal(config.workers_dev, false);
+test("the pilot uses only the intended workers.dev URL and protects every asset", () => {
+  assert.equal(config.name, "lamina-beta");
+  assert.equal(config.workers_dev, true);
   assert.equal(config.preview_urls, false);
+  assert.equal(config.route, undefined);
   assert.equal(config.routes, undefined);
+  assert.equal(web, "https://" + config.name + ".lamina-n.workers.dev");
   assert.equal(config.observability.enabled, false);
   assert.deepEqual(config.assets, {
     directory: "../frontend/build/web", binding: "ASSETS",
     run_worker_first: true, not_found_handling: "none",
   });
   assert.deepEqual(config.secrets.required, ["LAMINA_ORIGIN_TOKEN"]);
-  assert.deepEqual(config.vars, { LAMINA_API_ORIGIN: "", ACCESS_ISSUER: "", ACCESS_AUD: "" });
+  assert.deepEqual(config.vars, {
+    LAMINA_WEB_ORIGIN: web, LAMINA_API_ORIGIN: "", ACCESS_ISSUER: "", ACCESS_AUD: "",
+  });
   assert.deepEqual(config.ratelimits.map(r => [r.name, r.simple.limit, r.simple.period]),
     [["CATALOG_BURST", 10, 10], ["CATALOG_MINUTE", 60, 60]]);
   assert.notEqual(config.ratelimits[0].namespace_id, config.ratelimits[1].namespace_id);
@@ -81,7 +89,7 @@ test("signed-in assets receive no credentials and public key requests contain no
   const result = await visit("/?discard=1", { headers: { Cookie: "private", Authorization: "private" } });
   assert.equal(result.status, 200);
   assert.equal(await result.text(), "asset");
-  assert.equal(assets[0].url, "https://beta.example.org/");
+  assert.equal(assets[0].url, web + "/");
   assert.deepEqual([...assets[0].headers.keys()], []);
   assert.equal(keyRequests.length, 1);
   assert.equal(keyRequests[0].redirect, "manual");
@@ -95,13 +103,51 @@ test("signed-in assets receive no credentials and public key requests contain no
   assert.equal(result.headers.get("Cache-Control"), "private, no-store");
 });
 
+test("any email verified by Access can use the pilot with the account-wide audience", async () => {
+  const jwt = await sign({ aud: ["other", audience], email: "new.user@example.net", sub: "second" });
+  assert.equal((await visit("/index.html", { jwt })).status, 200);
+  assert.equal((await visit("/api/plants/?lang=en", { jwt })).status, 200);
+  assert.deepEqual(limits, ["second", "second"]);
+  assert.equal(assets.length, 1);
+  assert.equal(calls.length, 1);
+});
+
+test("an otherwise valid account token cannot serve aliases, previews or other hosts", async () => {
+  for (const host of [
+    "https://abc12345-lamina-beta.lamina-n.workers.dev",
+    "https://other.lamina-n.workers.dev", web + ".example.org", web + ":8443",
+  ]) {
+    for (const path of ["/", "/main.dart.js", "/api/plants/"]) {
+      assert.equal((await visit(path, { host })).status, 403);
+    }
+  }
+  assert.equal(keyRequests.length + assets.length + calls.length + limits.length, 0);
+});
+
+test("anonymous requests cannot reach Flutter files or any catalog operation", async () => {
+  const id = "12345678-1234-4321-89ab-1234567890ab";
+  for (const path of [
+    "/", "/index.html", "/flutter_bootstrap.js", "/main.dart.js", "/manifest.json",
+    "/assets/AssetManifest.bin.json", "/canvaskit/canvaskit.wasm", "/icons/Icon-192.png",
+    "/api", "/api/plants/", "/api/plants/search/by-traits", "/api/plants/traits/options",
+    "/api/plants/" + id, "/api/plants/" + id + "/traits", "/api/unknown",
+  ]) {
+    const response = await visit(path, { jwt: null });
+    assert.equal(response.status, 403);
+    assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+  }
+  assert.equal((await visit("/main.dart.js", { jwt: null, method: "HEAD" })).status, 403);
+  assert.equal(keyRequests.length + assets.length + calls.length + limits.length, 0);
+});
+
 test("Access is mandatory for both static and API requests, even with spoofed headers", async () => {
   const other = await generateKeyPair("RS256");
   for (const jwt of [
     null, "not-a-token", valid + "," + valid, await sign({}, other.privateKey),
     await sign({ iss: "https://other.cloudflareaccess.com" }), await sign({ aud: ["other"] }),
     await sign({ exp: now - 1 }), await sign({ exp: undefined }), await sign({ nbf: now + 300 }),
-    await sign({ type: "org" }), await sign({ sub: "" }),
+    await sign({ type: "org" }), await sign({ sub: "" }), await sign({ sub: " " }),
+    await sign({ email: undefined }), await sign({ email: " " }), await sign({ email: true }),
   ]) {
     for (const path of ["/", "/api/plants/"]) {
       const result = await visit(path, { jwt, headers: {
@@ -204,7 +250,7 @@ test("no generic proxy, health, readiness, docs or Flutter fallback under /api",
 });
 
 test("unsafe methods, bodies, oversized input and upgrades never reach the origin", async () => {
-  const plain = new Request("http://beta.example.org/api/plants/");
+  const plain = new Request(web.replace("https:", "http:") + "/api/plants/");
   assert.equal((await worker.fetch(plain, env)).status, 400);
   for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"]) {
     const response = await visit("/api/plants/", { method });

@@ -8,7 +8,8 @@ const plant = /^\/plants\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}(?:\/traits
 
 function configured(env) {
   const token = env.LAMINA_ORIGIN_TOKEN;
-  return renderOrigin.test(env.LAMINA_API_ORIGIN) && accessIssuer.test(env.ACCESS_ISSUER)
+  return env.LAMINA_WEB_ORIGIN && renderOrigin.test(env.LAMINA_API_ORIGIN)
+    && accessIssuer.test(env.ACCESS_ISSUER)
     && hex32.test(env.ACCESS_AUD) && typeof token === "string" && hex32.test(token)
     && new Set(token).size > 1 && env.ASSETS?.fetch
     && env.CATALOG_BURST?.limit && env.CATALOG_MINUTE?.limit;
@@ -36,9 +37,14 @@ async function subject(request, env) {
       algorithms: ["RS256"],
       issuer: env.ACCESS_ISSUER,
       audience: env.ACCESS_AUD,
-      requiredClaims: ["exp", "sub"],
+      requiredClaims: ["exp", "sub", "email"],
     });
-    return payload.type === "app" && typeof payload.sub === "string" ? payload.sub : null;
+    // Access enforces One-time PIN. Require a signed user identity without
+    // collecting the address or using it as a rate-limit key.
+    if (payload.type !== "app" || typeof payload.email !== "string" || !payload.email.trim()) {
+      return null;
+    }
+    return typeof payload.sub === "string" && payload.sub.trim() ? payload.sub : null;
   } catch {
     return null;
   }
@@ -103,6 +109,8 @@ async function route(request, env) {
   if (!configured(env)) return error(503, "Service unavailable");
   const url = new URL(request.url);
   if (url.protocol !== "https:") return error(400, "HTTPS required");
+  // Refuse alternative hosts even if an alias or a preview is enabled later.
+  if (url.origin !== env.LAMINA_WEB_ORIGIN) return error(403, "Forbidden");
   // Avoid treating an ambiguous encoded API prefix as an asset path.
   if (url.pathname.startsWith("//") || url.pathname.split("/", 2)[1].includes("%")) {
     return error(400, "Invalid path");

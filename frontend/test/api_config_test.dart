@@ -4,6 +4,7 @@ import 'package:lamina/api_config.dart';
 void main() {
   test('production accepts HTTPS DNS endpoints and optional path prefixes', () {
     for (final url in [
+      'https://lamina-beta.lamina-n.workers.dev/api',
       'https://api.example.org',
       'https://beta-api.example.org:8443/api/v1/',
     ]) {

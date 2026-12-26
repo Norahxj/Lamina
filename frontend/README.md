@@ -19,9 +19,10 @@ Use `http://localhost:5173` for Flutter Web to match the API’s allowed browser
 
 ## Production web build
 
-Run from `frontend/`. For the [invite-only beta](../worker/README.md), use
-the approved Flutter HTTPS origin with the `/api` prefix. Replace the example
-hostname with the approved custom domain. Never use the direct Render URL.
+Run from `frontend/`. The [email-verified pilot](../worker/README.md)
+uses the same `workers.dev` hostname for Flutter and the API. Anyone with
+the link who completes Cloudflare's One-time PIN check can sign in. Use the
+`/api` prefix. Never use the direct Render URL.
 Everything compiled into Flutter is public. Keep all database settings, keys
 and private tokens on the backend.
 
@@ -29,14 +30,14 @@ and private tokens on the backend.
 
 ```bash
 flutter pub get
-API_BASE_URL='https://beta.example.org/api' dart tool/build_web.dart
+API_BASE_URL='https://lamina-beta.lamina-n.workers.dev/api' dart tool/build_web.dart
 ```
 
 **PowerShell**
 
 ```powershell
 flutter pub get
-$env:API_BASE_URL = 'https://beta.example.org/api'
+$env:API_BASE_URL = 'https://lamina-beta.lamina-n.workers.dev/api'
 dart tool/build_web.dart
 ```
 
@@ -53,9 +54,10 @@ previous build in place.
 - Running Flutter's build command directly bypasses the pre-build check.
   Release startup validates the compiled URL again before making any requests.
   There is no local fallback in release mode. Rebuild to change the URL.
-- Add the exact HTTPS origin serving the frontend to the backend's
-  `LAMINA_CORS_ORIGINS` without `/api`. Have the operator check authenticated
-  backend readiness separately, then verify an invited browser catalog request.
+- Set the backend's `LAMINA_CORS_ORIGINS` to
+  `https://lamina-beta.lamina-n.workers.dev` without `/api`. Have the operator
+  check authenticated readiness separately, then verify a catalog request
+  after email sign-in.
 
 ## Discovery
 
