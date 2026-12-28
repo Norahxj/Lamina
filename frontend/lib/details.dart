@@ -158,7 +158,14 @@ class _Overview extends StatelessWidget {
       children: [
         PlantPhoto(large: true, url: image?.url),
         if (image?.credit case final String credit)
-          Text(credit, style: t.bodySmall),
+          Text(
+            credit,
+            textDirection: TextDirection.ltr,
+            textAlign: Directionality.of(context) == TextDirection.rtl
+                ? TextAlign.right
+                : TextAlign.left,
+            style: t.bodySmall,
+          ),
       ],
     );
     final names = Column(
