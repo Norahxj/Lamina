@@ -15,6 +15,7 @@ class Fixture {
   bool empty = false;
   bool noSections = false;
   int count = 1;
+  String? photo;
   late final catalog = Catalog(
     MockClient((request) async {
       final uri = request.url;
@@ -26,6 +27,7 @@ class Fixture {
         'id': 'abc',
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
+        'image_url': photo,
       };
       final trait = {
         'trait_name': 'leaf_color',
@@ -83,7 +85,10 @@ class Fixture {
               'care_instructions': noSections
                   ? 'Sample care instructions'
                   : 'Care A',
-              'images': [],
+              'images': [
+                if (photo != null)
+                  {'image_url': photo, 'attribution': 'Photographer'},
+              ],
               'distributions': noSections
                   ? []
                   : [
@@ -295,6 +300,22 @@ void main() {
       expect(find.textContaining('Sample'), findsNothing);
     },
   );
+
+  testWidgets('cards and details show the same photo, details credit it', (
+    tester,
+  ) async {
+    f.photo = '/photos/a.webp';
+    await start(tester);
+    final url = Uri.base.resolve('/photos/a.webp').toString();
+    final photo = find.byType(PlantPhoto);
+    expect(tester.widget<PlantPhoto>(photo).url, url);
+    await tap(tester, find.byType(PlantCard));
+    expect(tester.widget<PlantPhoto>(photo).url, url);
+    expect(find.text('Photographer'), findsOneWidget);
+    // Test requests for images fail, so the placeholder must take over.
+    expect(find.bySemanticsLabel('لا تتوفر صورة'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('empty filter results can be cleared and use localized counts', (
     tester,

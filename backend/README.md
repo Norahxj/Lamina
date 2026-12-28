@@ -169,6 +169,9 @@ looks like this.
 Display labels fall back to codes. Send codes as filter values. Search supports
 `leaf_color`, `flower_color`, `leaf_shape` and `plant_type`.
 
+Plants in list and trait search responses include `image_url`, the first image
+of the plant or `null`. It is the same image as the first one in `plant.images`.
+
 Each entry in `plant.images` contains `id`, `image_url`, `image_type` and
 `attribution`. Each entry in `plant.distributions` contains `region_id`,
 localized `region_name`, `occurrence_status`, `source` and `last_verified`.
