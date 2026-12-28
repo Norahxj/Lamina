@@ -1,0 +1,52 @@
+name: lamina
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: lamina_local
+      POSTGRES_USER: lamina
+      POSTGRES_PASSWORD: lamina
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lamina", "-d", "lamina_local"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  setup:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: setup
+    environment:
+      PGHOST: db
+      PGDATABASE: lamina_local
+      PGUSER: lamina
+      PGPASSWORD: lamina
+      PGSSLMODE: disable
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      target: api
+    environment:
+      LAMINA_ENV: development
+      LAMINA_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      DB_HOST: db
+      DB_NAME: lamina_local
+      DB_USER: lamina
+      DB_PASSWORD: lamina
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+volumes:
+  db-data:
