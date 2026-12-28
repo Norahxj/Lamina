@@ -15,6 +15,7 @@ class Settings:
     origins: tuple[str, ...]
     database_url: URL = field(repr=False)
     origin_token: bytes | None = field(repr=False, default=None)
+    plantnet_api_key: str | None = field(repr=False, default=None)
 
 
 def production_mode(env: Mapping[str, str]) -> bool:
@@ -114,4 +115,5 @@ def settings_from_env(env: Mapping[str, str]) -> Settings:
     return Settings(
         production=production, docs_enabled=docs == "true", origins=origins,
         database_url=url, origin_token=origin_token,
+        plantnet_api_key=env.get("PLANTNET_API_KEY", "").strip() or None,
     )

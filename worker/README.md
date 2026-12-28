@@ -28,7 +28,8 @@ approved. A deployment makes the hostname reachable immediately.
    protects assets too. Only GET and HEAD go to the asset binding, without
    browser headers. Flutter uses fragment navigation. There is no SPA fallback.
 3. The browser uses `https://lamina-beta.lamina-n.workers.dev/api` as its API base.
-   Only GET is accepted under `/api`. The Worker removes that prefix and
+   Only GET is accepted under `/api`, except for photo identification below.
+   The Worker removes that prefix and
    forwards the five [catalog routes](../backend/README.md#catalog) and
    their supported query keys to one fixed HTTPS Render hostname.
    Use canonical hyphenated UUIDs and the trailing slash on `/api/plants/`.
@@ -39,7 +40,12 @@ approved. A deployment makes the hostname reachable immediately.
    Access identity or the caller's origin header. It declines redirects,
    filters response headers and replaces unexpected upstream pages with
    generic errors. Responses use private, no-store caching.
-5. FastAPI verifies the shared origin credential independently. It cannot
+5. `POST /api/plants/identify` is the only route that accepts a body. It needs
+   the pilot's own `Origin`, an optional `lang`, a JPEG or PNG content type and a
+   `Content-Length` of at most 4 MB. The Worker forwards the photo without
+   storing it and allows 20 seconds. Each tester can send 5 photos a minute.
+   Pl@ntNet's daily quota is shared by all testers.
+6. FastAPI verifies the shared origin credential independently. It cannot
    determine tester identity from this credential. Treat disclosure as an
    immediate incident because its holder could bypass Access and Worker limits.
 
@@ -108,7 +114,7 @@ origin. Disable caching rules that override private responses.
   preview links and any parallel static hosting cannot serve the build outside
   Access. If previews are later approved, isolate their audience, secrets and
   backend from production and verify Access independently.
-- Keep both [rate-limit bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
+- Keep all three [rate-limit bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
   in distinct account-unique namespaces. Confirm the template IDs are free.
   Each catalog request uses the verified subject, so testers sharing a mobile
   IP have separate budgets. Limits are 10 per 10 seconds and 60 per minute.
@@ -118,7 +124,7 @@ origin. Disable caching rules that override private responses.
   Worker, tuned for shared networks. Confirm plan support, namespace quotas
   and CPU headroom. Worker-first assets consume invocations too. Direct
   Render traffic needs independent provider abuse controls.
-- Reject request bodies and upgrades. The Worker limits application headers
+- Reject upgrades, and request bodies outside photo identification. The Worker limits application headers
   to 32 KiB, assertions to 16 KiB and encoded API queries to 8,192 bytes.
   Keep upstream header, body and connection limits enabled. The origin fetch
   timeout is six seconds. The existing Flutter client times out at eight.

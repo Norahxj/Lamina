@@ -158,6 +158,8 @@ void main() {
     request.completeError(Exception('offline'));
     await tester.pumpAndSettle();
     expect(find.text('تعذّر تحميل النباتات'), findsOneWidget);
+    await tester.ensureVisible(find.text('إعادة المحاولة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إعادة المحاولة'));
     await tester.pumpAndSettle();
     expect(find.text('لا تتوفر نباتات حاليًا'), findsOneWidget);

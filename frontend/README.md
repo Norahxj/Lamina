@@ -65,6 +65,8 @@ previous build in place.
 - Traits loads localized choices from `/plants/traits/options`. Select up to one value per trait. Results use `/plants/search/by-traits` with the selected codes for leaf color, flower color, leaf shape and plant type. Remove a chip to refresh results.
 - Tap a card to load `/plants/{id}` and `/plants/{id}/traits`. Switch languages on any screen. Back returns to the previous search.
 
+- On Home, tap "Identify a plant by photo" to take or choose a photo. The browser opens the phone's own camera app, so the page needs no camera permission. The photo is resized to 1280 pixels, which also removes its metadata, and is sent to `POST /plants/identify` only after tapping Identify. Results are ranked suggestions with Pl@ntNet's confidence score.
+
 Current catalog entries are unverified demo data. Regional records do not establish plant occurrence. The Saudi shortcut links to the full catalog pending verified regional data. Learn and the daily fact remain pending.
 
 List responses contain no photos. Cards use a sage leaf placeholder. Details use the first API image when available and fall back to the leaf if it fails to load.

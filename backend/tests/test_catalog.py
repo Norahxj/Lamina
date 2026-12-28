@@ -258,5 +258,7 @@ def test_cors(client):
     response = client.get("/plants/", headers={"Origin": "https://example.org"})
     assert "access-control-allow-origin" not in response.headers
     headers["Access-Control-Request-Method"] = "POST"
+    assert client.options("/plants/identify", headers=headers).status_code == 200
+    headers["Access-Control-Request-Method"] = "DELETE"
     assert client.options("/plants/", headers=headers).status_code == 400
     assert client.post("/plants/").status_code == 405

@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from importlib import import_module
 from unittest.mock import patch
 
+import httpx2
 import pytest
 from fastapi import Request
 from fastapi.testclient import TestClient
@@ -303,3 +304,24 @@ def test_local_startup_requires_existing_database_settings(missing):
             import_module("app.database")
         load_local.assert_called_once()
         create_engine.assert_not_called()
+
+
+def test_production_accepts_only_sized_photo_posts():
+    photo = b"\xff\xd8\xffphoto"
+    oversized = photo + b"x" * (4 * 1024 * 1024)
+    path = "/plants/identify"
+    headers = {"Content-Type": "image/jpeg"}
+    plantnet = httpx2.Response(404)
+    with (
+        production_client(PLANTNET_API_KEY="private-key") as (client, _),
+        patch("httpx2.post", return_value=plantnet) as post,
+    ):
+        assert client.post(path, content=photo, headers=headers).status_code == 403
+        client.headers["X-Lamina-Origin-Token"] = VALID["LAMINA_ORIGIN_TOKEN"]
+        assert client.get(path).status_code == 405
+        assert client.post(path, content=iter([photo]), headers=headers).status_code == 411
+        assert client.post(path, content=oversized, headers=headers).status_code == 413
+        post.assert_not_called()
+        response = client.post(path, content=photo, headers=headers)
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "private, no-store"

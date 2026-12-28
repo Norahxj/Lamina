@@ -28,6 +28,11 @@
       "name": "CATALOG_MINUTE",
       "namespace_id": "22602",
       "simple": { "limit": 60, "period": 60 }
+    },
+    {
+      "name": "IDENTIFY_MINUTE",
+      "namespace_id": "22603",
+      "simple": { "limit": 5, "period": 60 }
     }
   ]
 }

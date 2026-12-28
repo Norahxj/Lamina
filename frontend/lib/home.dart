@@ -15,11 +15,13 @@ class Home extends StatelessWidget {
     required this.retry,
     required this.select,
     required this.open,
+    required this.identify,
   });
   final Future<List<Plant>> preview;
   final VoidCallback retry;
   final ValueChanged<PageTab> select;
   final ValueChanged<Plant> open;
+  final VoidCallback identify;
 
   @override
   Widget build(BuildContext context) {
@@ -95,6 +97,30 @@ class Home extends StatelessWidget {
         Text(s.intro, style: t.bodyLarge),
         const SizedBox(height: Space.lg),
         PlantSearch(open: explore),
+        const SizedBox(height: Space.md),
+        Panel(
+          onTap: identify,
+          padding: Space.md,
+          child: Row(
+            spacing: Space.md,
+            children: [
+              const CircleAvatar(
+                radius: 24,
+                backgroundColor: Palette.green,
+                child: Icon(Icons.photo_camera_outlined, color: Palette.white),
+              ),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(s.identify, style: t.titleMedium),
+                    Text(s.identifyHint, style: t.bodyMedium),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
         const SizedBox(height: Space.md),
         CardRows(
           [

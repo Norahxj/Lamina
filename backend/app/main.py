@@ -10,7 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import engine, settings
-from app.routers import plants
+from app.routers import identify, plants
 
 
 logger = logging.getLogger(__name__)
@@ -72,8 +72,23 @@ if settings.origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
     )
+
+
+async def identification_response(request: Request, call_next):
+    if request.method != "POST":
+        return JSONResponse(
+            status_code=405, content={"detail": "Method not allowed"}, headers={"Allow": "POST"}
+        )
+    length = request.headers.get("content-length", "")
+    if "transfer-encoding" in request.headers or not re.fullmatch(r"[0-9]{1,8}", length):
+        return JSONResponse(status_code=411, content={"detail": "Content-Length required"})
+    if int(length) > identify.MAX_PHOTO_BYTES:
+        return JSONResponse(status_code=413, content={"detail": "Photo is larger than 4 MB"})
+    return await call_next(request)
+
 
 if settings.production:
     @app.middleware("http")
@@ -96,6 +111,8 @@ if settings.production:
         )
         if not probe and not authenticated:
             response = JSONResponse(status_code=403, content={"detail": "Forbidden"})
+        elif request.scope["path"] == "/plants/identify":
+            response = await identification_response(request, call_next)
         elif request.method != "GET":
             response = JSONResponse(
                 status_code=405, content={"detail": "Method not allowed"}, headers={"Allow": "GET"}
@@ -110,6 +127,7 @@ if settings.production:
 
 
 app.include_router(plants.router)
+app.include_router(identify.router)
 
 
 @app.get("/")

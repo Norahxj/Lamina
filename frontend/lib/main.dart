@@ -7,6 +7,7 @@ import 'components.dart';
 import 'details.dart';
 import 'discovery.dart';
 import 'home.dart';
+import 'identify.dart';
 import 'l10n/generated/strings.dart';
 import 'theme.dart';
 
@@ -17,9 +18,10 @@ void main() {
 }
 
 class Lamina extends StatefulWidget {
-  const Lamina({super.key, this.load, this.catalog});
+  const Lamina({super.key, this.load, this.catalog, this.identifier});
   final Catalog? catalog;
   final Future<List<Plant>> Function(String)? load;
+  final Identifier? identifier;
   @override
   State<Lamina> createState() => _LaminaState();
 }
@@ -64,6 +66,21 @@ class _LaminaState extends State<Lamina> {
             MaterialPageRoute<void>(
               builder: (_) =>
                   PlantPage(catalog: catalog, id: plant.id, toggle: toggle),
+            ),
+          );
+        }
+
+        void identify() {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => IdentifyPage(
+                toggle: toggle,
+                open: open,
+                identifier:
+                    widget.identifier ??
+                    (photo, language) =>
+                        requestCandidates(client, photo, language),
+              ),
             ),
           );
         }
@@ -141,6 +158,7 @@ class _LaminaState extends State<Lamina> {
                           retry: () => setState(refresh),
                           select: select,
                           open: open,
+                          identify: identify,
                         )
                       else if (tab == PageTab.explore)
                         Explore(catalog: catalog, open: open)
