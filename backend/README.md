@@ -187,7 +187,9 @@ A fact can have several sources.
 
 Each entry in `plant.images` contains `id`, `image_url`, `image_type`,
 `attribution`, `photographer`, `license` and `source_url`. The last three can be
-`null` for older images, whose full credit is in `attribution`.
+`null` for older images, whose full credit is in `attribution`. When they are set,
+`attribution` holds only a note about changes to the photo, such as
+"Resized and cropped", which CC BY licenses require.
 
 Each entry in `plant.distributions` contains `region_id`, localized `region_name`,
 `occurrence_status`, `source` and `last_verified`.
