@@ -65,6 +65,36 @@ VALUES lists used here. They are not a general SQL parser.
 - The remaining tables, including users and learning content, stay empty.
   Never clone the local database into the beta.
 
+## TLS trust for the initializer
+
+The initializer always uses `sslmode=verify-full` to verify the certificate
+chain and the full database hostname. Leave `LAMINA_BETA_DB_CA` unset or set
+it to `system` to keep libpq's default trust roots. This mode needs no Certifi
+installation. Empty values, paths and other source names are rejected.
+
+If the local libpq trust store lacks the required roots, explicitly select
+`certifi` in the isolated operator shell. For a new environment, install the
+optional [pinned wheel](requirements-certifi.txt) separately from the backend
+runtime dependencies. Skip installation if the reviewed package is present.
+
+```sh
+python -m pip install --require-hashes --only-binary=:all: -r database/requirements-certifi.txt
+```
+
+In PowerShell, select the reviewed bundle for this shell with
+`$env:LAMINA_BETA_DB_CA = 'certifi'`. This mode requires TLS 1.2 or newer and
+disables automatic client certificates. The runner verifies the installed
+version, file location under the Python environment and SHA-256 of the PEM
+before prompting and again before connecting. It passes the verified file
+directly to libpq as `sslrootcert`. A verification or connection failure stops
+the run without a retry or fallback. Keep the operator environment protected
+from changes during the run.
+
+For an upgrade, verify the official wheel checksum and its `certifi/cacert.pem`
+contents independently. Review the version and wheel hash in
+`requirements-certifi.txt` together with `CERTIFI_VERSION` and the separate
+PEM hash in `beta_init.py`. Never update these pins automatically.
+
 ## Future operator procedure, only after separate approval
 
 1. Obtain approval for a **specific fresh beta target and reviewed revision**.
@@ -76,26 +106,28 @@ VALUES lists used here. They are not a general SQL parser.
    Use a supported UTF-8 PostgreSQL server with built-in `gen_random_uuid()`,
    an empty `public` schema, no other application schemas and no concurrent
    writers. Only the trusted setup role should have schema creation privileges.
-   Use a direct TLS endpoint with a system-trusted certificate. The runner
+   Use a direct TLS endpoint trusted by the selected CA source. The runner
    requires [full hostname verification](https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNECT-SSLROOTCERT)
    and rejects private, mixed or local DNS results. If provider-managed objects
    or networking conflict with these checks, stop for review.
-3. In that shell set only the four target variables below through a secure
-   process environment. Remove inherited `PG*` settings from that isolated
+3. In that shell set the four required target variables below and optionally
+   select the CA source. Remove inherited `PG*` settings from that isolated
    shell. The runner ignores application `DB_*` settings and connection URLs.
    Never put a password or a connection string in the command line, repository,
    shell history or logs.
 
-| Variable | Required value |
+| Variable | Value |
 | --- | --- |
 | `LAMINA_BETA_DB_HOST` | One lowercase, fully qualified DNS hostname without a scheme or port |
 | `LAMINA_BETA_DB_PORT` | Explicit TCP port in the range 1–65535 |
 | `LAMINA_BETA_DB_NAME` | Exactly `lamina_beta` or that name followed by an underscore and one lowercase alphanumeric provider suffix |
 | `LAMINA_BETA_DB_USER` | Dedicated setup role with a simple lowercase identifier and USAGE and CREATE on public |
+| `LAMINA_BETA_DB_CA` | Optional, exactly `system` (default) or `certifi` |
 
 4. Run `python -B database/beta_init.py --check-target`. This validates the
-   files and variable formats offline. Independently compare the target with
-   the approved provider record. The check does not resolve DNS or connect.
+   SQL files, target formats, CA selection and any selected Certifi bundle
+   offline. Independently compare the target with the approved provider
+   record. The check does not resolve DNS, connect or verify a server.
 5. **Only after explicit authorization**, the one-time command is
    `python -B database/beta_init.py --apply`. At the hidden terminal prompt,
    type `INITIALIZE <host>:<port>/<database>` using the exact approved values

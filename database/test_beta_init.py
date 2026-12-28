@@ -3,10 +3,12 @@
 import io
 import os
 import re
+import socket
 import sys
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
+from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
 
 import beta_init as init
@@ -14,6 +16,11 @@ import beta_plan as plan
 
 
 class PlanTests(unittest.TestCase):
+    def test_optional_certifi_pin_matches_initializer(self):
+        requirements = (plan.ROOT / "requirements-certifi.txt").read_text(encoding="utf-8")
+        self.assertIn(f"certifi=={init.CERTIFI_VERSION} ", requirements)
+        self.assertRegex(requirements, r"--hash=sha256:[0-9a-f]{64}\s*$")
+
     def test_baseline_and_order(self):
         sql = plan.load_plan()
         self.assertEqual(list(sql), [
@@ -108,6 +115,7 @@ APPROVAL = "INITIALIZE beta.example.org:5432/lamina_beta"
 class SafetyTests(unittest.TestCase):
     def setUp(self):
         self.enterContext(patch.dict(os.environ, TARGET, clear=True))
+        self.distribution = self.enterContext(patch.object(init, "distribution"))
         self.driver = MagicMock()
         self.enterContext(patch.dict(sys.modules, {"psycopg": self.driver}))
         self.dns = self.enterContext(patch("socket.getaddrinfo"))
@@ -173,10 +181,95 @@ class SafetyTests(unittest.TestCase):
         self.dns.assert_not_called()
         self.driver.connect.assert_not_called()
 
-    def test_mixed_dns_answers_are_rejected(self):
-        self.dns.return_value.append((None, None, None, None, ("::1", 5432)))
-        self.assertEqual(init.main(["--apply"]), 1)
+    def assert_dns_refused(self, *addresses, error=None):
+        self.dns.reset_mock()
+        self.dns.return_value = [(None, None, None, None, (addr, 5432)) for addr in addresses]
+        self.dns.side_effect = error
+        self.prompt.reset_mock()
+        self.prompt.side_effect = [APPROVAL]
+        start = self.output.tell()
+        stderr = io.StringIO()
+        stderr.isatty = lambda: True
+        with redirect_stderr(stderr):
+            self.assertEqual(init.main(["--apply"]), 1)
+
+        self.dns.assert_called_once_with(
+            TARGET["LAMINA_BETA_DB_HOST"], 5432, type=socket.SOCK_STREAM
+        )
+        self.prompt.assert_called_once_with(
+            "Type INITIALIZE host:port/database for the approved target: "
+        )
         self.driver.connect.assert_not_called()
+        stdout = self.output.getvalue()[start:]
+        self.assertNotIn("DNS", stdout)
+        self.assertNotIn("public unicast", stdout)
+        message = stderr.getvalue()
+        canonical = [str(init.ip_address(addr)) for addr in addresses]
+        for value in (
+            *addresses, *canonical, TARGET["LAMINA_BETA_DB_HOST"], TARGET["LAMINA_BETA_DB_USER"],
+            "hidden-input", "private diagnostics", "Traceback",
+        ):
+            self.assertNotIn(value, stdout + message)
+        return message
+
+    def test_valid_dns_answers_preserve_first_address(self):
+        target = init.read_target(TARGET)
+        v4, v6 = "1.1.1.1", "2606:4700:4700::1111"
+        for addresses in ((v4,), (v6,), (v6, v4), (v4, v6)):
+            with self.subTest(addresses=addresses):
+                self.dns.reset_mock()
+                self.dns.return_value = [(None, None, None, None, (a, 5432)) for a in addresses]
+                self.assertEqual(init.public_address(target), addresses[0])
+                self.dns.assert_called_once_with(target.host, target.port, type=socket.SOCK_STREAM)
+        self.assertEqual(self.output.getvalue(), "")
+
+    def test_empty_dns_answers_are_distinct(self):
+        self.assertEqual(
+            self.assert_dns_refused(),
+            "Target must resolve exclusively to public unicast addresses. DNS returned no addresses.\n",
+        )
+
+    def test_mixed_dns_answers_are_rejected(self):
+        message = self.assert_dns_refused("1.1.1.1", "::1")
+        self.assertIn("IPv4 total=1 rejected=0 | IPv6 total=1 rejected=1", message)
+        self.assertIn("IPv6_loopback=1", message)
+
+    def test_mixed_ipv4_counts_include_each_rejected_record(self):
+        self.assertEqual(
+            self.assert_dns_refused("1.1.1.1", "10.0.0.9", "10.0.0.9"),
+            "Target must resolve exclusively to public unicast addresses. "
+            "IPv4 total=3 rejected=2 | IPv4_non_global=2 | IPv4_private=2 | "
+            "IPv6 total=0 rejected=0\n",
+        )
+
+    def test_rejections_are_counted_separately_by_family(self):
+        message = self.assert_dns_refused("224.0.0.1", "1.1.1.1", "fe80::1234")
+        self.assertIn("IPv4 total=2 rejected=1", message)
+        self.assertIn("IPv4_multicast=1", message)
+        self.assertIn("IPv6 total=1 rejected=1", message)
+        self.assertIn("IPv6_link_local=1", message)
+        self.assertNotIn("IPv4_link_local", message)
+        self.assertNotIn("IPv6_multicast", message)
+
+    def test_dns_rejection_categories(self):
+        for addr, label in (
+            ("127.0.0.1", "IPv4_loopback"),
+            ("169.254.0.1", "IPv4_link_local"),
+            ("fe80::1234", "IPv6_link_local"),
+            ("224.0.0.1", "IPv4_multicast"),
+            ("240.0.0.1", "IPv4_reserved"),
+            ("0.0.0.0", "IPv4_unspecified"),
+            ("::ffff:10.0.0.9", "IPv6_ipv4_mapped"),
+        ):
+            with self.subTest(category=label):
+                self.assertIn(f"{label}=1", self.assert_dns_refused(addr))
+
+    def test_dns_resolver_error_stays_generic(self):
+        error = socket.gaierror("private diagnostics " + TARGET["LAMINA_BETA_DB_HOST"])
+        self.assertEqual(
+            self.assert_dns_refused(error=error),
+            "Initialization stopped. Verify target state before retrying.\n",
+        )
 
     def simulate(self, failure=None):
         context = self.driver.connect.return_value
@@ -215,8 +308,129 @@ class SafetyTests(unittest.TestCase):
         self.assertFalse(kwargs["autocommit"])
         self.assertEqual(kwargs["hostaddr"], "1.1.1.1")
         self.assertEqual(kwargs["sslmode"], "verify-full")
+        self.assertEqual(kwargs["sslrootcert"], "system")
+        self.assertEqual(kwargs["gssencmode"], "disable")
+        self.assertNotIn("sslcertmode", kwargs)
+        self.assertNotIn("ssl_min_protocol_version", kwargs)
+        self.distribution.assert_not_called()
         self.assertIn("current_database()", init.PREFLIGHT)
         self.assertIn("pg_class", init.PREFLIGHT)
+
+    def test_explicit_system_needs_no_certifi(self):
+        os.environ["LAMINA_BETA_DB_CA"] = "system"
+        self.simulate()
+        self.assertEqual(self.driver.connect.call_args.kwargs["sslrootcert"], "system")
+        self.distribution.assert_not_called()
+
+    def use_certifi(self):
+        # Use a known local file as a stand-in for the PEM without writing a fixture.
+        os.environ["LAMINA_BETA_DB_CA"] = "certifi"
+        bundle = Path(__file__).resolve()
+        package = self.distribution.return_value
+        package.version = init.CERTIFI_VERSION
+        package.locate_file.return_value = bundle
+        self.enterContext(patch.object(sys, "prefix", str(bundle.parent)))
+        digest = sha256(bundle.read_bytes()).hexdigest()
+        self.enterContext(patch.object(init, "CERTIFI_PEM_SHA256", digest))
+        return bundle
+
+    def assert_ca_refused(self, message):
+        start = self.output.tell()
+        self.assertEqual(init.main(["--apply"]), 1)
+        self.assertIn(message, self.output.getvalue()[start:])
+        self.assertNotRegex(self.output.getvalue(), "private-path|hidden-input|beta.example.org")
+        self.prompt.assert_not_called()
+        self.dns.assert_not_called()
+        self.driver.connect.assert_not_called()
+
+    def test_invalid_ca_sources_refused_before_prompt(self):
+        for source in ("", "auto", "CERTIFI", "system ", "disable", "/private-path/ca.pem"):
+            with self.subTest(source=source):
+                os.environ["LAMINA_BETA_DB_CA"] = source
+                self.assert_ca_refused("Unsupported CA trust source")
+        self.distribution.assert_not_called()
+
+    def test_certifi_check_target_is_offline(self):
+        self.use_certifi()
+        self.assertEqual(init.main(["--check-target"]), 0)
+        self.distribution.assert_called_once_with("certifi")
+        self.distribution.return_value.locate_file.assert_called_once_with("certifi/cacert.pem")
+        self.prompt.assert_not_called()
+        self.dns.assert_not_called()
+        self.driver.connect.assert_not_called()
+
+    def test_certifi_rejects_libpq_override(self):
+        self.use_certifi()
+        os.environ["PGSSLROOTCERT"] = "/private-path/ca.pem"
+        self.assert_ca_refused("Use a clean shell without PG* variables.")
+
+    def test_certifi_connection_preserves_verification_and_plan(self):
+        bundle = self.use_certifi()
+        self.assertEqual(self.simulate(), list(plan.load_plan().values()))
+        kwargs = self.driver.connect.call_args.kwargs
+        self.assertEqual(kwargs["host"], TARGET["LAMINA_BETA_DB_HOST"])
+        self.assertEqual(kwargs["hostaddr"], "1.1.1.1")
+        self.assertEqual(kwargs["sslmode"], "verify-full")
+        self.assertEqual(kwargs["sslrootcert"], str(bundle))
+        self.assertEqual(kwargs["ssl_min_protocol_version"], "TLSv1.2")
+        self.assertEqual(kwargs["sslcertmode"], "disable")
+        self.assertEqual(kwargs["gssencmode"], "disable")
+        self.assertFalse(kwargs["autocommit"])
+        self.assertNotIn(str(bundle), self.output.getvalue())
+
+    def test_certifi_seed_failure_aborts_transaction(self):
+        self.use_certifi()
+        self.assertEqual(self.simulate("seed"), list(plan.load_plan().values())[:2])
+
+    def test_missing_certifi_has_no_fallback(self):
+        os.environ["LAMINA_BETA_DB_CA"] = "certifi"
+        self.distribution.side_effect = init.PackageNotFoundError("private-path")
+        self.assertEqual(init.main(["--check-target"]), 1)
+        self.assert_ca_refused("Reviewed Certifi dependency is missing")
+
+    def test_unreviewed_certifi_version(self):
+        self.use_certifi()
+        self.distribution.return_value.version = "0.0.0"
+        self.assert_ca_refused("Unreviewed Certifi version")
+
+    def test_missing_or_unreadable_certifi_file(self):
+        bundle = self.use_certifi()
+        with patch.object(Path, "read_bytes", side_effect=PermissionError("private-path")):
+            self.assert_ca_refused("CA bundle verification failed")
+        self.distribution.return_value.locate_file.return_value = bundle / "private-path"
+        self.assert_ca_refused("CA bundle verification failed")
+
+    def test_redirected_certifi_file(self):
+        self.use_certifi()
+        with patch.object(Path, "is_symlink", return_value=True):
+            self.assert_ca_refused("Redirected CA bundle refused")
+
+    def test_certifi_outside_environment(self):
+        bundle = self.use_certifi()
+        with patch.object(sys, "prefix", str(bundle.parent / "private-path")):
+            self.assert_ca_refused("Unexpected CA bundle location")
+
+    def test_changed_certifi_digest(self):
+        self.use_certifi()
+        with patch.object(Path, "read_bytes", return_value=b"modified"):
+            self.assert_ca_refused("CA bundle integrity check failed")
+
+    def test_certifi_rechecked_after_approval(self):
+        bundle = self.use_certifi()
+        with patch.object(Path, "read_bytes", side_effect=[bundle.read_bytes(), b"modified"]):
+            self.assertEqual(init.main(["--apply"]), 1)
+        self.assertEqual(self.prompt.call_count, 2)
+        self.assertIn("CA bundle integrity check failed", self.output.getvalue())
+        self.driver.connect.assert_not_called()
+
+    def test_certifi_connection_error_never_retries_or_exposes_details(self):
+        bundle = self.use_certifi()
+        self.driver.connect.side_effect = RuntimeError(f"private-path {bundle} hidden-input")
+        self.assertEqual(init.main(["--apply"]), 1)
+        self.driver.connect.assert_called_once()
+        self.assertEqual(self.driver.connect.call_args.kwargs["sslrootcert"], str(bundle))
+        self.assertNotRegex(self.output.getvalue(), "private-path|hidden-input|beta.example.org")
+        self.assertNotIn(str(bundle), self.output.getvalue())
 
     def test_busy(self):
         self.assertEqual(self.simulate("busy"), [])

@@ -7,9 +7,16 @@ import socket
 import sys
 import warnings
 from dataclasses import dataclass
+from hashlib import sha256
+from importlib.metadata import PackageNotFoundError, distribution
 from ipaddress import ip_address
+from pathlib import Path
 
 from beta_plan import COUNTS, EMPTY, Refused, load_plan
+
+# Review the installed PEM and the wheel in requirements-certifi.txt together.
+CERTIFI_VERSION = "2026.11.20"
+CERTIFI_PEM_SHA256 = "bb92c6ac31c92f4f553bffd6bf093db02c858c23e111b0b4df9bafa3fdbe00d1"
 
 
 @dataclass(frozen=True, repr=False)
@@ -18,6 +25,31 @@ class Target:
     port: int
     name: str
     user: str
+    ca_source: str = "system"
+
+
+def resolve_sslrootcert(source):
+    if source == "system":
+        return "system"
+    if source != "certifi":
+        raise Refused("Unsupported CA trust source.")
+
+    try:
+        package = distribution("certifi")
+        if package.version != CERTIFI_VERSION:
+            raise Refused("Unreviewed Certifi version.")
+        bundle = Path(package.locate_file("certifi/cacert.pem"))
+        if bundle.is_symlink() or bundle.resolve(strict=True) != bundle:
+            raise Refused("Redirected CA bundle refused.")
+        if not bundle.is_relative_to(Path(sys.prefix).resolve()) or not bundle.is_file():
+            raise Refused("Unexpected CA bundle location.")
+        if sha256(bundle.read_bytes()).hexdigest() != CERTIFI_PEM_SHA256:
+            raise Refused("CA bundle integrity check failed.")
+        return str(bundle)
+    except PackageNotFoundError:
+        raise Refused("Reviewed Certifi dependency is missing.") from None
+    except (OSError, RuntimeError, TypeError, ValueError):
+        raise Refused("CA bundle verification failed.") from None
 
 
 def read_target(env):
@@ -42,16 +74,46 @@ def read_target(env):
         raise Refused("Only a dedicated Lamina beta database is permitted.")
     if not re.fullmatch("[a-z_][a-z0-9_]{0,62}", user):
         raise Refused("A dedicated initialization role is required.")
-    return Target(host, int(port), name, user)
+    ca_source = env.get("LAMINA_BETA_DB_CA", "system")
+    resolve_sslrootcert(ca_source)
+    return Target(host, int(port), name, user, ca_source)
 
 
 def public_address(target):
     answers = socket.getaddrinfo(target.host, target.port, type=socket.SOCK_STREAM)
     addresses = [ip_address(answer[4][0]) for answer in answers]
-    if not addresses or any(
-        not addr.is_global or addr.is_multicast or addr.is_reserved for addr in addresses
-    ):
-        raise Refused("Target must resolve exclusively to public unicast addresses.")
+    reason = "Target must resolve exclusively to public unicast addresses."
+    if not addresses:
+        raise Refused(f"{reason} DNS returned no addresses.")
+
+    rejected = [
+        addr for addr in addresses
+        if not addr.is_global or addr.is_multicast or addr.is_reserved
+    ]
+    if rejected:
+        # Report only counts from this lookup. Categories can overlap.
+        details = []
+        for version in (4, 6):
+            total = sum(addr.version == version for addr in addresses)
+            unsafe = [addr for addr in rejected if addr.version == version]
+            details.append(f"IPv{version} total={total} rejected={len(unsafe)}")
+            if not unsafe:
+                continue
+            categories = {
+                "non_global": sum(not a.is_global for a in unsafe),
+                "private": sum(a.is_private for a in unsafe),
+                "reserved": sum(a.is_reserved for a in unsafe),
+                "multicast": sum(a.is_multicast for a in unsafe),
+                "loopback": sum(a.is_loopback for a in unsafe),
+                "link_local": sum(a.is_link_local for a in unsafe),
+                "unspecified": sum(a.is_unspecified for a in unsafe),
+                "ipv4_mapped": sum(getattr(a, "ipv4_mapped", None) is not None for a in unsafe),
+            }
+            details.extend(
+                f"IPv{version}_{name}={count}" for name, count in categories.items() if count
+            )
+        raise Refused(f"{reason} " + " | ".join(details))
+
     # Pin the validated address, retaining the DNS name for certificate checks.
     return str(addresses[0])
 
@@ -128,11 +190,18 @@ def apply(target, plan):
 
     import psycopg  # Only the approved path needs the backend dependency.
 
+    # Recheck the selected bundle after the interactive prompts. Never retry with another CA.
+    sslrootcert = resolve_sslrootcert(target.ca_source)
+    tls_options = {}
+    if target.ca_source == "certifi":
+        tls_options = {"sslcertmode": "disable", "ssl_min_protocol_version": "TLSv1.2"}
+
     with psycopg.connect(
         host=target.host, hostaddr=address, port=target.port,
         dbname=target.name, user=target.user, password=password,
-        sslmode="verify-full", sslrootcert="system", gssencmode="disable",
+        sslmode="verify-full", sslrootcert=sslrootcert, gssencmode="disable",
         client_encoding="UTF8", connect_timeout=5, autocommit=False,
+        **tls_options,
     ) as conn:
         initialize(conn, target, plan)
 
