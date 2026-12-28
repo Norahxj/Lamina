@@ -39,33 +39,24 @@ class Panel extends StatelessWidget {
 }
 
 class ActionLink extends StatelessWidget {
-  const ActionLink(this.label, this.onTap, {super.key, this.arrow = false});
+  const ActionLink(this.label, this.onTap, {super.key});
   final String label;
-  final VoidCallback onTap;
-  final bool arrow;
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) => TextButton(
     style: TextButton.styleFrom(
       minimumSize: const Size(48, 48),
-      padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm),
     ),
     onPressed: onTap,
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(child: Text(label)),
-        if (arrow) ...[
-          const SizedBox(width: Space.xs),
-          const Icon(Icons.arrow_forward, size: 18),
-        ],
-      ],
-    ),
+    child: Text(label),
   );
 }
 
 class SectionHeader extends StatelessWidget {
-  const SectionHeader(this.title, this.action, {super.key});
+  const SectionHeader(this.title, this.action, {super.key, this.style});
   final String title;
+  final TextStyle? style;
   final Widget action;
   @override
   Widget build(BuildContext context) => Wrap(
@@ -75,7 +66,10 @@ class SectionHeader extends StatelessWidget {
     children: [
       Semantics(
         header: true,
-        child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        child: Text(
+          title,
+          style: style ?? Theme.of(context).textTheme.titleLarge,
+        ),
       ),
       action,
     ],
@@ -143,6 +137,12 @@ class CardRows extends StatelessWidget {
   }
 }
 
+int _gridColumns(BuildContext context, double width, int count) {
+  final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+  if (width < 280 * scale) return 1;
+  return count >= 3 && width >= 620 * scale ? 3 : 2;
+}
+
 class PlantGrid extends StatelessWidget {
   const PlantGrid(
     this.plants, {
@@ -157,12 +157,9 @@ class PlantGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-      final columns = plants.length == 1 || box.maxWidth < 280 * scale
+      final columns = plants.length == 1
           ? 1
-          : !preview && plants.length >= 3 && box.maxWidth >= 620 * scale
-          ? 3
-          : 2;
+          : _gridColumns(context, box.maxWidth, preview ? 2 : plants.length);
       return CardRows(
         [
           for (final plant in plants)
@@ -173,6 +170,83 @@ class PlantGrid extends StatelessWidget {
       );
     },
   );
+}
+
+class PlantGridSkeleton extends StatelessWidget {
+  const PlantGridSkeleton({super.key, required this.count});
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    liveRegion: true,
+    label: Strings.of(context).loading,
+    child: LayoutBuilder(
+      builder: (context, box) {
+        final columns = _gridColumns(context, box.maxWidth, count);
+        return CardRows(
+          [
+            for (var i = 0; i < count; i++)
+              _SkeletonCard(horizontal: columns == 1),
+          ],
+          columns: columns,
+          gap: box.maxWidth < 380 ? Space.sm : Space.lg,
+        );
+      },
+    ),
+  );
+}
+
+class _SkeletonCard extends StatelessWidget {
+  const _SkeletonCard({required this.horizontal});
+  final bool horizontal;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget block(double height, double radius) => Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: Palette.sage,
+        borderRadius: BorderRadius.circular(radius),
+      ),
+    );
+    Widget line(double height, double widthFactor) => FractionallySizedBox(
+      alignment: AlignmentDirectional.centerStart,
+      widthFactor: widthFactor,
+      child: block(height, 4),
+    );
+    if (horizontal) {
+      return Panel(
+        padding: Space.md,
+        child: Row(
+          spacing: Space.md,
+          children: [
+            SizedBox(width: 88, child: block(88, 12)),
+            Expanded(
+              child: Column(
+                spacing: Space.md,
+                children: [line(16, 0.5), line(12, 0.75)],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+    return Panel(
+      padding: Space.sm,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: Space.md,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 162),
+            child: AspectRatio(aspectRatio: 1.25, child: block(0, 12)),
+          ),
+          line(16, 0.5),
+          line(12, 0.75),
+        ],
+      ),
+    );
+  }
 }
 
 class PlantCard extends StatelessWidget {
@@ -302,7 +376,8 @@ class CatalogStatus extends StatelessWidget {
 }
 
 class PlantPhoto extends StatelessWidget {
-  const PlantPhoto({super.key, this.url, this.large = false});
+  const PlantPhoto({super.key, this.url, this.label, this.large = false});
+  final String? label;
   final String? url;
   final bool large;
   @override
@@ -324,10 +399,15 @@ class PlantPhoto extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           child: url == null
               ? placeholder
-              : Image.network(
-                  url!,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, _, _) => placeholder,
+              : ColoredBox(
+                  color: Palette.sage,
+                  child: Image.network(
+                    url!,
+                    fit: BoxFit.cover,
+                    semanticLabel: label,
+                    excludeFromSemantics: label == null,
+                    errorBuilder: (_, _, _) => placeholder,
+                  ),
                 ),
         ),
       ),
@@ -337,7 +417,13 @@ class PlantPhoto extends StatelessWidget {
 
 /// Key each request by its language and inputs so late responses stay isolated.
 class RequestView<T extends Object> extends StatefulWidget {
-  const RequestView({super.key, required this.load, required this.content});
+  const RequestView({
+    super.key,
+    required this.load,
+    required this.content,
+    this.loading,
+  });
+  final Widget? loading;
   final Future<T> Function() load;
   final Widget Function(T) content;
   @override
@@ -353,7 +439,7 @@ class _RequestViewState<T extends Object> extends State<RequestView<T>> {
       future: request,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
-          return CatalogStatus(s.loadingData, loading: true);
+          return widget.loading ?? CatalogStatus(s.loadingData, loading: true);
         }
         if (snapshot.hasError) {
           final missing = snapshot.error is PlantNotFound;

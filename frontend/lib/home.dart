@@ -14,12 +14,14 @@ class Home extends StatelessWidget {
     required this.preview,
     required this.retry,
     required this.select,
+    required this.search,
     required this.open,
     required this.identify,
   });
   final Future<List<Plant>> preview;
   final VoidCallback retry;
   final ValueChanged<PageTab> select;
+  final VoidCallback search;
   final ValueChanged<Plant> open;
   final VoidCallback identify;
 
@@ -29,7 +31,6 @@ class Home extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final lastSpace = s.welcome.lastIndexOf(' ');
     void explore() => select(PageTab.explore);
-    void learn() => select(PageTab.learn);
     Widget shortcut(
       PageTab tab,
       IconData icon,
@@ -96,7 +97,7 @@ class Home extends StatelessWidget {
         const SizedBox(height: Space.xs),
         Text(s.intro, style: t.bodyLarge),
         const SizedBox(height: Space.lg),
-        PlantSearch(open: explore),
+        PlantSearch(open: search),
         const SizedBox(height: Space.md),
         Panel(
           onTap: identify,
@@ -153,7 +154,7 @@ class Home extends StatelessWidget {
           future: preview,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
-              return CatalogStatus(s.loading, loading: true);
+              return const PlantGridSkeleton(count: 2);
             }
             final plants = snapshot.data;
             if (plants == null || plants.isEmpty) {
@@ -181,28 +182,15 @@ class Home extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: Space.md,
-                runSpacing: Space.sm,
+              Row(
+                spacing: Space.sm,
                 children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(
-                        Icons.wb_sunny_outlined,
-                        color: Palette.ochre,
-                        size: 22,
-                      ),
-                      const SizedBox(width: Space.sm),
-                      Flexible(child: Text(s.daily, style: t.titleLarge)),
-                    ],
+                  const Icon(
+                    Icons.wb_sunny_outlined,
+                    color: Palette.ochre,
+                    size: 22,
                   ),
-                  Text(
-                    s.withLamina,
-                    style: t.bodySmall!.copyWith(color: Palette.ochre),
-                  ),
+                  Flexible(child: Text(s.daily, style: t.titleLarge)),
                 ],
               ),
               const SizedBox(height: Space.md),
@@ -211,10 +199,6 @@ class Home extends StatelessWidget {
               Text(
                 s.factHint,
                 style: t.bodyMedium!.copyWith(color: Palette.ochre),
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: ActionLink(s.more, learn, arrow: true),
               ),
             ],
           ),

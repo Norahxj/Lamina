@@ -128,6 +128,18 @@ class PlantPage extends StatelessWidget {
                                 s.toxicity,
                                 child: Text(toxicity),
                               ),
+                            if (d.images.firstOrNull?.credit
+                                case final String credit)
+                              _Section(
+                                Icons.photo_camera_outlined,
+                                s.photoCredit,
+                                expanded: true,
+                                child: SelectableText(
+                                  credit,
+                                  textDirection: TextDirection.ltr,
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -151,22 +163,10 @@ class _Overview extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final t = Theme.of(context).textTheme;
-    final image = data.images.firstOrNull;
-    final photo = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: Space.xs,
-      children: [
-        PlantPhoto(large: true, url: image?.url),
-        if (image?.credit case final String credit)
-          Text(
-            credit,
-            textDirection: TextDirection.ltr,
-            textAlign: Directionality.of(context) == TextDirection.rtl
-                ? TextAlign.right
-                : TextAlign.left,
-            style: t.bodySmall,
-          ),
-      ],
+    final photo = PlantPhoto(
+      large: true,
+      url: data.images.firstOrNull?.url,
+      label: data.plant.commonName ?? data.plant.scientificName,
     );
     final names = Column(
       crossAxisAlignment: CrossAxisAlignment.start,

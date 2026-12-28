@@ -193,20 +193,15 @@ class _IdentifyPageState extends State<IdentifyPage> {
                             s.photoInvalid,
                             icon: Icons.broken_image_outlined,
                           ),
-                        if (photo != null)
+                        if (photo != null && request == null)
                           FilledButton.icon(
                             style: FilledButton.styleFrom(minimumSize: tall),
-                            onPressed: picking || request != null
-                                ? null
-                                : identify,
+                            onPressed: picking ? null : identify,
                             icon: const Icon(Icons.search),
                             label: Text(s.identifyAction),
                           ),
-                        Text(
-                          s.photoPrivacy,
-                          textAlign: TextAlign.center,
-                          style: t.bodySmall,
-                        ),
+                        if (request == null)
+                          Text(s.photoPrivacy, textAlign: TextAlign.center),
                         CardRows(
                           [
                             FilledButton.tonalIcon(
@@ -230,7 +225,6 @@ class _IdentifyPageState extends State<IdentifyPage> {
                             OutlinedButton.icon(
                               style: OutlinedButton.styleFrom(
                                 minimumSize: tall,
-                                side: const BorderSide(color: Palette.green),
                               ),
                               onPressed: picking
                                   ? null

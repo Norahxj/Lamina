@@ -17,6 +17,12 @@ abstract final class Space {
   static const radius = 18.0, maxWidth = 720.0, catalogWidth = 840.0;
 }
 
+final _focusRing = WidgetStateProperty.resolveWith(
+  (states) => states.contains(WidgetState.focused)
+      ? const BorderSide(color: Palette.ink, width: 2)
+      : null,
+);
+
 ThemeData laminaTheme(bool arabic) {
   final theme = ThemeData(
     useMaterial3: true,
@@ -38,20 +44,33 @@ ThemeData laminaTheme(bool arabic) {
     Color color = Palette.ink,
   }) => TextStyle(
     fontSize: size,
-    height: 1.45,
+    height: arabic && !bold ? 1.7 : 1.45,
     color: color,
     letterSpacing: 0,
     fontWeight: bold ? FontWeight.w600 : FontWeight.w400,
   );
   return theme.copyWith(
+    hoverColor: Palette.green.withValues(alpha: 0.06),
     iconButtonTheme: IconButtonThemeData(
       style: IconButton.styleFrom(
         minimumSize: const Size.square(48),
         foregroundColor: Palette.green,
+      ).copyWith(side: _focusRing),
+    ),
+    textButtonTheme: TextButtonThemeData(style: ButtonStyle(side: _focusRing)),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        side: WidgetStateProperty.resolveWith(
+          (states) =>
+              _focusRing.resolve(states) ??
+              const BorderSide(color: Palette.green),
+        ),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 48),
+      ).copyWith(side: _focusRing),
     ),
     textTheme: theme.textTheme.merge(
       TextTheme(
