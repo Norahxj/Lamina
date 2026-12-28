@@ -129,22 +129,44 @@ void main() {
   ) async {
     await tester.pumpWidget(Lamina(load: (_) async => []));
     await tester.pumpAndSettle();
-    for (final label in ['نباتات السعودية', 'اكتشف المزيد', 'تعلّم']) {
+    for (final (label, note) in [
+      ('نباتات السعودية', 'نعمل على توثيق'),
+      ('تعلّم', 'نجهّز مقالات'),
+    ]) {
       final target = find.text(label);
       await tester.ensureVisible(target);
       await tester.pumpAndSettle();
       await tester.tap(target);
       await tester.pumpAndSettle();
-      expect(
-        label == 'نباتات السعودية'
-            ? find.textContaining('نعمل على توثيق')
-            : find.text('قريبًا'),
-        findsOneWidget,
-      );
-      await tester.tap(find.text('العودة للرئيسية'));
+      expect(find.textContaining(note), findsOneWidget);
+      expect(find.text('قريبًا'), findsOneWidget);
+      await tester.tap(find.text('استكشف النباتات'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsOneWidget);
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(PlantSearch), findsOneWidget);
     }
+  });
+
+  testWidgets('loading cards fit large text', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 900);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      Lamina(load: (_) => Completer<List<Plant>>().future),
+    );
+    await tester.pump();
+    final rows = tester.widget<CardRows>(
+      find.descendant(
+        of: find.byType(PlantGridSkeleton),
+        matching: find.byType(CardRows),
+      ),
+    );
+    expect(rows.columns, 1);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('loading, failure, retry and empty catalog', (tester) async {
@@ -154,10 +176,13 @@ void main() {
       Lamina(load: (_) => calls++ == 0 ? request.future : Future.value([])),
     );
     await tester.pump();
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.byType(PlantGridSkeleton), findsOneWidget);
+    expect(find.bySemanticsLabel('جارٍ تحميل النباتات'), findsOneWidget);
     request.completeError(Exception('offline'));
     await tester.pumpAndSettle();
     expect(find.text('تعذّر تحميل النباتات'), findsOneWidget);
+    await tester.ensureVisible(find.text('إعادة المحاولة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('إعادة المحاولة'));
     await tester.pumpAndSettle();
     expect(find.text('لا تتوفر نباتات حاليًا'), findsOneWidget);

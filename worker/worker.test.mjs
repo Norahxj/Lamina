@@ -48,7 +48,7 @@ beforeEach(() => {
     LAMINA_WEB_ORIGIN: web,
     ACCESS_ISSUER: issuer, ACCESS_AUD: audience,
     LAMINA_API_ORIGIN: origin, LAMINA_ORIGIN_TOKEN: token,
-    CATALOG_BURST: limiter, CATALOG_MINUTE: limiter,
+    CATALOG_BURST: limiter, CATALOG_MINUTE: limiter, IDENTIFY_MINUTE: limiter,
     ASSETS: { fetch: async request => {
       assets.push(request);
       return new Response("asset", { headers: { "Content-Type": "text/html" } });
@@ -81,8 +81,8 @@ test("the pilot uses only the intended workers.dev URL and protects every asset"
     LAMINA_WEB_ORIGIN: web, LAMINA_API_ORIGIN: "", ACCESS_ISSUER: "", ACCESS_AUD: "",
   });
   assert.deepEqual(config.ratelimits.map(r => [r.name, r.simple.limit, r.simple.period]),
-    [["CATALOG_BURST", 10, 10], ["CATALOG_MINUTE", 60, 60]]);
-  assert.notEqual(config.ratelimits[0].namespace_id, config.ratelimits[1].namespace_id);
+    [["CATALOG_BURST", 10, 10], ["CATALOG_MINUTE", 60, 60], ["IDENTIFY_MINUTE", 5, 60]]);
+  assert.equal(new Set(config.ratelimits.map(r => r.namespace_id)).size, 3);
 });
 
 test("signed-in assets receive no credentials and public key requests contain no secrets", async () => {
@@ -305,4 +305,57 @@ test("preserve safe catalog errors without origin headers, redirects or diagnost
   const result = await visit("/api/plants/");
   assert.equal(result.status, 503);
   assert.deepEqual(await result.json(), { detail: "Service unavailable" });
+});
+
+function sendPhoto({ body = "photo", method = "POST", query = "?lang=ar", headers = {}, jwt = valid } = {}) {
+  const request = new Request(web + "/api/plants/identify" + query, {
+    method,
+    body: method === "POST" ? body : undefined,
+    headers: {
+      Origin: web, "Content-Type": "image/jpeg", "Content-Length": String(body.length),
+      ...headers, ...(jwt ? { "Cf-Access-Jwt-Assertion": jwt } : {}),
+    },
+  });
+  return worker.fetch(request, env);
+}
+
+test("a signed-in photo reaches only the identify route with fresh headers", async () => {
+  upstream = () => Response.json({ language: "ar", count: 0, candidates: [] });
+  const response = await sendPhoto({ headers: { Cookie: "private" } });
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "private, no-store");
+  assert.equal(calls.length, 1);
+  const [call] = calls;
+  assert.equal(call.url, origin + "/plants/identify?lang=ar");
+  assert.equal(call.method, "POST");
+  assert.equal(call.redirect, "manual");
+  assert.equal(Buffer.from(call.body).toString(), "photo");
+  assert.deepEqual(Object.keys(call.headers).sort(), ["Accept", "Content-Type", "X-Lamina-Origin-Token"]);
+  assert.deepEqual(limits, ["tester"]);
+});
+
+test("invalid photo requests never reach the origin", async () => {
+  for (const [options, status] of [
+    [{ jwt: null }, 403], [{ method: "GET" }, 405],
+    [{ headers: { Origin: "https://other.example.org" } }, 403],
+    [{ headers: { "Content-Type": "image/gif" } }, 415],
+    [{ headers: { "Content-Length": "" } }, 411],
+    [{ headers: { "Content-Length": String(4 * 1024 * 1024 + 1) } }, 413],
+    [{ body: "x".repeat(4 * 1024 * 1024 + 1), headers: { "Content-Length": "5" } }, 413],
+    [{ query: "?lang=ar&url=x" }, 400],
+  ]) {
+    assert.equal((await sendPhoto(options)).status, status);
+  }
+  env.IDENTIFY_MINUTE = { limit: async () => ({ success: false }) };
+  assert.equal((await sendPhoto()).status, 429);
+  assert.equal(calls.length, 0);
+});
+
+test("identification failures stay generic", async () => {
+  for (const [status, expected] of [[429, 429], [503, 503], [500, 502], [403, 502], [307, 502]]) {
+    upstream = () => new Response("private", { status, headers: { Location: "https://other.example.org" } });
+    const response = await sendPhoto();
+    assert.equal(response.status, expected);
+    assert.equal((await response.text()).includes("private"), false);
+  }
 });

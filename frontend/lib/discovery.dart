@@ -5,7 +5,13 @@ import 'l10n/generated/strings.dart';
 import 'theme.dart';
 
 class Explore extends StatefulWidget {
-  const Explore({super.key, required this.catalog, required this.open});
+  const Explore({
+    super.key,
+    required this.catalog,
+    required this.open,
+    required this.autofocus,
+  });
+  final bool autofocus;
   final Catalog catalog;
   final ValueChanged<Plant> open;
   @override
@@ -35,11 +41,18 @@ class _ExploreState extends State<Explore> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       spacing: Space.lg,
       children: [
-        Text(s.catalog, style: Theme.of(context).textTheme.headlineSmall),
+        Semantics(
+          header: true,
+          child: Text(
+            s.catalog,
+            style: Theme.of(context).textTheme.headlineSmall,
+          ),
+        ),
         ValueListenableBuilder(
           valueListenable: controller,
           builder: (context, value, _) => TextField(
             controller: controller,
+            autofocus: widget.autofocus,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => search(),
             onChanged: (text) {
@@ -80,6 +93,7 @@ class _ExploreState extends State<Explore> {
         RequestView<PlantList>(
           key: ValueKey((lang, query)),
           load: () => widget.catalog.explore(lang, query),
+          loading: const PlantGridSkeleton(count: 3),
           content: (data) => _Matches(
             data,
             widget.open,
@@ -173,6 +187,7 @@ class _TraitSearchState extends State<TraitSearch> {
                   s.editFilters,
                   () => setState(() => results = false),
                 ),
+                style: t.headlineSmall,
               ),
               if (active.isNotEmpty) ...[
                 Text(s.activeFilters, style: t.titleMedium),
@@ -192,6 +207,7 @@ class _TraitSearchState extends State<TraitSearch> {
               RequestView<PlantList>(
                 key: ValueKey(Uri(queryParameters: active).query),
                 load: () => widget.catalog.searchTraits(lang, active),
+                loading: const PlantGridSkeleton(count: 3),
                 content: (data) => _Matches(
                   data,
                   widget.open,
@@ -209,7 +225,11 @@ class _TraitSearchState extends State<TraitSearch> {
           children: [
             SectionHeader(
               s.byTrait,
-              ActionLink(s.clear, () => setState(selected.clear)),
+              ActionLink(
+                s.clear,
+                active.isEmpty ? null : () => setState(selected.clear),
+              ),
+              style: t.headlineSmall,
             ),
             Text(s.optional),
             LayoutBuilder(

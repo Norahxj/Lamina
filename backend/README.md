@@ -37,8 +37,9 @@ logs and Flutter builds.
 | `LAMINA_ENABLE_DOCS` | Optional. Defaults to `false` in production and `true` in development. Only `true` and `false` are accepted, case-insensitively. |
 | `DB_HOST`, `DB_PORT` | Required single PostgreSQL hostname or IP address and a port from 1 to 65535. Socket paths and connection URLs are rejected. |
 | `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Required individual PostgreSQL settings. Use a role with read access to the catalog. |
-| `LAMINA_CORS_ORIGINS` | Required comma-separated list of exact HTTPS frontend origins with DNS names and optional ports. No wildcards, IP literals, localhost, paths or trailing slashes. Only GET is allowed across origins. |
+| `LAMINA_CORS_ORIGINS` | Required comma-separated list of exact HTTPS frontend origins with DNS names and optional ports. No wildcards, IP literals, localhost, paths or trailing slashes. GET and POST are allowed across origins. |
 | `PGSSLMODE` | Defaults to `require` for encrypted connections. Also accepts `verify-ca` and `verify-full`. Prefer `verify-full` with a trusted CA and a matching database hostname. |
+| `PLANTNET_API_KEY` | Secret key from a [Pl@ntNet API account](https://my.plantnet.org). Without it, photo identification returns 503 and the catalog keeps working. |
 | `PORT` | Listener port supplied by the host for the start command below. Separate from `DB_PORT`. |
 
 For certificate verification, configure the trusted root bundle for libpq
@@ -72,8 +73,8 @@ Render liveness probes. Treat this generic response as public. Every other
 HTTP request needs exactly one `X-Lamina-Origin-Token` header matching the
 server secret, including `/ready`, the root, redirects and any future routes.
 Missing, duplicate or incorrect credentials return the same 403 before
-validation, CORS or database work. Authenticated requests are GET-only.
-Production GETs with declared bodies are rejected with 413. Responses
+validation, CORS or database work. Authenticated requests are GET-only,
+except `POST /plants/identify`. Production GETs with declared bodies are rejected with 413. Responses
 specify private, no-store caching.
 
 Only the trusted Worker and a controlled operator readiness probe should have
@@ -121,7 +122,7 @@ before increasing catalog size.
   Requests to the direct Render hostname reach Render outside those limits.
   Monitor health probes separately. See the [Worker checklist](../worker/README.md).
 - Set request-line, header, body, connection and upstream time limits at the
-  edge. The API expects no request bodies. Monitor 429, 5xx, query latency
+  edge. Only photo identification expects a request body, up to 4 MB. Monitor 429, 5xx, query latency
   and pool saturation. Use a read-only database role and verify database TLS.
 - Keep `--no-access-log` in the server command. Production disables Uvicorn's
   access logger and records the HTTP status on unexpected request failures.
@@ -176,6 +177,36 @@ Each entry in `plant.images` contains `id`, `image_url`, `image_type` and
 `attribution`. Each entry in `plant.distributions` contains `region_id`,
 localized `region_name`, `occurrence_status`, `source` and `last_verified`.
 Both arrays are empty when no corresponding rows exist.
+
+## Photo identification
+
+`POST /plants/identify?lang=ar` takes the bytes of one JPEG or PNG photo, up to
+4 MB, as the request body. The API sends the photo to
+[Pl@ntNet](https://my.plantnet.org/doc/api/identify) and returns up to five
+candidates. It does not store or log the photo.
+
+```json
+{
+  "language": "en",
+  "count": 1,
+  "candidates": [{
+    "scientific_name": "Ziziphus spina-christi",
+    "common_name": "Sidr",
+    "score": 0.42,
+    "plant_id": null
+  }]
+}
+```
+
+`score` runs from 0 to 1 and comes from Pl@ntNet. `plant_id` is set when the
+scientific name matches a catalog entry exactly, ignoring case. Synonyms are not
+matched. An empty list means that no species was recognized.
+
+| Status | Meaning |
+| --- | --- |
+| 400, 413, 415 | The photo is damaged, too large or not JPEG or PNG |
+| 429 | The Pl@ntNet daily quota is used up |
+| 503 | The key is missing or Pl@ntNet did not answer correctly |
 
 ## Tests
 

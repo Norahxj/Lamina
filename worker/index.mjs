@@ -4,6 +4,8 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 const renderOrigin = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.onrender\.com$/;
 const accessIssuer = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.cloudflareaccess\.com$/;
 const hex32 = /^[0-9a-f]{64}$/;
+const photoTypes = ["image/jpeg", "image/png"];
+const maxPhotoBytes = 4 * 1024 * 1024;
 const plant = /^\/plants\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}(?:\/traits)?$/i;
 
 function configured(env) {
@@ -12,7 +14,8 @@ function configured(env) {
     && accessIssuer.test(env.ACCESS_ISSUER)
     && hex32.test(env.ACCESS_AUD) && typeof token === "string" && hex32.test(token)
     && new Set(token).size > 1 && env.ASSETS?.fetch
-    && env.CATALOG_BURST?.limit && env.CATALOG_MINUTE?.limit;
+    && env.CATALOG_BURST?.limit && env.CATALOG_MINUTE?.limit
+    && env.IDENTIFY_MINUTE?.limit;
 }
 
 function error(status, detail, headers) {
@@ -59,6 +62,64 @@ function allowedFields(path) {
   return null;
 }
 
+async function rateLimited(user, limiters) {
+  for (const [limiter, seconds] of limiters) {
+    const result = await limiter.limit({ key: user });
+    if (result.success !== true) {
+      return error(429, "Too many requests", { "Retry-After": String(seconds) });
+    }
+  }
+  return null;
+}
+
+function photoError(request, url, env) {
+  if (request.method !== "POST") return error(405, "Method not allowed", { Allow: "POST" });
+  if (request.headers.get("Origin") !== env.LAMINA_WEB_ORIGIN) return error(403, "Forbidden");
+  if (!["", "?lang=ar", "?lang=en"].includes(url.search)) {
+    return error(400, "Invalid query parameter");
+  }
+  if (!photoTypes.includes(request.headers.get("Content-Type"))) {
+    return error(415, "Send a JPEG or PNG photo");
+  }
+  const length = request.headers.get("Content-Length");
+  if (!/^[0-9]{1,8}$/.test(length ?? "")) return error(411, "Content-Length required");
+  if (Number(length) > maxPhotoBytes) return error(413, "Photo is larger than 4 MB");
+  return null;
+}
+
+async function identify(request, url, user, env) {
+  const limited = await rateLimited(user, [[env.IDENTIFY_MINUTE, 60]]);
+  if (limited) return limited;
+  const photo = await request.arrayBuffer();
+  if (photo.byteLength > maxPhotoBytes) return error(413, "Photo is larger than 4 MB");
+
+  const target = new URL(env.LAMINA_API_ORIGIN);
+  target.pathname = "/plants/identify";
+  target.search = url.search;
+  const response = await fetch(target, {
+    method: "POST",
+    redirect: "manual",
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+    headers: {
+      Accept: "application/json",
+      "Content-Type": request.headers.get("Content-Type"),
+      "X-Lamina-Origin-Token": env.LAMINA_ORIGIN_TOKEN,
+    },
+    body: photo,
+  });
+  if (response.status === 429) return error(429, "Identification limit reached");
+  if (response.status === 503) return error(503, "Identification unavailable");
+  if (![200, 400, 413, 415, 422].includes(response.status)
+      || !/^application\/json(?:;|$)/i.test(response.headers.get("Content-Type"))) {
+    return error(502, "Invalid identification response");
+  }
+  return new Response(response.body, {
+    status: response.status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
 async function catalog(url, user, env) {
   const path = url.pathname.slice("/api".length);
   const fields = allowedFields(path);
@@ -69,12 +130,8 @@ async function catalog(url, user, env) {
     if (!fields.includes(key)) return error(400, "Invalid query parameter");
   }
 
-  for (const [limiter, seconds] of [[env.CATALOG_BURST, 10], [env.CATALOG_MINUTE, 60]]) {
-    const result = await limiter.limit({ key: user });
-    if (result.success !== true) {
-      return error(429, "Too many requests", { "Retry-After": String(seconds) });
-    }
-  }
+  const limited = await rateLimited(user, [[env.CATALOG_BURST, 10], [env.CATALOG_MINUTE, 60]]);
+  if (limited) return limited;
 
   // Assign vetted components individually. Never resolve an incoming URL against
   // the origin or follow a redirect with the server's credential.
@@ -105,6 +162,17 @@ async function catalog(url, user, env) {
   });
 }
 
+function catalogRequestError(request, api) {
+  if (request.method !== "GET" && (api || request.method !== "HEAD")) {
+    return error(405, "Method not allowed", { Allow: api ? "GET" : "GET, HEAD" });
+  }
+  if (request.body || request.headers.has("Transfer-Encoding")
+      || ![null, "0"].includes(request.headers.get("Content-Length"))) {
+    return error(413, "Request body not allowed");
+  }
+  return null;
+}
+
 async function route(request, env) {
   if (!configured(env)) return error(503, "Service unavailable");
   const url = new URL(request.url);
@@ -116,13 +184,11 @@ async function route(request, env) {
     return error(400, "Invalid path");
   }
   const api = /^\/api(?:\/|$)/i.test(url.pathname);
-  if (request.method !== "GET" && (api || request.method !== "HEAD")) {
-    return error(405, "Method not allowed", { Allow: api ? "GET" : "GET, HEAD" });
-  }
-  if (request.body || request.headers.has("Transfer-Encoding")
-      || ![null, "0"].includes(request.headers.get("Content-Length"))) {
-    return error(413, "Request body not allowed");
-  }
+  const identifying = url.pathname === "/api/plants/identify";
+  const rejected = identifying
+    ? photoError(request, url, env)
+    : catalogRequestError(request, api);
+  if (rejected) return rejected;
   if (request.headers.has("Upgrade")) return error(400, "Upgrade not allowed");
   let size = 0;
   for (const [key, value] of request.headers) size += key.length + value.length + 4;
@@ -130,6 +196,7 @@ async function route(request, env) {
 
   const user = await subject(request, env);
   if (!user) return error(403, "Forbidden");
+  if (identifying) return identify(request, url, user, env);
   if (api) return catalog(url, user, env);
 
   // Flutter uses fragment navigation. No SPA fallback or forwarded browser headers.

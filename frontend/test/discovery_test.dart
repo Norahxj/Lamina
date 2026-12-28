@@ -165,6 +165,7 @@ void main() {
   ) async {
     await start(tester);
     await tap(tester, find.byType(PlantSearch));
+    expect(tester.testTextInput.hasAnyClients, isTrue);
     await tester.enterText(find.byType(TextField), '  اختبار  ');
     await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
@@ -261,10 +262,19 @@ void main() {
           tester.getSize(find.byType(PlantPhoto).first).height,
           lessThanOrEqualTo(162),
         );
-        expect(
-          tester.getBottomRight(find.byType(NavigationBar)).dy,
-          lessThanOrEqualTo(780),
-        );
+        final wide = width >= 1000;
+        final bar = find.byType(NavigationBar);
+        final rail = find.byType(NavigationRail);
+        expect(bar, wide ? findsNothing : findsOneWidget);
+        expect(rail, wide ? findsOneWidget : findsNothing);
+        if (wide) {
+          expect(
+            tester.getCenter(rail).dx,
+            locale == 'ar' ? greaterThan(width / 2) : lessThan(width / 2),
+          );
+        } else {
+          expect(tester.getBottomRight(bar).dy, lessThanOrEqualTo(780));
+        }
         expect(tester.takeException(), isNull);
       }
       f.count = 1;
@@ -341,6 +351,31 @@ void main() {
     await tap(tester, find.text('Clear all'));
     expect(f.requests.last.queryParameters, {'lang': 'en'});
     expect(find.text('Results: 1'), findsOneWidget);
+  });
+
+  testWidgets('resizing keeps the selected trait', (tester) async {
+    await start(tester, width: 1100);
+    await tap(tester, find.text('الخصائص'));
+    await tap(tester, find.byType(ChoiceChip));
+    tester.view.physicalSize = const Size(900, 780);
+    await tester.pumpAndSettle();
+    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(tester.widget<ChoiceChip>(find.byType(ChoiceChip)).selected, isTrue);
+  });
+
+  testWidgets('Tab goes through the side navigation before the page', (
+    tester,
+  ) async {
+    await start(tester, width: 1280);
+    for (var i = 0; i < 4; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final focused = primaryFocus!.context!;
+      expect(
+        focused.findAncestorWidgetOfExactType<NavigationRail>(),
+        isNotNull,
+      );
+    }
   });
 
   testWidgets('keyboard focus and activation on Home', (tester) async {
