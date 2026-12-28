@@ -215,7 +215,10 @@ class PlantCard extends StatelessWidget {
           ? Row(
               spacing: Space.md,
               children: [
-                const SizedBox.square(dimension: 88, child: PlantPhoto()),
+                SizedBox.square(
+                  dimension: 88,
+                  child: PlantPhoto(url: plant.imageUrl),
+                ),
                 Expanded(child: names),
                 const Icon(
                   Icons.arrow_forward_ios_rounded,
@@ -227,7 +230,7 @@ class PlantCard extends StatelessWidget {
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const PlantPhoto(),
+                PlantPhoto(url: plant.imageUrl),
                 Padding(
                   padding: const EdgeInsets.fromLTRB(4, 8, 4, 4),
                   child: names,

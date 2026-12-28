@@ -34,7 +34,18 @@ TraitValue = Annotated[
 ]
 
 
-PLANT_SELECT = """
+# Same order as the plant details, so cards and details show the same photo.
+MAIN_IMAGE = """
+            (
+                SELECT i.image_url
+                FROM plant_images i
+                WHERE i.plant_id = p.id
+                ORDER BY i.id
+                LIMIT 1
+            ) AS image_url
+"""
+
+PLANT_SELECT = f"""
         SELECT
             p.id,
             p.scientific_name,
@@ -52,7 +63,8 @@ PLANT_SELECT = """
             COALESCE(
                 pt.care_instructions,
                 p.care_instructions
-            ) AS care_instructions
+            ) AS care_instructions,
+            {MAIN_IMAGE}
         FROM plants p
         LEFT JOIN plant_translations pt
             ON p.id = pt.plant_id
@@ -120,13 +132,14 @@ def search_plants_by_traits(
         "plant_type": plant_type
     }
 
-    query_sql = """
+    query_sql = f"""
         SELECT
             p.id,
             p.scientific_name,
             p.family,
             COALESCE(pt.common_name, p.common_name)
-                AS common_name
+                AS common_name,
+            {MAIN_IMAGE}
         FROM plants p
         LEFT JOIN plant_translations pt
             ON pt.plant_id = p.id

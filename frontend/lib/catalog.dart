@@ -25,10 +25,21 @@ String? _content(Object? value) {
   return text;
 }
 
+// Site-relative photos are served with the web app, not by the catalog API.
+String? _imageUrl(Object? value) {
+  final url = _text(value);
+  return url == null ? null : Uri.base.resolve(url).toString();
+}
+
 class Plant {
-  const Plant(this.scientificName, this.commonName, {required this.id});
+  const Plant(
+    this.scientificName,
+    this.commonName, {
+    required this.id,
+    this.imageUrl,
+  });
   final String id, scientificName;
-  final String? commonName;
+  final String? commonName, imageUrl;
 
   factory Plant.fromJson(Json row) {
     final id = _text(row['id']);
@@ -36,7 +47,12 @@ class Plant {
     if (id == null || name == null) {
       throw const FormatException('Invalid plant');
     }
-    return Plant(name, _text(row['common_name']), id: id);
+    return Plant(
+      name,
+      _text(row['common_name']),
+      id: id,
+      imageUrl: _imageUrl(row['image_url']),
+    );
   }
 }
 
@@ -54,11 +70,8 @@ class PlantDetails {
       ],
       images = [
         for (final image in (row['images'] as List? ?? const []))
-          if (_text(image['image_url']) case final String url)
-            (
-              url: Uri.parse(Catalog.base).resolve(url).toString(),
-              credit: _text(image['attribution']),
-            ),
+          if (_imageUrl(image['image_url']) case final String url)
+            (url: url, credit: _text(image['attribution'])),
       ];
   final Plant plant;
   final String? family, description, habitat, care, toxicity;

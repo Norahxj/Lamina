@@ -62,6 +62,16 @@ class PlanTests(unittest.TestCase):
         self.assertCountEqual(re.findall(triples, source),
                               re.findall(triples, sql["beta/plant_trait_values.sql"]))
 
+    def test_photo_rows_match_plants_and_files(self):
+        sql = plan.read_sql(plan.ROOT, "beta/plant_images.sql")
+        rows = re.findall(r"\('([^']+)', '/photos/([^']+)', '\w+',\s*'([^']+)'\)", sql)
+        plants = re.findall(r"\('([^']+)', '[^']+'\)", plan.read_sql(plan.ROOT, "beta/plants.sql"))
+        self.assertCountEqual([name for name, _, _ in rows], plants)
+        photos = plan.ROOT.parent / "frontend/web/photos"
+        self.assertEqual({file for _, file, _ in rows}, {p.name for p in photos.glob("*.webp")})
+        for _, _, credit in rows:
+            self.assertRegex(credit, r"^Photo: © .+, CC BY(-SA)? 4\.0 \(https://.+ via iNaturalist")
+
     def test_missing_and_out_of_order(self):
         with self.assertRaises(plan.Refused):
             plan.read_sql(plan.ROOT, "beta/absent.sql")

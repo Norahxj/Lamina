@@ -69,7 +69,9 @@ previous build in place.
 
 Current catalog entries are unverified demo data. Regional records do not establish plant occurrence. The Saudi shortcut links to the full catalog pending verified regional data. Learn and the daily fact remain pending.
 
-List responses contain no photos. Cards use a sage leaf placeholder. Details use the first API image when available and fall back to the leaf if it fails to load.
+Cards and details show the first image recorded for a plant in `plant_images`. Details add its attribution. Without an image, or if it fails to load, both show the sage leaf placeholder.
+
+An `image_url` can be an absolute HTTPS URL or a path such as `/photos/name.webp`. Paths resolve against the web app's own address, so place those files in `web/photos/`.
 
 Run `flutter analyze` and `flutter test` from this directory before the validated build. Flutter generates localizations from the ARB files. Run `flutter gen-l10n` after editing them if necessary.
 

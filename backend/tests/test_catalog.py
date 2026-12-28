@@ -126,6 +126,14 @@ def test_details(client, query, lang, name, region, description):
     }]
 
 
+@pytest.mark.parametrize("path", ["/plants/", "/plants/search/by-traits"])
+def test_list_images(client, path):
+    plants = client.get(path).json()["plants"]
+    assert {plant["id"]: plant["image_url"] for plant in plants} == {
+        SIDR: "/leaf.jpg", OTHER: None,
+    }
+
+
 def test_no_related_rows(client):
     plant = client.get(f"/plants/{OTHER}").json()["plant"]
     assert plant["images"] == plant["distributions"] == []
