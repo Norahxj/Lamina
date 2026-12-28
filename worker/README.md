@@ -1,32 +1,29 @@
-# Lamina email-verified Web Beta
+# Lamina Web Beta
 
 The planned pilot URL is `https://lamina-beta.lamina-n.workers.dev`.
 The Worker name is `lamina-beta`. The account subdomain is `lamina-n.workers.dev`.
 This configuration enables the primary `workers.dev` URL on deployment and
 explicitly disables version URLs. No custom domain or extra route is needed.
-Anyone who obtains the link and completes email verification can sign in.
-The link can be forwarded. Access requires no predefined email list.
+Anyone with the link can create an account with an email and a password. The
+catalog opens after they confirm the email.
 
-Changing this file locally does not create a Worker or set up Access.
+Changing this file locally does not create a Worker or a Firebase project.
 Keep it local until the hosting, privacy, TLS and deployment decisions are
 approved. A deployment makes the hostname reachable immediately.
 
 ## Request flow
 
-1. [Cloudflare Access](https://developers.cloudflare.com/workers/configuration/cloudflare-access/)
-   enforces the account-wide One-time PIN policy before the Worker runs.
-   The Worker accepts only its configured pilot origin and also
-   [verifies the Access application token](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/)
-   on every request. Static Assets uses an internal router that does not
-   propagate `ctx.access`. The signed `Cf-Access-Jwt-Assertion` must reach the
-   Worker. It checks RS256, the team's rotating public keys, issuer, audience,
-   expiry, any not-before time, application token type, a nonempty user subject
-   and a signed email claim. The login method is enforced by Access. No email
-   is logged, forwarded to Render or used as the rate-limit key by the Worker.
-   Missing assertions and failed verification deny access.
-2. [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
-   protects assets too. Only GET and HEAD go to the asset binding, without
-   browser headers. Flutter uses fragment navigation. There is no SPA fallback.
+1. [Worker-first routing](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/)
+   sends every request through the Worker, which accepts only its configured
+   pilot origin. The Flutter files are public. Only GET and HEAD go to the asset
+   binding, without browser headers. Flutter uses fragment navigation. There is
+   no SPA fallback.
+2. [Firebase Authentication](https://firebase.google.com/docs/auth) holds the
+   accounts. The app sends its ID token as `Authorization: Bearer` with each API
+   request. The Worker [verifies the token](https://firebase.google.com/docs/auth/admin/verify-id-tokens#verify_id_tokens_using_a_third-party_jwt_library)
+   with Google's rotating public keys. It checks RS256, issuer, project, expiry,
+   sign-in time, a nonempty user ID and a confirmed email. Anything else gets 401.
+   The Worker does not log or forward the token or email.
 3. The browser uses `https://lamina-beta.lamina-n.workers.dev/api` as its API base.
    Only GET is accepted under `/api`, except for photo identification below.
    The Worker removes that prefix and
@@ -37,7 +34,7 @@ approved. A deployment makes the hostname reachable immediately.
    There is no cross-origin browser API or OPTIONS requirement.
 4. The Worker constructs fresh upstream headers with JSON accept and
    `X-Lamina-Origin-Token`. It never copies browser cookies, bearer credentials,
-   Access identity or the caller's origin header. It declines redirects,
+   the user's identity or the caller's origin header. It declines redirects,
    filters response headers and replaces unexpected upstream pages with
    generic errors. Responses use private, no-store caching.
 5. `POST /api/plants/identify` is the only route that accepts a body. It needs
@@ -47,7 +44,7 @@ approved. A deployment makes the hostname reachable immediately.
    Pl@ntNet's daily quota is shared by all testers.
 6. FastAPI verifies the shared origin credential independently. It cannot
    determine tester identity from this credential. Treat disclosure as an
-   immediate incident because its holder could bypass Access and Worker limits.
+   immediate incident because its holder could bypass sign-in and Worker limits.
 
 ## Local tests
 
@@ -61,7 +58,7 @@ node --test worker.test.mjs
 ```
 
 Run the [backend tests](../backend/README.md#tests) separately. Local Flutter
-continues to use FastAPI directly on port 8001. Never add an Access bypass
+continues to use FastAPI directly on port 8001. Never add a sign-in bypass
 or origin token to a Flutter build for testing.
 
 ## Configuration after approval
@@ -75,13 +72,12 @@ contains no development API URL, credentials or unrelated files.
 | --- | --- | --- |
 | `LAMINA_WEB_ORIGIN` | Wrangler public variable, already set | `https://lamina-beta.lamina-n.workers.dev` |
 | `LAMINA_API_ORIGIN` | Worker binding | Exact approved `https://<service>.onrender.com` origin with no port, path or trailing slash |
-| `ACCESS_ISSUER` | Worker binding | Exact Zero Trust team issuer `https://<team>.cloudflareaccess.com` without a trailing slash. Read the team domain independently of the Workers subdomain. |
-| `ACCESS_AUD` | Worker binding | The 64-character lowercase hex Application Audience tag of the effective account-wide Access application. Never substitute a policy ID, account ID or Worker name. |
+| `FIREBASE_PROJECT_ID` | Worker binding and Flutter build | Project ID from Firebase project settings. The Worker and the build must use the same project. |
 | `LAMINA_ORIGIN_TOKEN` | Worker secret and Render secret | Same securely generated 32-byte random value encoded as 64 lowercase hex characters |
 | `LAMINA_CORS_ORIGINS` | Render only | `https://lamina-beta.lamina-n.workers.dev` |
 | `API_BASE_URL` | Flutter build only | `https://lamina-beta.lamina-n.workers.dev/api` |
 
-Supply the three non-secret bindings as reviewed deployment overrides to
+Supply the two non-secret bindings as reviewed deployment overrides to
 the empty Wrangler `vars`. Ensure a subsequent release cannot reset them
 to blanks. Use [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 and Render's encrypted environment settings for the shared credential.
@@ -95,28 +91,48 @@ cookies and search terms, and retain Uvicorn's `--no-access-log`. Use aggregate
 counts, latency and status metrics. Enforce HTTPS on the pilot hostname and the
 origin. Disable caching rules that override private responses.
 
-## Account-wide Access and controls
+## Firebase project
 
-- Confirm **Protect all Workers → All traffic** uses the Allow policy
-  `Lamina Beta - Email Verified Access` with **Include → Login methods →
-  One-time PIN**. This [matches any successful OTP login](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/common-policies/).
-  Check for additional Allow, Bypass, Everyone or service-token policies.
-  Hostname/path rules and Worker-specific rules take precedence over the
-  account default. Verify none overrides protection for this hostname or
-  its API. Review other Workers that inherit the same broad login policy.
-- In Zero Trust → Access controls → Applications, identify the matching
-  account-wide Workers application and copy its Application Audience tag
-  from Additional settings. Keep the expected issuer and audience pinned.
-  Verify the team domain in Zero Trust settings. An account-wide audience
-  may be shared by multiple Workers. Avoid other Workers that expose tokens.
-  Monitor Free-plan seats and request volume as the link circulates.
+The free Spark plan is enough for the beta. Do this once in the
+[Firebase console](https://console.firebase.google.com/).
+
+1. Create a project without Google Analytics.
+2. In Authentication → Sign-in method, enable **Email/Password** only. Leave
+   email link sign-in off.
+3. In Authentication → Settings, keep email enumeration protection on and set the
+   password policy to require at least 8 characters.
+4. In Project settings, set the public-facing name to `Lamina`, then add a web app
+   without Firebase Hosting. Its `apiKey`, `appId` and `projectId` are the values
+   for the [Flutter build](../frontend/README.md#production-web-build). They
+   identify the project and are not secrets.
+
+Firebase sends the confirmation and password reset messages and hosts the pages
+they open. The app asks for them in the language it is showing. The Spark plan has
+[daily email limits](https://firebase.google.com/docs/auth/limits). Disabling an
+account stops new tokens at once, but a token already issued works for up to an hour.
+
+## Replacing Cloudflare Access
+
+Access sat in front of the first beta. The Worker no longer reads its token, and
+both can run together, so there is no moment without protection.
+
+1. Deploy this Worker with its matching Flutter build while Access stays on.
+2. Pass Access, then create an account, confirm it and open a plant.
+3. In the same browser profile, sign out of Lamina and check that
+   `/api/plants/` returns 401.
+4. Only then remove Access from this hostname. The current policy covers every
+   Worker in the account, so check what else depends on it first.
+
+To go back, turn Access on again before restoring the previous Worker version.
+
+## Traffic controls
+
 - Leave alternative URLs disabled. Verify existing aliases, previous versions,
-  preview links and any parallel static hosting cannot serve the build outside
-  Access. If previews are later approved, isolate their audience, secrets and
-  backend from production and verify Access independently.
+  preview links and any parallel static hosting do not serve an older build. If
+  previews are later approved, use a separate Firebase project, secrets and backend.
 - Keep all three [rate-limit bindings](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)
   in distinct account-unique namespaces. Confirm the template IDs are free.
-  Each catalog request uses the verified subject, so testers sharing a mobile
+  Each API request uses the Firebase user ID, so testers sharing a mobile
   IP have separate budgets. Limits are 10 per 10 seconds and 60 per minute.
   A denial returns 429 with a conservative `Retry-After`. Binding outages
   fail closed. Counters are approximate and shared per Cloudflare location.
@@ -125,7 +141,7 @@ origin. Disable caching rules that override private responses.
   and CPU headroom. Worker-first assets consume invocations too. Direct
   Render traffic needs independent provider abuse controls.
 - Reject upgrades, and request bodies outside photo identification. The Worker limits application headers
-  to 32 KiB, assertions to 16 KiB and encoded API queries to 8,192 bytes.
+  to 32 KiB, ID tokens to 8 KiB and encoded API queries to 8,192 bytes.
   Keep upstream header, body and connection limits enabled. The origin fetch
   timeout is six seconds. The existing Flutter client times out at eight.
 
@@ -145,7 +161,7 @@ origin. Disable caching rules that override private responses.
    secrets. Run `wrangler deploy --dry-run` locally and review the entry
    point, asset directory, public origin, required bindings and target name.
 4. Stop for explicit approval before uploading, setting a remote secret or
-   deploying. For the approved first release, supply the three missing
+   deploying. For the approved first release, supply the two missing
    public variables with Wrangler `--var` overrides and inject the required
    secret through a protected deployment secret store. Wrangler supports a
    [secrets file](https://developers.cloudflare.com/workers/configuration/secrets/)
@@ -161,12 +177,10 @@ Local tests cannot establish any of the following. Complete these checks
 before sharing the pilot link.
 
 - [ ] Check the effective Wrangler configuration, release assets, TLS, DNS,
-      Access policy order, audience, aliases and preview settings.
-- [ ] Check an anonymous browser and expired or revoked sessions cannot
-      retrieve HTML, JS, fonts, WASM or API results without signing in again.
-      Verify a previously unlisted email can sign in by PIN, load Flutter
-      and call the API. Confirm valid assertions reach both assets and API.
-      Revocation alone does not prevent a user from verifying again.
+      Firebase project, aliases and preview settings.
+- [ ] Check an anonymous browser gets the sign-in page and 401 from the API.
+      Create an account with a new email, confirm it, sign out, reset the
+      password and sign in again. Check both messages arrive in Arabic and English.
 - [ ] Confirm direct Render `GET /health` returns only generic liveness.
       Check unauthenticated `/ready`, catalog, root and docs return 403.
       Use a trusted server-side probe with the origin credential for readiness.
@@ -175,7 +189,7 @@ before sharing the pilot link.
       and traits. Check unknown API URLs never return Flutter HTML.
 - [ ] Verify actual 429 responses, latency, quota use, error sanitization,
       cookie isolation, log redaction and absence of shared cache hits.
-- [ ] Rehearse cancellation and rotation. Close traffic at Access, rotate
-      both secret stores while closed, restart the backend, verify protected
-      readiness and test through Access before reopening. On failure keep
+- [ ] Rehearse cancellation and rotation. Disable the `workers.dev`
+      URL, rotate both secret stores while closed, restart the backend, verify
+      protected readiness and test before reopening. On failure keep
       traffic closed. Roll back only to an origin-protected revision.

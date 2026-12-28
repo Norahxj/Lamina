@@ -2,7 +2,9 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 // Only deployment configuration can choose the two HTTPS destinations.
 const renderOrigin = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.onrender\.com$/;
-const accessIssuer = /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.cloudflareaccess\.com$/;
+const firebaseProject = /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/;
+const firebaseKeys = "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
+const clockToleranceSeconds = 30;
 const hex32 = /^[0-9a-f]{64}$/;
 const photoTypes = ["image/jpeg", "image/png"];
 const maxPhotoBytes = 4 * 1024 * 1024;
@@ -11,8 +13,8 @@ const plant = /^\/plants\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}(?:\/traits
 function configured(env) {
   const token = env.LAMINA_ORIGIN_TOKEN;
   return env.LAMINA_WEB_ORIGIN && renderOrigin.test(env.LAMINA_API_ORIGIN)
-    && accessIssuer.test(env.ACCESS_ISSUER)
-    && hex32.test(env.ACCESS_AUD) && typeof token === "string" && hex32.test(token)
+    && firebaseProject.test(env.FIREBASE_PROJECT_ID ?? "")
+    && typeof token === "string" && hex32.test(token)
     && new Set(token).size > 1 && env.ASSETS?.fetch
     && env.CATALOG_BURST?.limit && env.CATALOG_MINUTE?.limit
     && env.IDENTIFY_MINUTE?.limit;
@@ -22,32 +24,21 @@ function error(status, detail, headers) {
   return Response.json({ detail }, { status, headers });
 }
 
-// Static Assets' internal router does not pass ctx.access to this Worker.
-// Cache only the team's public verification keys, never an authenticated user.
-let keyIssuer;
-let publicKeys;
-async function subject(request, env) {
-  const assertion = request.headers.get("Cf-Access-Jwt-Assertion");
-  if (!assertion || assertion.length > 16384 || assertion.includes(",")) return null;
-  if (keyIssuer !== env.ACCESS_ISSUER) {
-    publicKeys = createRemoteJWKSet(new URL(env.ACCESS_ISSUER + "/cdn-cgi/access/certs"), {
-      timeoutDuration: 2000,
-    });
-    keyIssuer = env.ACCESS_ISSUER;
-  }
+const publicKeys = createRemoteJWKSet(new URL(firebaseKeys), { timeoutDuration: 2000 });
+
+async function signedInUser(request, env) {
+  const [, idToken] = /^Bearer ([\w.-]{1,8192})$/.exec(request.headers.get("Authorization")) ?? [];
+  if (!idToken) return null;
   try {
-    const { payload } = await jwtVerify(assertion, publicKeys, {
+    const { payload } = await jwtVerify(idToken, publicKeys, {
       algorithms: ["RS256"],
-      issuer: env.ACCESS_ISSUER,
-      audience: env.ACCESS_AUD,
-      requiredClaims: ["exp", "sub", "email"],
+      issuer: "https://securetoken.google.com/" + env.FIREBASE_PROJECT_ID,
+      audience: env.FIREBASE_PROJECT_ID,
+      clockTolerance: clockToleranceSeconds,
+      requiredClaims: ["exp", "iat", "sub", "auth_time"],
     });
-    // Access enforces One-time PIN. Require a signed user identity without
-    // collecting the address or using it as a rate-limit key.
-    if (payload.type !== "app" || typeof payload.email !== "string" || !payload.email.trim()) {
-      return null;
-    }
-    return typeof payload.sub === "string" && payload.sub.trim() ? payload.sub : null;
+    const signedIn = payload.auth_time <= Date.now() / 1000 + clockToleranceSeconds;
+    return signedIn && payload.email_verified === true && payload.sub ? payload.sub : null;
   } catch {
     return null;
   }
@@ -194,10 +185,11 @@ async function route(request, env) {
   for (const [key, value] of request.headers) size += key.length + value.length + 4;
   if (size > 32768) return error(431, "Headers too large");
 
-  const user = await subject(request, env);
-  if (!user) return error(403, "Forbidden");
-  if (identifying) return identify(request, url, user, env);
-  if (api) return catalog(url, user, env);
+  if (api) {
+    const user = await signedInUser(request, env);
+    if (!user) return error(401, "Sign in required", { "WWW-Authenticate": "Bearer" });
+    return identifying ? identify(request, url, user, env) : catalog(url, user, env);
+  }
 
   // Flutter uses fragment navigation. No SPA fallback or forwarded browser headers.
   url.search = "";
