@@ -60,8 +60,12 @@ VALUES lists used here. They are not a general SQL parser.
   `COALESCE`. Family, habitat, care and toxicity also stay null.
 - Do not load `seeds/plant_distributions.sql`. It contains unverified regional
   claims and depends on both plants and `seeds/regions.sql`. No retained seed
-  needs regions. Keep both tables and `plant_images` empty. The detail query
-  and readiness probe still require these tables.
+  needs regions. Keep both tables empty. The detail query and readiness probe
+  still require them.
+- The initializer also leaves `plant_images` empty. After approval, and once the
+  web app with `web/photos/` is deployed, run `beta/plant_images.sql` with the
+  setup role to add the three licensed photos. It changes no other table and
+  skips plants that already have an image. Expect 3 rows afterward.
 - The remaining tables, including users and learning content, stay empty.
   Never clone the local database into the beta.
 
