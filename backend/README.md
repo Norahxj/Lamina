@@ -137,7 +137,7 @@ before increasing catalog size.
 | `/health` | Process liveness, independent of PostgreSQL | HTTP 200 `{"status":"healthy"}` |
 | `/ready` | Operator readiness, authenticated in production, one read-only catalog query | HTTP 200 `{"status":"ready"}` or HTTP 503 `{"status":"unavailable"}` |
 
-Readiness requires at least one plant and read access to all nine tables used
+Readiness requires at least one visible plant and read access to all ten tables used
 by the catalog routes. Related tables may be empty. A failed connection, missing
 table or empty plant list returns the same generic 503. A successful check
 does not certify the botanical content.
@@ -173,10 +173,25 @@ Display labels fall back to codes. Send codes as filter values. Search supports
 Plants in list and trait search responses include `image_url`, the first image
 of the plant or `null`. It is the same image as the first one in `plant.images`.
 
-Each entry in `plant.images` contains `id`, `image_url`, `image_type` and
-`attribution`. Each entry in `plant.distributions` contains `region_id`,
-localized `region_name`, `occurrence_status`, `source` and `last_verified`.
-Both arrays are empty when no corresponding rows exist.
+Search ignores case, Arabic diacritics, elongation and hamza forms, and treats ى
+as ي and ة as ه. `العشر` therefore finds `العُشر`.
+
+Every plant has a `review_status`. Plants with `pending` are left out of all
+responses, and requests for them return 404. Show the demo notice for `demo`.
+For `approved`, `reviewed_by` and `reviewed_on` are always set.
+
+Each entry in `plant.sources` contains `fact`, `title` and `url`. `fact` is one of
+`common_name`, `family`, `description`, `native_habitat`, `toxicity_information`,
+`care_instructions`, `plant_type`, `leaf_shape`, `leaf_color` or `flower_color`.
+A fact can have several sources.
+
+Each entry in `plant.images` contains `id`, `image_url`, `image_type`,
+`attribution`, `photographer`, `license` and `source_url`. The last three can be
+`null` for older images, whose full credit is in `attribution`.
+
+Each entry in `plant.distributions` contains `region_id`, localized `region_name`,
+`occurrence_status`, `source` and `last_verified`.
+These arrays are empty when no corresponding rows exist.
 
 ## Photo identification
 
@@ -213,7 +228,8 @@ matched. An empty list means that no species was recognized.
 Install `requirements-dev.txt` and run `python -m pip check` and
 `python -m pytest -q`. Configuration
 tests use synthetic settings and a mocked engine. Catalog and readiness tests
-use in-memory SQLite fixtures with adapted UUID casts and `ILIKE`. The suite
+use in-memory SQLite fixtures with adapted UUID casts and simple
+stand-ins for the PostgreSQL search functions. The suite
 does not require a live PostgreSQL database.
 
 `tests/test_postgres.py` covers the migrations and the catalog queries on a real

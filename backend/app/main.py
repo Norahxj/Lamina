@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from app.catalog import PUBLISHED
 from app.database import engine, settings
 from app.routers import identify, plants
 
@@ -145,13 +146,14 @@ def health_check():
 
 # One bounded read per table in a single round trip. The first column requires
 # a populated catalog. The other tables must be readable but can be empty.
-_CATALOG_PROBE = text("""
-    SELECT EXISTS (SELECT 1 FROM plants),
+_CATALOG_PROBE = text(f"""
+    SELECT EXISTS (SELECT 1 FROM plants p WHERE {PUBLISHED}),
            EXISTS (SELECT 1 FROM plant_translations),
            EXISTS (SELECT 1 FROM plant_traits),
            EXISTS (SELECT 1 FROM plant_trait_values),
            EXISTS (SELECT 1 FROM plant_trait_translations),
            EXISTS (SELECT 1 FROM plant_trait_value_translations),
+           EXISTS (SELECT 1 FROM plant_sources),
            EXISTS (SELECT 1 FROM plant_images),
            EXISTS (SELECT 1 FROM plant_distributions),
            EXISTS (SELECT 1 FROM regions)

@@ -15,28 +15,38 @@ from app.config import settings_from_env
 
 SIDR = "00000000-0000-0000-0000-000000000001"
 OTHER = "00000000-0000-0000-0000-000000000002"
+PENDING = "00000000-0000-0000-0000-000000000003"
 ORIGIN = "http://localhost:5173"
 
 # Read-only fixtures shared by the SELECT statements. No schema or records needed.
 ROWS = f"""
 WITH plants(id, scientific_name, family, common_name, description, native_habitat,
-            toxicity_information, care_instructions) AS (VALUES
-    ('{SIDR}', 'Ziziphus spina-christi', 'Rhamnaceae', 'Base', 'Fallback', NULL, NULL, NULL),
-    ('{OTHER}', 'Calotropis procera', NULL, 'Apple', NULL, NULL, NULL, NULL)),
+            toxicity_information, care_instructions, review_status, reviewed_by,
+            reviewed_on) AS (VALUES
+    ('{SIDR}', 'Ziziphus spina-christi', 'Rhamnaceae', 'Base', 'Fallback', NULL, NULL, NULL,
+     'approved', 'Herbarium', '2026-12-01'),
+    ('{OTHER}', 'Calotropis procera', NULL, 'Apple', NULL, NULL, NULL, NULL,
+     'demo', NULL, NULL),
+    ('{PENDING}', 'Lavandula dentata', NULL, 'Lavender', NULL, NULL, NULL, NULL,
+     'pending', NULL, NULL)),
 plant_translations(plant_id, language_code, common_name, description, native_habitat,
                    toxicity_information, care_instructions) AS (VALUES
     ('{SIDR}', 'ar', 'سدر', NULL, NULL, NULL, NULL),
     ('{SIDR}', 'en', 'Sidr', 'English', NULL, NULL, NULL)),
 plant_traits(id, trait_name) AS (VALUES (1, 'leaf_color'), (2, 'plant_type')),
 plant_trait_values(plant_id, trait_id, trait_value) AS (VALUES
-    ('{SIDR}', 1, 'green'), ('{OTHER}', 1, 'green'),
+    ('{SIDR}', 1, 'green'), ('{OTHER}', 1, 'green'), ('{PENDING}', 1, 'gray'),
     ('{SIDR}', 2, 'tree'), ('{OTHER}', 2, 'shrub')),
 plant_trait_translations(trait_id, language_code, display_name) AS (VALUES
     (1, 'ar', 'لون الورقة'), (1, 'en', 'Leaf color')),
 plant_trait_value_translations(trait_id, value_code, language_code, display_name) AS (
     VALUES (1, 'green', 'ar', 'أخضر'), (1, 'green', 'en', 'Green')),
-plant_images(id, plant_id, image_url, image_type, attribution) AS (
-    VALUES ('{OTHER}', '{SIDR}', '/leaf.jpg', 'leaf', 'Photographer')),
+plant_sources(plant_id, fact, title, url) AS (VALUES
+    ('{SIDR}', 'family', 'Flora', 'https://example.org/flora')),
+plant_images(id, plant_id, image_url, image_type, attribution, photographer, license,
+             source_url) AS (
+    VALUES ('{OTHER}', '{SIDR}', '/leaf.jpg', 'leaf', 'Full credit', 'Photographer',
+            'CC BY 4.0', 'https://example.org/photo')),
 regions(id, name_ar, name_en) AS (VALUES (1, 'الرياض', 'Riyadh')),
 plant_distributions(plant_id, region_id, occurrence_status, source, last_verified) AS (
     VALUES ('{SIDR}', 1, 'present', 'Survey', '2026-01-01'))
@@ -48,10 +58,16 @@ def client():
     engine = create_engine("sqlite://", poolclass=StaticPool,
                            connect_args={"check_same_thread": False})
 
+    @event.listens_for(engine, "connect")
+    def add_postgres_functions(connection, record):
+        connection.create_function("normalize_name", 1, lambda name: name and name.lower())
+        connection.create_function(
+            "strpos", 2, lambda name, term: name and term and name.find(term) + 1)
+
     @event.listens_for(engine, "before_cursor_execute", retval=True)
     def fixture_query(conn, cursor, statement, parameters, context, executemany):
-        # SQLite stores UUIDs as text and LIKE ignores ASCII case by default.
-        sql = statement.replace("CAST(? AS UUID)", "?").replace("ILIKE", "LIKE")
+        # SQLite stores UUIDs as text.
+        sql = statement.replace("CAST(? AS UUID)", "?")
         return ROWS + sql, parameters
 
     database = ModuleType("app.database")
@@ -88,7 +104,8 @@ def test_health_independent_of_database(client, failure):
 
 
 @pytest.mark.parametrize("table, replacement, status", [
-    ("plants", "plants WHERE 0", 503),
+    ("plants p WHERE", "plants p WHERE 0 AND", 503),
+    ("plant_sources", "missing_sources", 503),
     ("plant_images", "missing_images", 503),
     ("plant_images", "plant_images WHERE 0", 200),
 ])
@@ -118,8 +135,15 @@ def test_details(client, query, lang, name, region, description):
     assert plant["id"] == SIDR
     assert plant["common_name"] == name
     assert plant["description"] == description
-    assert plant["images"] == [{"id": OTHER, "image_url": "/leaf.jpg",
-                                "image_type": "leaf", "attribution": "Photographer"}]
+    assert plant["review_status"] == "approved"
+    assert (plant["reviewed_by"], plant["reviewed_on"]) == ("Herbarium", "2026-12-01")
+    assert plant["sources"] == [
+        {"fact": "family", "title": "Flora", "url": "https://example.org/flora"}]
+    assert plant["images"] == [{
+        "id": OTHER, "image_url": "/leaf.jpg", "image_type": "leaf",
+        "attribution": "Full credit", "photographer": "Photographer",
+        "license": "CC BY 4.0", "source_url": "https://example.org/photo",
+    }]
     assert plant["distributions"] == [{
         "region_id": 1, "region_name": region, "occurrence_status": "present",
         "source": "Survey", "last_verified": "2026-01-01",
@@ -136,7 +160,8 @@ def test_list_images(client, path):
 
 def test_no_related_rows(client):
     plant = client.get(f"/plants/{OTHER}").json()["plant"]
-    assert plant["images"] == plant["distributions"] == []
+    assert plant["images"] == plant["distributions"] == plant["sources"] == []
+    assert plant["review_status"] == "demo"
     assert plant["common_name"] == "Apple"
 
 
@@ -161,6 +186,22 @@ def test_missing(client, suffix):
     response = client.get("/plants/00000000-0000-0000-0000-000000000099" + suffix)
     assert response.status_code == 404
     assert response.json() == {"detail": "Plant not found"}
+
+
+@pytest.mark.parametrize("path,params", [
+    ("/plants/", {}),
+    ("/plants/", {"search": "Lavandula"}),
+    ("/plants/search/by-traits", {}),
+    ("/plants/search/by-traits", {"leaf_color": "gray"}),
+])
+def test_pending_plant_is_not_listed(client, path, params):
+    plants = client.get(path, params=params).json()["plants"]
+    assert PENDING not in [plant["id"] for plant in plants]
+
+
+@pytest.mark.parametrize("suffix", ["", "/traits"])
+def test_pending_plant_is_not_found(client, suffix):
+    assert client.get(f"/plants/{PENDING}{suffix}").status_code == 404
 
 
 @pytest.mark.parametrize("path", ["invalid", "traits/options?lang=fr", SIDR + "?lang=fr"])

@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import AfterValidator
 from sqlalchemy import text
 
+from app.catalog import PUBLISHED
 from app.database import engine
 
 
@@ -64,11 +65,15 @@ PLANT_SELECT = f"""
                 pt.care_instructions,
                 p.care_instructions
             ) AS care_instructions,
+            p.review_status,
+            p.reviewed_by,
+            p.reviewed_on,
             {MAIN_IMAGE}
         FROM plants p
         LEFT JOIN plant_translations pt
             ON p.id = pt.plant_id
             AND pt.language_code = :lang
+        WHERE {PUBLISHED}
     """
 
 @router.get("/")
@@ -84,19 +89,25 @@ def get_plants(
 
     if search is not None:
         query_sql += """
-            WHERE (
-                p.scientific_name ILIKE :pattern
-                OR p.common_name ILIKE :pattern
-                OR EXISTS (
-                    SELECT 1
+            AND EXISTS (
+                SELECT 1
+                FROM (
+                    SELECT p.scientific_name AS name
+                    UNION ALL
+                    SELECT p.common_name
+                    UNION ALL
+                    SELECT pt_search.common_name
                     FROM plant_translations pt_search
                     WHERE pt_search.plant_id = p.id
-                      AND pt_search.common_name ILIKE :pattern
-                )
+                ) names
+                WHERE strpos(
+                    normalize_name(names.name),
+                    NULLIF(normalize_name(:search), '')
+                ) > 0
             )
         """
 
-        parameters["pattern"] = f"%{search}%"
+        parameters["search"] = search
 
     query_sql += " ORDER BY p.scientific_name"
 
@@ -139,12 +150,13 @@ def search_plants_by_traits(
             p.family,
             COALESCE(pt.common_name, p.common_name)
                 AS common_name,
+            p.review_status,
             {MAIN_IMAGE}
         FROM plants p
         LEFT JOIN plant_translations pt
             ON pt.plant_id = p.id
             AND pt.language_code = :lang
-        WHERE TRUE
+        WHERE {PUBLISHED}
     """
 
     parameters = {"lang": lang}
@@ -196,12 +208,13 @@ def search_plants_by_traits(
 
 @router.get("/traits/options")
 def get_trait_options(lang: Literal["ar", "en"] = "ar"):
-    query = text("""
+    query = text(f"""
         SELECT DISTINCT t.id, t.trait_name,
             COALESCE(tt.display_name, t.trait_name) AS trait_label,
             v.trait_value AS value_code,
             COALESCE(vt.display_name, v.trait_value) AS value_label
         FROM plant_trait_values v
+        JOIN plants p ON p.id = v.plant_id AND {PUBLISHED}
         JOIN plant_traits t ON t.id = v.trait_id
         LEFT JOIN plant_trait_translations tt
             ON tt.trait_id = t.id AND tt.language_code = :lang
@@ -236,10 +249,10 @@ def get_plant_traits(
     with engine.connect() as connection:
 
         plant = connection.execute(
-            text("""
-                SELECT scientific_name
-                FROM plants
-                WHERE id = CAST(:plant_id AS UUID)
+            text(f"""
+                SELECT p.scientific_name
+                FROM plants p
+                WHERE p.id = CAST(:plant_id AS UUID) AND {PUBLISHED}
             """),
             {"plant_id": str(plant_id)}
         ).mappings().first()
@@ -308,14 +321,20 @@ def get_plant(plant_id: UUID, lang: Literal["ar", "en"] = "ar"):
     params = {"plant_id": str(plant_id), "lang": lang}
     with engine.connect() as connection:
         plant = connection.execute(
-            text(PLANT_SELECT + " WHERE p.id = CAST(:plant_id AS UUID)"),
+            text(PLANT_SELECT + " AND p.id = CAST(:plant_id AS UUID)"),
             params,
         ).mappings().first()
         if plant is None:
             raise HTTPException(status_code=404, detail="Plant not found")
 
+        sources = connection.execute(text("""
+            SELECT fact, title, url
+            FROM plant_sources
+            WHERE plant_id = CAST(:plant_id AS UUID)
+            ORDER BY fact, title
+        """), params).mappings().all()
         images = connection.execute(text("""
-            SELECT id, image_url, image_type, attribution
+            SELECT id, image_url, image_type, attribution, photographer, license, source_url
             FROM plant_images
             WHERE plant_id = CAST(:plant_id AS UUID)
             ORDER BY id
@@ -334,6 +353,7 @@ def get_plant(plant_id: UUID, lang: Literal["ar", "en"] = "ar"):
         "language": lang,
         "plant": {
             **plant,
+            "sources": [dict(row) for row in sources],
             "images": [dict(row) for row in images],
             "distributions": [dict(row) for row in distributions],
         },

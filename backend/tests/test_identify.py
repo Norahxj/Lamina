@@ -46,6 +46,15 @@ def test_candidates_link_to_catalog(keyed_client):
     assert sent["files"]["images"][1:] == (JPEG, "image/jpeg")
 
 
+def test_pending_plant_is_not_linked(keyed_client):
+    results = {"results": [{"score": 0.9, "species": {
+        "scientificNameWithoutAuthor": "Lavandula dentata", "commonNames": []}}]}
+    with patch("httpx2.post", return_value=httpx2.Response(200, json=results)):
+        candidate = identify(keyed_client).json()["candidates"][0]
+    assert candidate["plant_id"] is None
+    assert candidate["common_name"] is None
+
+
 @pytest.mark.parametrize("reply,status", [
     (httpx2.Response(404, json={"message": "Species not found"}), 200),
     (httpx2.Response(429), 429),

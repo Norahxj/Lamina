@@ -36,6 +36,18 @@ entity "plants" as plants {
   native_habitat : TEXT
   toxicity_information : TEXT
   care_instructions : TEXT
+  review_status : VARCHAR
+  reviewed_by : VARCHAR
+  reviewed_on : DATE
+}
+
+entity "plant_sources" as sources {
+  * id : UUID <<PK>>
+  --
+  plant_id : UUID <<FK>>
+  fact : VARCHAR
+  title : TEXT
+  url : TEXT
 }
 
 entity "plant_images" as images {
@@ -45,6 +57,9 @@ entity "plant_images" as images {
   image_url : TEXT
   image_type : VARCHAR
   attribution : TEXT
+  photographer : VARCHAR
+  license : VARCHAR
+  source_url : TEXT
 }
 
 entity "regions" as regions {
@@ -108,6 +123,7 @@ identifications ||--o{ candidates : returns
 plants |o--o{ candidates : possible_match
 
 plants ||--o{ images : has
+plants ||--o{ sources : documented_by
 
 plants ||--o{ distributions : recorded_in
 regions ||--o{ distributions : contains
