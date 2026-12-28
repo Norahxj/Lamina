@@ -181,3 +181,14 @@ Install `requirements-dev.txt` and run `python -m pip check` and
 tests use synthetic settings and a mocked engine. Catalog and readiness tests
 use in-memory SQLite fixtures with adapted UUID casts and `ILIKE`. The suite
 does not require a live PostgreSQL database.
+
+`tests/test_postgres.py` covers the migrations and the catalog queries on a real
+server. It is skipped unless `PGHOST` is set. The role needs permission to create
+databases, because each test creates its own database and drops it afterwards.
+Never point these variables at a hosted database.
+
+```bash
+docker run --rm --detach --name lamina-test-db --publish 127.0.0.1:55432:5432 --env POSTGRES_PASSWORD=postgres postgres:18-alpine
+PGHOST=127.0.0.1 PGPORT=55432 PGUSER=postgres PGPASSWORD=postgres PGDATABASE=postgres PGSSLMODE=disable python -m pytest -q
+docker stop lamina-test-db
+```

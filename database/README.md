@@ -168,3 +168,33 @@ exists, check these read-only requests against that approved API.
 Verify the browser can read the API from the approved origin, other origins
 receive no CORS permission, and the demo notice remains visible in both
 languages. Do not infer real plant occurrence or safety from these fixtures.
+
+## Schema changes after initialization
+
+[Alembic](https://alembic.sqlalchemy.org/) applies every change made after the
+baseline. Revision `0001` is `schema.sql` itself. Keep `schema.sql` and the three
+files in `migrations/` as they are, and add each new change as a revision in
+`revisions/versions/`. Revisions only move forward, so undo one by adding another.
+
+Install [requirements-migrations.txt](requirements-migrations.txt) and run the
+commands from the repository root. The connection comes from `PGHOST`, `PGPORT`,
+`PGDATABASE`, `PGUSER` and `PGPASSWORD`. `PGSSLMODE` defaults to `verify-full`.
+Set `PGSSLROOTCERT=system` to use the trusted certificates of the operating system.
+
+| Command | Effect |
+| --- | --- |
+| `python -m alembic -c database/alembic.ini current` | Shows the revision of the database |
+| `python -m alembic -c database/alembic.ini upgrade head --sql` | Prints the SQL without connecting |
+| `python -m alembic -c database/alembic.ini upgrade head` | Applies the pending revisions in one transaction |
+| `python -m alembic -c database/alembic.ini revision -m "add plant sources" --rev-id 0002` | Creates an empty revision to edit |
+
+A database created by `beta_init.py` has the baseline tables but no recorded
+revision. Record it once, before its first upgrade:
+
+```sh
+python -m alembic -c database/alembic.ini stamp 0001
+```
+
+Without the stamp, `upgrade` stops at the first existing table and changes nothing.
+Before changing a hosted database, get approval, take a backup with `pg_dump` and
+try the same upgrade on a restored copy.
