@@ -315,22 +315,28 @@ class PlantCard extends StatelessWidget {
   }
 }
 
-class DemoNotice extends StatelessWidget {
-  const DemoNotice({super.key});
+class SmallNote extends StatelessWidget {
+  const SmallNote(this.icon, this.text, {super.key});
+  final IconData icon;
+  final String text;
+
   @override
   Widget build(BuildContext context) => Row(
     mainAxisSize: MainAxisSize.min,
     children: [
-      const Icon(Icons.info_outline, size: 16, color: Palette.muted),
+      Icon(icon, size: 16, color: Palette.muted),
       const SizedBox(width: Space.xs),
-      Flexible(
-        child: Text(
-          Strings.of(context).demo,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
-      ),
+      Flexible(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
     ],
   );
+}
+
+class DemoNotice extends StatelessWidget {
+  const DemoNotice({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      SmallNote(Icons.info_outline, Strings.of(context).demo);
 }
 
 class CatalogStatus extends StatelessWidget {

@@ -127,7 +127,7 @@ class _Matches extends StatelessWidget {
               liveRegion: true,
               child: Text(s.matches(data.count), style: t.titleMedium),
             ),
-            if (data.count > 0) const DemoNotice(),
+            if (data.plants.any((plant) => !plant.approved)) const DemoNotice(),
           ],
         ),
         if (data.plants.isEmpty)
