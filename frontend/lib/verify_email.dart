@@ -91,7 +91,10 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> with AccountRequest {
         SubmitButton(s.verified, busy: busy, onPressed: check),
         const SizedBox(height: Space.sm),
         ActionLink(sent ? s.sendAgain : s.sendVerification, busy ? null : send),
-        ActionLink(s.otherEmail, widget.accounts.signOut),
+        ActionLink(
+          s.otherEmail,
+          busy ? null : () => run(widget.accounts.signOut),
+        ),
       ],
     );
   }

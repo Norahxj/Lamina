@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lamina/account_form.dart';
 import 'package:lamina/accounts.dart';
 import 'package:lamina/components.dart';
 import 'package:lamina/main.dart';
@@ -12,10 +13,12 @@ class FakeAccounts implements Accounts {
   final calls = <String>[];
   AccountError? failure;
   bool confirmed = false;
+  Completer<void>? pause;
   String? idToken = 'token';
 
   Future<void> record(String call) async {
     calls.add(call);
+    await pause?.future;
     if (failure case final AccountError error) throw AccountFailure(error);
   }
 
@@ -82,6 +85,13 @@ void main() {
   final password = find.byType(TextFormField).at(1);
   Finder button(String label) => find.widgetWithText(FilledButton, label);
 
+  bool hasFocus(WidgetTester tester, Finder field) => tester
+      .widget<EditableText>(
+        find.descendant(of: field, matching: find.byType(EditableText)),
+      )
+      .focusNode
+      .hasFocus;
+
   Future<void> tap(WidgetTester tester, Finder target) async {
     await tester.ensureVisible(target);
     await tester.tap(target);
@@ -113,10 +123,13 @@ void main() {
     await tap(tester, button('تسجيل الدخول'));
     expect(find.textContaining('اكتب بريدًا'), findsOneWidget);
     expect(find.text('اكتب كلمة المرور.'), findsOneWidget);
+    expect(hasFocus(tester, email), isTrue);
 
     await tester.enterText(email, 'name@example.com');
     await tester.pumpAndSettle();
     expect(find.textContaining('اكتب بريدًا'), findsNothing);
+    await tap(tester, button('تسجيل الدخول'));
+    expect(hasFocus(tester, password), isTrue);
     expect(accounts.calls, isEmpty);
   });
 
@@ -162,6 +175,49 @@ void main() {
     expect(find.byType(PlantSearch), findsOneWidget);
   });
 
+  testWidgets('an email that has an account leads to sign-in', (tester) async {
+    await open(tester);
+    await tap(tester, find.widgetWithText(TextButton, 'إنشاء حساب'));
+    await tester.enterText(email, 'name@example.com');
+    await tester.enterText(password, 'long enough');
+    accounts.failure = AccountError.emailInUse;
+    await tap(tester, button('إنشاء حساب'));
+    await tap(
+      tester,
+      find.descendant(
+        of: find.byType(AccountNotice),
+        matching: find.text('تسجيل الدخول'),
+      ),
+    );
+    expect(button('تسجيل الدخول'), findsOneWidget);
+    expect(find.text('name@example.com'), findsOneWidget);
+  });
+
+  testWidgets('a slow sign-in is sent once and keeps keyboard focus', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.enterText(email, 'name@example.com');
+    await tester.enterText(password, 'secret pass');
+    accounts.pause = Completer<void>();
+    final submit = button('تسجيل الدخول');
+    Focus.of(tester.element(find.text('تسجيل الدخول').last)).requestFocus();
+    await tester.pump();
+    await tester.tap(submit);
+    await tester.pump();
+    await tester.tap(submit);
+    await tester.pump();
+    expect(accounts.calls, hasLength(1));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(
+      Focus.of(tester.element(find.text('تسجيل الدخول').last)).hasFocus,
+      isTrue,
+    );
+    accounts.pause!.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(PlantSearch), findsOneWidget);
+  });
+
   testWidgets('an unconfirmed account can request a link or leave', (
     tester,
   ) async {
@@ -180,9 +236,17 @@ void main() {
     await tester.enterText(email, 'name@example.com');
     await tap(tester, find.byTooltip('English'));
     await tap(tester, find.text('Forgot your password?'));
+    await tester.showKeyboard(email);
+    Focus.of(tester.element(find.text('Send link'))).requestFocus();
     await tap(tester, button('Send link'));
+    expect(hasFocus(tester, email), isFalse);
     expect(accounts.calls, ['reset name@example.com en']);
     expect(find.textContaining('If this email has an account'), findsOneWidget);
+    await tap(tester, find.text('Send again'));
+    expect(accounts.calls, hasLength(2));
+    await tap(tester, button('Sign in'));
+    expect(find.text('name@example.com'), findsOneWidget);
+    await tap(tester, find.text('Forgot your password?'));
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(button('Sign in'), findsOneWidget);

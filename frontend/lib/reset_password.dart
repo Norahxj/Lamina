@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'account_form.dart';
 import 'accounts.dart';
+import 'components.dart';
 import 'l10n/generated/strings.dart';
 import 'theme.dart';
 
@@ -21,17 +22,13 @@ class ResetPasswordPage extends StatefulWidget {
 }
 
 class _ResetPasswordPageState extends State<ResetPasswordPage>
-    with AccountRequest {
-  final form = GlobalKey<FormState>();
-  bool attempted = false;
+    with AccountRequest, AccountForm {
   bool sent = false;
 
   Future<void> submit() async {
-    setState(() {
-      attempted = true;
-      sent = false;
-    });
-    if (busy || !form.currentState!.validate()) return;
+    if (busy) return;
+    setState(() => sent = false);
+    if (!accepts(widget.email.text)) return;
     final language = Strings.of(context).localeName;
     final done = await run(
       () =>
@@ -51,10 +48,8 @@ class _ResetPasswordPageState extends State<ResetPasswordPage>
       children: [
         Form(
           key: form,
-          autovalidateMode: attempted
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
-          child: EmailField(widget.email, submit: submit),
+          autovalidateMode: validation,
+          child: EmailField(widget.email, focus: emailFocus, submit: submit),
         ),
         const SizedBox(height: Space.lg),
         if (sent) ...[
@@ -66,10 +61,15 @@ class _ResetPasswordPageState extends State<ResetPasswordPage>
           const SizedBox(height: Space.lg),
         ],
         SubmitButton(
-          sent ? s.sendAgain : s.sendResetLink,
+          key: const ValueKey('submit'),
+          sent ? s.signIn : s.sendResetLink,
           busy: busy,
-          onPressed: submit,
+          onPressed: sent ? widget.signIn : submit,
         ),
+        if (sent) ...[
+          const SizedBox(height: Space.sm),
+          ActionLink(s.sendAgain, submit),
+        ],
       ],
     );
   }

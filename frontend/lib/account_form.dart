@@ -23,6 +23,9 @@ String accountMessage(Strings s, Object failure) {
   };
 }
 
+bool isEmailInUse(Object failure) =>
+    failure is AccountFailure && failure.error == AccountError.emailInUse;
+
 mixin AccountRequest<T extends StatefulWidget> on State<T> {
   bool busy = false;
   Object? failure;
@@ -39,6 +42,32 @@ mixin AccountRequest<T extends StatefulWidget> on State<T> {
     }
     if (mounted) setState(() => busy = false);
     return failure == null;
+  }
+}
+
+mixin AccountForm<T extends StatefulWidget> on AccountRequest<T> {
+  final form = GlobalKey<FormState>();
+  final emailFocus = FocusNode();
+  final passwordFocus = FocusNode();
+  bool attempted = false;
+
+  AutovalidateMode get validation => attempted
+      ? AutovalidateMode.onUserInteraction
+      : AutovalidateMode.disabled;
+
+  @override
+  void dispose() {
+    emailFocus.dispose();
+    passwordFocus.dispose();
+    super.dispose();
+  }
+
+  bool accepts(String email) {
+    setState(() => attempted = true);
+    if (form.currentState!.validate()) return true;
+    final emailIsValid = checkEmail(Strings.of(context), email) == null;
+    (emailIsValid ? passwordFocus : emailFocus).requestFocus();
+    return false;
   }
 }
 
@@ -60,14 +89,15 @@ class AccountPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Strings.of(context);
     final t = Theme.of(context).textTheme;
+    final wide = MediaQuery.sizeOf(context).width >= 680;
     return Scaffold(
       body: SafeArea(
         child: Align(
           alignment: Alignment.topCenter,
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(
+            padding: EdgeInsets.symmetric(
               horizontal: Space.lg,
-              vertical: Space.sm,
+              vertical: wide ? Space.xxl * 2 : Space.sm,
             ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
@@ -75,12 +105,9 @@ class AccountPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      if (back == null)
-                        const SizedBox.shrink()
-                      else
-                        BackButton(onPressed: back),
+                      if (back != null) BackButton(onPressed: back),
+                      const Expanded(child: Wordmark()),
                       IconButton(
                         tooltip: s.localeName == 'ar' ? 'English' : 'العربية',
                         onPressed: toggle,
@@ -88,9 +115,7 @@ class AccountPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: Space.lg),
-                  const Wordmark(),
-                  const SizedBox(height: Space.xxl),
+                  const SizedBox(height: Space.xl),
                   Semantics(
                     header: true,
                     child: Text(title, style: t.headlineSmall),
@@ -137,8 +162,14 @@ class Wordmark extends StatelessWidget {
 }
 
 class EmailField extends StatelessWidget {
-  const EmailField(this.controller, {super.key, this.submit});
+  const EmailField(
+    this.controller, {
+    super.key,
+    required this.focus,
+    this.submit,
+  });
   final TextEditingController controller;
+  final FocusNode focus;
   final VoidCallback? submit;
 
   @override
@@ -146,6 +177,8 @@ class EmailField extends StatelessWidget {
     final s = Strings.of(context);
     return TextFormField(
       controller: controller,
+      focusNode: focus,
+      style: const TextStyle(color: Palette.ink),
       textDirection: TextDirection.ltr,
       keyboardType: TextInputType.emailAddress,
       textInputAction: submit == null
@@ -164,11 +197,13 @@ class PasswordField extends StatefulWidget {
   const PasswordField(
     this.controller, {
     super.key,
+    required this.focus,
     required this.submit,
     required this.validator,
     this.isNew = false,
   });
   final TextEditingController controller;
+  final FocusNode focus;
   final VoidCallback submit;
   final FormFieldValidator<String> validator;
   final bool isNew;
@@ -185,6 +220,8 @@ class _PasswordFieldState extends State<PasswordField> {
     final s = Strings.of(context);
     return TextFormField(
       controller: widget.controller,
+      focusNode: widget.focus,
+      style: const TextStyle(color: Palette.ink),
       textDirection: TextDirection.ltr,
       obscureText: !visible,
       textInputAction: TextInputAction.done,
@@ -242,7 +279,7 @@ class SubmitButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FilledButton(
     style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
-    onPressed: busy ? null : onPressed,
+    onPressed: busy ? () {} : onPressed,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: Space.sm,
@@ -250,7 +287,10 @@ class SubmitButton extends StatelessWidget {
         if (busy)
           const SizedBox.square(
             dimension: 18,
-            child: CircularProgressIndicator(strokeWidth: 2),
+            child: CircularProgressIndicator(
+              strokeWidth: 2,
+              color: Palette.white,
+            ),
           ),
         Flexible(child: Text(label)),
       ],
@@ -259,9 +299,17 @@ class SubmitButton extends StatelessWidget {
 }
 
 class AccountNotice extends StatelessWidget {
-  const AccountNotice(this.message, {super.key, this.isError = false});
+  const AccountNotice(
+    this.message, {
+    super.key,
+    this.isError = false,
+    this.actionLabel,
+    this.action,
+  });
   final String message;
   final bool isError;
+  final String? actionLabel;
+  final VoidCallback? action;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -274,6 +322,7 @@ class AccountNotice extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(Space.md),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           spacing: Space.sm,
           children: [
             Icon(
@@ -281,7 +330,23 @@ class AccountNotice extends StatelessWidget {
               color: Palette.ink,
             ),
             Expanded(
-              child: Text(message, style: const TextStyle(color: Palette.ink)),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(message, style: const TextStyle(color: Palette.ink)),
+                  if (actionLabel case final String label) ...[
+                    const SizedBox(height: Space.sm),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Palette.ink,
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: action,
+                      child: Text(label),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ],
         ),

@@ -23,10 +23,9 @@ class SignInPage extends StatefulWidget {
   State<SignInPage> createState() => _SignInPageState();
 }
 
-class _SignInPageState extends State<SignInPage> with AccountRequest {
-  final form = GlobalKey<FormState>();
+class _SignInPageState extends State<SignInPage>
+    with AccountRequest, AccountForm {
   final password = TextEditingController();
-  bool attempted = false;
 
   @override
   void dispose() {
@@ -35,8 +34,7 @@ class _SignInPageState extends State<SignInPage> with AccountRequest {
   }
 
   Future<void> submit() async {
-    setState(() => attempted = true);
-    if (busy || !form.currentState!.validate()) return;
+    if (busy || !accepts(widget.email.text)) return;
     final done = await run(
       () => widget.accounts.signIn(widget.email.text.trim(), password.text),
     );
@@ -53,17 +51,16 @@ class _SignInPageState extends State<SignInPage> with AccountRequest {
       children: [
         Form(
           key: form,
-          autovalidateMode: attempted
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
+          autovalidateMode: validation,
           child: AutofillGroup(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.lg,
               children: [
-                EmailField(widget.email),
+                EmailField(widget.email, focus: emailFocus),
                 PasswordField(
                   password,
+                  focus: passwordFocus,
                   submit: submit,
                   validator: (value) =>
                       value!.isEmpty ? s.passwordMissing : null,
