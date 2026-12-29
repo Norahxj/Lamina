@@ -95,7 +95,7 @@
   "license": "License: {license}",
   "originalPhoto": "Original photo page",
   "signIn": "Sign in",
-  "signInNote": "Enter your email and password to open Lamina.",
+  "signInNote": "Sign in to search for plants and learn their traits.",
   "email": "Email",
   "password": "Password",
   "showPassword": "Show password",

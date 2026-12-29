@@ -25,10 +25,8 @@ class CreateAccountPage extends StatefulWidget {
 }
 
 class _CreateAccountPageState extends State<CreateAccountPage>
-    with AccountRequest {
-  final form = GlobalKey<FormState>();
+    with AccountRequest, AccountForm {
   final password = TextEditingController();
-  bool attempted = false;
 
   @override
   void dispose() {
@@ -37,8 +35,7 @@ class _CreateAccountPageState extends State<CreateAccountPage>
   }
 
   Future<void> submit() async {
-    setState(() => attempted = true);
-    if (busy || !form.currentState!.validate()) return;
+    if (busy || !accepts(widget.email.text)) return;
     final done = await run(
       () => widget.accounts.create(widget.email.text.trim(), password.text),
     );
@@ -56,18 +53,17 @@ class _CreateAccountPageState extends State<CreateAccountPage>
       children: [
         Form(
           key: form,
-          autovalidateMode: attempted
-              ? AutovalidateMode.onUserInteraction
-              : AutovalidateMode.disabled,
+          autovalidateMode: validation,
           child: AutofillGroup(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: Space.lg,
               children: [
-                EmailField(widget.email),
+                EmailField(widget.email, focus: emailFocus),
                 PasswordField(
                   password,
                   isNew: true,
+                  focus: passwordFocus,
                   submit: submit,
                   validator: (value) => value!.length < minimumPasswordLength
                       ? s.passwordRule
@@ -79,7 +75,12 @@ class _CreateAccountPageState extends State<CreateAccountPage>
         ),
         const SizedBox(height: Space.lg),
         if (failure case final Object error) ...[
-          AccountNotice(accountMessage(s, error), isError: true),
+          AccountNotice(
+            accountMessage(s, error),
+            isError: true,
+            actionLabel: isEmailInUse(error) ? s.signIn : null,
+            action: widget.signIn,
+          ),
           const SizedBox(height: Space.lg),
         ],
         SubmitButton(s.createAccount, busy: busy, onPressed: submit),
