@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
 import 'package:lamina/main.dart';
+import 'package:url_launcher/link.dart';
 
 class Fixture {
   final requests = <Uri>[];
@@ -14,6 +15,7 @@ class Fixture {
   bool missing = false;
   bool empty = false;
   bool noSections = false;
+  bool approved = false;
   int count = 1;
   String? photo;
   late final catalog = Catalog(
@@ -28,6 +30,7 @@ class Fixture {
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
         'image_url': photo,
+        'review_status': approved ? 'approved' : 'demo',
       };
       final trait = {
         'trait_name': 'leaf_color',
@@ -87,8 +90,33 @@ class Fixture {
                   : 'Care A',
               'images': [
                 if (photo != null)
-                  {'image_url': photo, 'attribution': 'Photographer'},
+                  if (approved)
+                    {
+                      'image_url': photo,
+                      'photographer': 'Photographer',
+                      'license': 'CC BY 4.0',
+                      'source_url': 'https://example.org/photo',
+                    }
+                  else
+                    {'image_url': photo, 'attribution': 'Photographer'},
               ],
+              if (approved) ...{
+                'reviewed_by': 'Reviewer',
+                'reviewed_on': '2026-12-01',
+                'sources': [
+                  for (final fact in ['family', 'leaf_color'])
+                    {
+                      'fact': fact,
+                      'title': 'Flora A',
+                      'url': 'https://example.org/flora',
+                    },
+                  {
+                    'fact': 'family',
+                    'title': 'Unsafe',
+                    'url': 'javascript:alert(1)',
+                  },
+                ],
+              },
               'distributions': noSections
                   ? []
                   : [
@@ -324,6 +352,33 @@ void main() {
     expect(find.text('Photographer'), findsOneWidget);
     // Test requests for images fail, so the placeholder must take over.
     expect(find.bySemanticsLabel('لا تتوفر صورة'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('approved plant shows its review, sources and photo license', (
+    tester,
+  ) async {
+    f.approved = true;
+    f.photo = '/photos/a.webp';
+    await start(tester);
+    final notice = find.textContaining('بيانات تجريبية');
+    expect(notice, findsNothing);
+    await tap(tester, find.byType(PlantCard));
+    expect(notice, findsNothing);
+    expect(find.textContaining('مراجعة علمية: Reviewer'), findsOneWidget);
+    expect(find.text('الفصيلة، لون الأوراق'), findsOneWidget);
+    expect(find.text('Unsafe'), findsNothing);
+    expect(find.text('تصوير: Photographer'), findsOneWidget);
+    expect(find.text('الترخيص: CC BY 4.0'), findsOneWidget);
+    expect(
+      tester.widgetList<Link>(find.byType(Link)).map((link) => '${link.uri}'),
+      ['https://example.org/flora', 'https://example.org/photo'],
+    );
+    await tap(tester, find.byTooltip('English'));
+    expect(
+      find.text('Scientific review: Reviewer, Dec 1, 2026'),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 

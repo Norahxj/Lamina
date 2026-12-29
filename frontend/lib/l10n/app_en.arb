@@ -72,5 +72,26 @@
   "candidatesNote": "These are automated suggestions and can be wrong. Don’t rely on them for eating or treatment.",
   "confidence": "Confidence: {percent}%",
   "notInCatalog": "Not in the Lamina catalog yet",
-  "viewDetails": "View plant details"
+  "viewDetails": "View plant details",
+  "sources": "Sources",
+  "reviewed": "Scientific review: {name}, {date}",
+  "@reviewed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "commonName": "Common name",
+  "description": "Description",
+  "plantType": "Plant type",
+  "leafShape": "Leaf shape",
+  "leafColor": "Leaf color",
+  "flowerColor": "Flower color",
+  "photographer": "Photo: {name}",
+  "license": "License: {license}",
+  "originalPhoto": "Original photo page"
 }

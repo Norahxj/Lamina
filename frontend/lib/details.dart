@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart' show Bidi;
+import 'package:url_launcher/link.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'l10n/generated/strings.dart';
@@ -128,17 +130,19 @@ class PlantPage extends StatelessWidget {
                                 s.toxicity,
                                 child: Text(toxicity),
                               ),
-                            if (d.images.firstOrNull?.credit
-                                case final String credit)
+                            if (d.sources.isNotEmpty)
+                              _Section(
+                                Icons.link,
+                                s.sources,
+                                expanded: true,
+                                child: _Sources(d.sources),
+                              ),
+                            if (d.images.firstOrNull case final Photo photo)
                               _Section(
                                 Icons.photo_camera_outlined,
                                 s.photoCredit,
                                 expanded: true,
-                                child: SelectableText(
-                                  credit,
-                                  textDirection: TextDirection.ltr,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
+                                child: _PhotoCredit(photo),
                               ),
                           ],
                         ),
@@ -188,7 +192,20 @@ class _Overview extends StatelessWidget {
           Text('${s.family}: $family', style: t.bodyLarge),
         ],
         const SizedBox(height: Space.lg),
-        const DemoNotice(),
+        if ((data.plant.approved, data.reviewer, data.reviewedOn) case (
+          true,
+          final String reviewer,
+          final DateTime date,
+        ))
+          SmallNote(
+            Icons.verified_outlined,
+            s.reviewed(
+              reviewer,
+              MaterialLocalizations.of(context).formatShortDate(date),
+            ),
+          )
+        else
+          const DemoNotice(),
       ],
     );
     return Column(
@@ -261,6 +278,100 @@ class _Section extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Sources extends StatelessWidget {
+  const _Sources(this.sources);
+  final List<Source> sources;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final factLabels = {
+      'common_name': s.commonName,
+      'family': s.family,
+      'description': s.description,
+      'native_habitat': s.habitat,
+      'care_instructions': s.care,
+      'toxicity_information': s.toxicity,
+      'plant_type': s.plantType,
+      'leaf_shape': s.leafShape,
+      'leaf_color': s.leafColor,
+      'flower_color': s.flowerColor,
+    };
+    final titles = {for (final source in sources) source.url: source.title};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.sm,
+      children: [
+        for (final MapEntry(key: url, value: title) in titles.entries)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _ExternalLink(title, url),
+              Text(
+                [
+                  for (final source in sources)
+                    if (source.url == url) ?factLabels[source.fact],
+                ].join(s.localeName == 'ar' ? '، ' : ', '),
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
+            ],
+          ),
+      ],
+    );
+  }
+}
+
+class _PhotoCredit extends StatelessWidget {
+  const _PhotoCredit(this.photo);
+  final Photo photo;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (photo.photographer case final String name)
+          Text(s.photographer(name)),
+        if (photo.license case final String license) Text(s.license(license)),
+        if (photo.credit case final String credit)
+          SelectableText(
+            credit,
+            textDirection: _directionOf(credit),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        if (photo.source case final Uri source)
+          _ExternalLink(s.originalPhoto, source),
+      ],
+    );
+  }
+}
+
+TextDirection _directionOf(String text) =>
+    Bidi.detectRtlDirectionality(text) ? TextDirection.rtl : TextDirection.ltr;
+
+class _ExternalLink extends StatelessWidget {
+  const _ExternalLink(this.label, this.url);
+  final String label;
+  final Uri url;
+
+  @override
+  Widget build(BuildContext context) => Link(
+    uri: url,
+    target: LinkTarget.blank,
+    builder: (context, follow) => TextButton.icon(
+      onPressed: follow,
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: Space.xs),
+      ),
+      iconAlignment: IconAlignment.end,
+      icon: const Icon(Icons.open_in_new, size: 16),
+      label: Text(label, textDirection: _directionOf(label)),
+    ),
+  );
 }
 
 class _TraitRows extends StatelessWidget {

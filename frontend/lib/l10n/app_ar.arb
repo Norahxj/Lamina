@@ -72,5 +72,16 @@
   "candidatesNote": "هذه ترشيحات آلية وقد تخطئ. لا تعتمد عليها في الأكل أو العلاج.",
   "confidence": "درجة الثقة: {percent}٪",
   "notInCatalog": "غير موجود في دليل Lamina حاليًا",
-  "viewDetails": "عرض تفاصيل النبات"
+  "viewDetails": "عرض تفاصيل النبات",
+  "sources": "المصادر",
+  "reviewed": "مراجعة علمية: {name}، {date}",
+  "commonName": "الاسم الشائع",
+  "description": "الوصف",
+  "plantType": "نوع النبات",
+  "leafShape": "شكل الأوراق",
+  "leafColor": "لون الأوراق",
+  "flowerColor": "لون الأزهار",
+  "photographer": "تصوير: {name}",
+  "license": "الترخيص: {license}",
+  "originalPhoto": "صفحة الصورة الأصلية"
 }

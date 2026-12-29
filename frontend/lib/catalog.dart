@@ -6,6 +6,14 @@ typedef Json = Map<String, dynamic>;
 typedef PlantList = ({int count, List<Plant> plants});
 typedef TraitOption = ({String code, String label, Map<String, String> values});
 typedef Trait = ({String label, String value});
+typedef Source = ({String fact, String title, Uri url});
+typedef Photo = ({
+  String url,
+  String? credit,
+  String? photographer,
+  String? license,
+  Uri? source,
+});
 
 String? _text(Object? value) =>
     value is String && value.trim().isNotEmpty ? value.trim() : null;
@@ -31,15 +39,23 @@ String? _imageUrl(Object? value) {
   return url == null ? null : Uri.base.resolve(url).toString();
 }
 
+Uri? _link(Object? value) {
+  final uri = Uri.tryParse(_text(value) ?? '');
+  final web = uri != null && (uri.isScheme('https') || uri.isScheme('http'));
+  return web ? uri : null;
+}
+
 class Plant {
   const Plant(
     this.scientificName,
     this.commonName, {
     required this.id,
     this.imageUrl,
+    this.approved = false,
   });
   final String id, scientificName;
   final String? commonName, imageUrl;
+  final bool approved;
 
   factory Plant.fromJson(Json row) {
     final id = _text(row['id']);
@@ -52,6 +68,7 @@ class Plant {
       _text(row['common_name']),
       id: id,
       imageUrl: _imageUrl(row['image_url']),
+      approved: row['review_status'] == 'approved',
     );
   }
 }
@@ -64,6 +81,16 @@ class PlantDetails {
       habitat = _content(row['native_habitat']),
       care = _content(row['care_instructions']),
       toxicity = _content(row['toxicity_information']),
+      reviewer = _text(row['reviewed_by']),
+      reviewedOn = DateTime.tryParse(_text(row['reviewed_on']) ?? ''),
+      sources = [
+        for (final source in (row['sources'] as List? ?? const []))
+          if ((_text(source['title']), _link(source['url'])) case (
+            final String title,
+            final Uri url,
+          ))
+            (fact: source['fact'] as String, title: title, url: url),
+      ],
       regions = [
         for (final region in (row['distributions'] as List? ?? const []))
           if (_content(region['region_name']) case final String name) name,
@@ -71,12 +98,20 @@ class PlantDetails {
       images = [
         for (final image in (row['images'] as List? ?? const []))
           if (_imageUrl(image['image_url']) case final String url)
-            (url: url, credit: _text(image['attribution'])),
+            (
+              url: url,
+              credit: _text(image['attribution']),
+              photographer: _text(image['photographer']),
+              license: _text(image['license']),
+              source: _link(image['source_url']),
+            ),
       ];
   final Plant plant;
-  final String? family, description, habitat, care, toxicity;
+  final String? family, description, habitat, care, toxicity, reviewer;
+  final DateTime? reviewedOn;
+  final List<Source> sources;
   final List<String> regions;
-  final List<({String url, String? credit})> images;
+  final List<Photo> images;
 }
 
 class PlantNotFound implements Exception {}
