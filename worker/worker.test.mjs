@@ -24,6 +24,7 @@ function sign(changes = {}, key = privateKey) {
 }
 const valid = await sign();
 const originalFetch = globalThis.fetch;
+const revalidate = "public, max-age=0, must-revalidate";
 let env, upstream, assets, calls, limits, keyRequests;
 
 beforeEach(() => {
@@ -52,7 +53,11 @@ beforeEach(() => {
     CATALOG_BURST: limiter, CATALOG_MINUTE: limiter, IDENTIFY_MINUTE: limiter,
     ASSETS: { fetch: async request => {
       assets.push(request);
-      return new Response("asset", { headers: { "Content-Type": "text/html" } });
+      const headers = { ETag: '"release"', "Cache-Control": revalidate };
+      if (request.headers.get("If-None-Match") === '"release"') {
+        return new Response(null, { status: 304, headers });
+      }
+      return new Response("asset", { headers: { ...headers, "Content-Type": "text/html" } });
     } },
   };
 });
@@ -96,7 +101,16 @@ test("anyone can load the app files, which receive no visitor headers", async ()
   assert.equal(keyRequests.length + calls.length + limits.length, 0);
   assert.equal(result.headers.get("X-Frame-Options"), "DENY");
   assert.equal(result.headers.get("Referrer-Policy"), "no-referrer");
-  assert.equal(result.headers.get("Cache-Control"), "private, no-store");
+  assert.equal(result.headers.get("Cache-Control"), revalidate);
+});
+
+test("a browser downloads an app file again only after it changes", async () => {
+  const same = await visit("/main.dart.js", { headers: { "If-None-Match": '"release"' } });
+  assert.equal(same.status, 304);
+  assert.equal(same.headers.get("ETag"), '"release"');
+  const changed = await visit("/main.dart.js", { headers: { "If-None-Match": '"older"' } });
+  assert.equal(changed.status, 200);
+  assert.equal(await changed.text(), "asset");
 });
 
 test("each account has its own limits and public key requests contain no secrets", async () => {
@@ -108,6 +122,13 @@ test("each account has its own limits and public key requests contain no secrets
   assert.equal((await visit("/api/plants/", { jwt: justSignedIn })).status, 200);
   assert.equal(keyRequests.length, 1);
   assert.equal(new Headers(keyRequests[0].headers).has("X-Lamina-Origin-Token"), false);
+});
+
+test("a catalog answer is never stored, even when Render allows it", async () => {
+  upstream = () => Response.json({ plants: [] }, { headers: { "Cache-Control": "public, max-age=60" } });
+  const response = await visit("/api/plants/");
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Cache-Control"), "private, no-store");
 });
 
 test("a valid account token cannot serve aliases, previews or other hosts", async () => {

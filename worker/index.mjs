@@ -193,7 +193,11 @@ async function route(request, env) {
 
   // Flutter uses fragment navigation. No SPA fallback or forwarded browser headers.
   url.search = "";
-  return env.ASSETS.fetch(new Request(url, { method: request.method }));
+  const cached = request.headers.get("If-None-Match");
+  return env.ASSETS.fetch(new Request(url, {
+    method: request.method,
+    headers: cached ? { "If-None-Match": cached } : {},
+  }));
 }
 
 export default {
@@ -206,7 +210,9 @@ export default {
       response = error(503, "Service unavailable");
     }
     const result = new Response(response.body, response);
-    result.headers.set("Cache-Control", "private, no-store");
+    if (!result.headers.has("Cache-Control")) {
+      result.headers.set("Cache-Control", "private, no-store");
+    }
     result.headers.set("X-Content-Type-Options", "nosniff");
     result.headers.set("Referrer-Policy", "no-referrer");
     result.headers.set("X-Frame-Options", "DENY");

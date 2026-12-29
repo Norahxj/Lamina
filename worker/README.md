@@ -36,7 +36,8 @@ approved. A deployment makes the hostname reachable immediately.
    `X-Lamina-Origin-Token`. It never copies browser cookies, bearer credentials,
    the user's identity or the caller's origin header. It declines redirects,
    filters response headers and replaces unexpected upstream pages with
-   generic errors. Responses use private, no-store caching.
+   generic errors. API responses and errors use private, no-store caching.
+   Browsers keep app files and check each one for a new version on every visit.
 5. `POST /api/plants/identify` is the only route that accepts a body. It needs
    the pilot's own `Origin`, an optional `lang`, a JPEG or PNG content type and a
    `Content-Length` of at most 4 MB. The Worker forwards the photo without
