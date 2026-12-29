@@ -100,9 +100,11 @@ The free Spark plan is enough for the beta. Do this once in the
 2. In Authentication → Sign-in method, enable **Email/Password** only. Leave
    email link sign-in off.
 3. In Authentication → Settings, keep email enumeration protection on and set the
-   password policy to require at least 8 characters.
-4. In Project settings, set the public-facing name to `Lamina`, then add a web app
-   without Firebase Hosting. Its `apiKey`, `appId` and `projectId` are the values
+   password policy to at least 8 characters with **Require** enforcement.
+4. In Authentication → Templates, set the sender name to `Lamina` for the address
+   verification and password reset emails.
+5. In Project settings, add a web app without Firebase Hosting.
+   Its `apiKey`, `appId` and `projectId` are the values
    for the [Flutter build](../frontend/README.md#production-web-build). They
    identify the project and are not secrets.
 
