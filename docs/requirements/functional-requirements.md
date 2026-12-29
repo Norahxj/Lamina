@@ -254,6 +254,8 @@ Each requirement is identified by the same ID used in the Software Requirements 
 - Guests can view plant details and learning content.
 - Personal collection features require authentication.
 
+**Beta exception (2026-12-28):** The hosted beta requires an account with a confirmed email for every feature until the plant content has been reviewed.
+
 ---
 
 ## 8. Personal Plant Collection

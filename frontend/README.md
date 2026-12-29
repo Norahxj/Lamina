@@ -19,9 +19,8 @@ Use `http://localhost:5173` for Flutter Web to match the API’s allowed browser
 
 ## Production web build
 
-Run from `frontend/`. The [email-verified pilot](../worker/README.md)
-uses the same `workers.dev` hostname for Flutter and the API. Anyone with
-the link who completes Cloudflare's One-time PIN check can sign in. Use the
+Run from `frontend/`. The [hosted beta](../worker/README.md)
+uses the same `workers.dev` hostname for Flutter and the API. Use the
 `/api` prefix. Never use the direct Render URL.
 Everything compiled into Flutter is public. Keep all database settings, keys
 and private tokens on the backend.
@@ -30,7 +29,9 @@ and private tokens on the backend.
 
 ```bash
 flutter pub get
-API_BASE_URL='https://lamina-beta.lamina-n.workers.dev/api' dart tool/build_web.dart
+export API_BASE_URL='https://lamina-beta.lamina-n.workers.dev/api'
+export FIREBASE_API_KEY='<apiKey>' FIREBASE_APP_ID='<appId>' FIREBASE_PROJECT_ID='<projectId>'
+dart tool/build_web.dart
 ```
 
 **PowerShell**
@@ -38,12 +39,18 @@ API_BASE_URL='https://lamina-beta.lamina-n.workers.dev/api' dart tool/build_web.
 ```powershell
 flutter pub get
 $env:API_BASE_URL = 'https://lamina-beta.lamina-n.workers.dev/api'
+$env:FIREBASE_API_KEY = '<apiKey>'
+$env:FIREBASE_APP_ID = '<appId>'
+$env:FIREBASE_PROJECT_ID = '<projectId>'
 dart tool/build_web.dart
 ```
 
-Use `tool/build_web.dart` for every release. It checks the URL before calling
+Take the three Firebase values from the web app in the
+[Firebase project settings](../worker/README.md#firebase-project).
+
+Use `tool/build_web.dart` for every release. It checks these values before calling
 `flutter build web --release --no-pub --no-web-resources-cdn` with the validated
-`--dart-define=API_BASE_URL`. A missing or invalid value exits with code 64.
+values as `--dart-define` options. A missing or invalid value exits with code 64.
 Only use `build/web/` after a successful command. A failed check can leave a
 previous build in place.
 
@@ -57,7 +64,18 @@ previous build in place.
 - Set the backend's `LAMINA_CORS_ORIGINS` to
   `https://lamina-beta.lamina-n.workers.dev` without `/api`. Have the operator
   check authenticated readiness separately, then verify a catalog request
-  after email sign-in.
+  after signing in.
+
+## Accounts
+
+The app opens on the sign-in page until a person signs in to an account with a
+confirmed email. `AccountGate` picks the sign-in, create account, reset password or
+confirm email page. `FirebaseAccounts` is the only class that talks to Firebase, and
+`SignedClient` adds the ID token to HTTPS requests.
+
+A development build without the Firebase values skips sign-in, because the local API
+has none. To try the pages locally, add the three values as `--dart-define` options.
+Accounts created that way are real accounts in that Firebase project.
 
 ## Discovery
 
