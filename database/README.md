@@ -200,5 +200,17 @@ python -m alembic -c database/alembic.ini stamp 0001
 ```
 
 Without the stamp, `upgrade` stops at the first existing table and changes nothing.
+
+Revision `0002` adds review fields, plant sources, photo credits, new filter values
+and the search function. Existing plants become `demo` and stay visible. New plants
+start as `pending` and stay hidden. The API needs this revision, so upgrade in this order:
+
+1. Run `upgrade head` with the role that owns the tables.
+2. Give a separate API role access to the new table:
+   `GRANT SELECT ON plant_sources TO <api role>`.
+3. Deploy the backend and check `/ready`.
+4. Add new plants only after that. The previous backend does not know the review
+   status and would show them.
+
 Before changing a hosted database, get approval, take a backup with `pg_dump` and
 try the same upgrade on a restored copy.

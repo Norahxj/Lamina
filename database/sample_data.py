@@ -8,6 +8,7 @@ def load_sample_data(connection: Connection) -> None:
     for name, sql in load_plan().items():
         if name != "schema.sql":
             connection.exec_driver_sql(sql)
+    connection.exec_driver_sql("UPDATE plants SET review_status = 'demo'")
 
 
 def main() -> None:

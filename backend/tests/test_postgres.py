@@ -84,6 +84,81 @@ def test_catalog_queries(client):
     assert client.get(f"/plants/{uuid4()}").status_code == 404
 
 
+@pytest.mark.parametrize("stored,search", [
+    ("العُشر", "العشر"),
+    ("العشر", "العُشْر"),
+    ("الأراك", "الاراك"),
+    ("الأراك", "الا\u0654راك"),
+    ("الشورى", "الشوري"),
+    ("السمرة", "السمره"),
+    ("السدر", "الســدر"),
+])
+def test_arabic_search_ignores_spelling_variants(client, stored, search):
+    with psycopg.connect() as connection:
+        connection.execute(
+            "UPDATE plant_translations SET common_name = %s FROM plants p "
+            "WHERE p.id = plant_id AND language_code = 'ar' "
+            "AND p.scientific_name = 'Calotropis procera'",
+            (stored,),
+        )
+        connection.execute("DELETE FROM plants WHERE scientific_name LIKE 'Ziziphus%'")
+
+    found = client.get("/plants/", params={"search": search}).json()
+
+    assert [plant["common_name"] for plant in found["plants"]] == [stored]
+
+
+@pytest.mark.parametrize("search", ["%", "_", "\u064f"])
+def test_search_without_letters_finds_nothing(client, search):
+    assert client.get("/plants/", params={"search": search}).json()["count"] == 0
+
+
+def test_new_plant_stays_hidden_until_approved(client):
+    with psycopg.connect(autocommit=True) as connection:
+        plant_id, status = connection.execute(
+            "INSERT INTO plants (scientific_name) VALUES ('Lavandula dentata') "
+            "RETURNING id, review_status"
+        ).fetchone()
+        connection.execute(
+            "INSERT INTO plant_sources (plant_id, fact, title, url) "
+            "VALUES (%s, 'flower_color', 'Flora of KSA', 'https://example.org/lavandula')",
+            (plant_id,),
+        )
+        assert status == "pending"
+        assert client.get(f"/plants/{plant_id}").status_code == 404
+
+        with pytest.raises(psycopg.errors.CheckViolation):
+            connection.execute(
+                "UPDATE plants SET review_status = 'approved' WHERE id = %s", (plant_id,)
+            )
+
+        connection.execute(
+            "UPDATE plants SET review_status = 'approved', reviewed_by = 'Herbarium', "
+            "reviewed_on = '2026-12-01' WHERE id = %s",
+            (plant_id,),
+        )
+
+    plant = client.get(f"/plants/{plant_id}").json()["plant"]
+    assert plant["review_status"] == "approved"
+    assert plant["sources"] == [{
+        "fact": "flower_color",
+        "title": "Flora of KSA",
+        "url": "https://example.org/lavandula",
+    }]
+
+
+def trait_codes():
+    with psycopg.connect() as connection:
+        rows = connection.execute(
+            "SELECT value_code FROM plant_trait_value_translations GROUP BY 1 HAVING count(*) = 2"
+        )
+        return {code for (code,) in rows}
+
+
+def test_new_trait_labels_exist(client):
+    assert {"purple", "herb", "grass", "palm"} <= trait_codes()
+
+
 def test_existing_catalog_keeps_its_data(database):
     create_unversioned_catalog()
     before = plant_names()
@@ -93,6 +168,10 @@ def test_existing_catalog_keeps_its_data(database):
 
     assert len(before) == 3
     assert plant_names() == before
+    assert {"purple", "herb", "grass", "palm"} <= trait_codes()
+    with psycopg.connect() as connection:
+        statuses = connection.execute("SELECT DISTINCT review_status FROM plants").fetchall()
+    assert statuses == [("demo",)]
 
 
 def test_unstamped_catalog_is_left_unchanged(database):

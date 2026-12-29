@@ -4,6 +4,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy import bindparam, text
 
+from app.catalog import PUBLISHED
 from app.database import engine, settings
 from app.identification import (
     IdentificationUnavailable,
@@ -65,13 +66,13 @@ def identify_plant(
 def _catalog_plants(names: list[str], lang: str) -> dict:
     if not names:
         return {}
-    query = text("""
+    query = text(f"""
         SELECT p.id, p.scientific_name,
             COALESCE(pt.common_name, p.common_name) AS common_name
         FROM plants p
         LEFT JOIN plant_translations pt
             ON pt.plant_id = p.id AND pt.language_code = :lang
-        WHERE LOWER(p.scientific_name) IN :names
+        WHERE LOWER(p.scientific_name) IN :names AND {PUBLISHED}
     """).bindparams(bindparam("names", expanding=True))
     parameters = {"names": [name.lower() for name in names], "lang": lang}
     with engine.connect() as connection:
