@@ -331,12 +331,25 @@ class SmallNote extends StatelessWidget {
   );
 }
 
-class DemoNotice extends StatelessWidget {
-  const DemoNotice({super.key});
+class ReviewNotice extends StatelessWidget {
+  const ReviewNotice(this.plants, {super.key});
+  final List<Plant> plants;
 
   @override
-  Widget build(BuildContext context) =>
-      SmallNote(Icons.info_outline, Strings.of(context).demo);
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final statuses = {for (final plant in plants) plant.status};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.xs,
+      children: [
+        if (statuses.contains(ReviewStatus.sourced))
+          SmallNote(Icons.info_outline, s.sourced),
+        if (statuses.contains(ReviewStatus.demo))
+          SmallNote(Icons.info_outline, s.demo),
+      ],
+    );
+  }
 }
 
 class CatalogStatus extends StatelessWidget {

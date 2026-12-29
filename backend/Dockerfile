@@ -11,7 +11,7 @@ COPY database/requirements-migrations.txt ./
 RUN pip install --no-cache-dir -r requirements-migrations.txt
 COPY database/ ./
 USER lamina
-CMD ["sh", "-c", "python -m alembic upgrade head && python sample_data.py"]
+CMD ["sh", "-c", "python -m alembic upgrade head && python sample_data.py && python load_catalog.py"]
 
 FROM runtime AS api
 COPY backend/app ./app

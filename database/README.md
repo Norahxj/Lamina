@@ -212,5 +212,22 @@ start as `pending` and stay hidden. The API needs this revision, so upgrade in t
 4. Add new plants only after that. The previous backend does not know the review
    status and would show them.
 
+Revision `0003` adds the `sourced` review status and more filter labels.
+
+## Sourced plants
+
+[catalog/plants.json](catalog/plants.json) holds the 19 sourced plants with their
+Arabic and English text, filter values, photo credit and sources. After revision
+`0003`, and once the matching backend and web app are deployed, load it with:
+
+```sh
+python database/load_catalog.py
+```
+
+It uses the same `PG*` settings as Alembic. A plant that already exists, such as the
+three demo plants, is replaced with all its translations, filter values, sources and
+photos. Approved plants stay as they are. The run stops without changes if a fact has
+no source.
+
 Before changing a hosted database, get approval, take a backup with `pg_dump` and
 try the same upgrade on a restored copy.

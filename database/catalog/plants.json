@@ -1,0 +1,1386 @@
+{
+  "source_titles": {
+    "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873": "Flora of China: Haloxylon persicum",
+    "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18002": "World Agroforestry tree database: Ziziphus spina-christi",
+    "https://conifers.org/cu/Juniperus_procera.php": "The Gymnosperm Database: Juniperus procera",
+    "https://ffa.myspecies.info/taxonomy/term/147/descriptions": "Farasan Archipelago Flora: Vachellia tortilis",
+    "https://ffa.myspecies.info/taxonomy/term/257/descriptions": "Farasan Archipelago Flora: Ziziphus spina-christi",
+    "https://ffa.myspecies.info/taxonomy/term/264/descriptions": "Farasan Archipelago Flora: Salvadora persica",
+    "https://ffa.myspecies.info/taxonomy/term/323/descriptions": "Farasan Archipelago Flora: Avicennia marina",
+    "https://floraofksa.myspecies.info/taxonomy/term/1080/descriptions": "Flora of KSA: Lycium shawii",
+    "https://floraofksa.myspecies.info/taxonomy/term/1116": "Flora of KSA: Rhazya stricta",
+    "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions": "Flora of KSA: Citrullus colocynthis",
+    "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions": "Flora of KSA: Lavandula dentata",
+    "https://floraofksa.myspecies.info/taxonomy/term/1412": "Flora of KSA: Calotropis procera",
+    "https://floraofksa.myspecies.info/taxonomy/term/1752": "Flora of KSA: Calligonum comosum",
+    "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions": "Flora of KSA: Hyphaene thebaica",
+    "https://hyphaene.org/index.php/species-and-synonyms/hyphaene-thebaica": "hyphaene.org: Hyphaene thebaica",
+    "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/": "Biological and phytochemicals review of Omani medicinal plant Dodonaea viscosa",
+    "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina": "Department of Health Abu Dhabi, medicinal plants: Avicennia marina",
+    "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Calligonum-comosum": "Department of Health Abu Dhabi, medicinal plants: Calligonum comosum",
+    "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis": "Department of Health Abu Dhabi, medicinal plants: Citrullus colocynthis",
+    "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Lycium-shawii": "Department of Health Abu Dhabi, medicinal plants: Lycium shawii",
+    "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Rhazya-stricta": "Department of Health Abu Dhabi, medicinal plants: Rhazya stricta",
+    "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Calligonum-comosum": "Department of Health Abu Dhabi, medicinal plants: Calligonum comosum",
+    "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Moringa-Peregrina": "Department of Health Abu Dhabi, medicinal plants: Moringa peregrina",
+    "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Rhazya-stricta": "Department of Health Abu Dhabi, medicinal plants: Rhazya stricta",
+    "https://medicinalplants.doh.gov.ae/Toxic-plants-in-UAE/Calotropis-procera-L": "Department of Health Abu Dhabi, toxic plants: Calotropis procera",
+    "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx": "Ministry of Environment, Water and Agriculture (Saudi Arabia): plants",
+    "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx": "National Center for Vegetation Cover (Saudi Arabia): Hyphaene thebaica",
+    "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx": "National Center for Vegetation Cover (Saudi Arabia): Salvadora persica",
+    "https://plantdiversityofsaudiarabia.info/vegetation/": "Plant Diversity of Saudi Arabia: Vegetation",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3683433": "Citrullus colocynthis as the Cause of Acute Rectorrhagia (2013)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC4250517": "Floristic diversity and vegetation analysis of Wadi Arar (2014)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532": "Medicinal plants used by women in Mecca (2017)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191": "Moringa peregrina: a review (2018)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582903": "Ethnobotanical Study of Indigenous Medicinal Plants of Jazan Region (2019)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176062": "Natural plant species inventory: Southwest Al-Baha region (2021)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226": "A Review of Rhazya stricta Decne (2021)",
+    "https://powo.science.kew.org/taxon/1004515-2": "Plants of the World Online (Kew): Calotropis procera",
+    "https://powo.science.kew.org/taxon/165849-1": "Plants of the World Online (Kew): Haloxylon persicum",
+    "https://powo.science.kew.org/taxon/241373-1": "Plants of the World Online (Kew): Rhanterium epapposum",
+    "https://powo.science.kew.org/taxon/449031-1/general-information": "Plants of the World Online (Kew): Lavandula dentata",
+    "https://powo.science.kew.org/taxon/610675-1": "Plants of the World Online (Kew): Olea europaea subsp. cuspidata",
+    "https://powo.science.kew.org/taxon/667540-1": "Plants of the World Online (Kew): Hyphaene thebaica",
+    "https://powo.science.kew.org/taxon/77132778-1": "Plants of the World Online (Kew): Vachellia tortilis",
+    "https://powo.science.kew.org/taxon/779348-1/general-information": "Plants of the World Online (Kew): Salvadora persica",
+    "https://powo.science.kew.org/taxon/861130-1": "Plants of the World Online (Kew): Avicennia marina",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information": "Plants of the World Online (Kew): Haloxylon salicornicum",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:2547-1": "Plants of the World Online (Kew): Rhazya stricta",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1": "Plants of the World Online (Kew): Panicum turgidum",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584740-1": "Plants of the World Online (Kew): Moringa peregrina",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1": "Plants of the World Online (Kew): Ziziphus spina-christi",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information": "Plants of the World Online (Kew): Vachellia tortilis",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information": "Plants of the World Online (Kew): Lycium shawii",
+    "https://pza.sanbi.org/node/9642": "PlantZAfrica (SANBI): Vachellia tortilis",
+    "https://saudipedia.com/en/rhanterium-epapposum": "Saudipedia: Rhanterium Epapposum",
+    "https://scialert.net/fulltext/?doi=jpt.2008.134.140": "Evaluation of Toxicity of Rhanterium epapposum in Wistar Rats (2008)",
+    "https://scielo.br/j/pvb/a/48WXFqcmxGYxGqmGcD5GZ4h/?lang=en": "Spontaneous poisoning by Dodonaea viscosa in cattle in Southern Brazil (2021)",
+    "https://static1.kew.org/data/grasses-db/www/imp07294": "GrassBase (Kew): Panicum turgidum",
+    "https://temperate.theferns.info/plant/Calligonum+comosum": "Temperate Plants Database: Calligonum comosum",
+    "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506": "VicFlora: Citrullus colocynthis",
+    "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender": "ASPCA Poison Control: Lavender",
+    "https://www.ead.gov.ae/Discover-Our-Biodiversity/Plants/White-Saxaul": "Environment Agency Abu Dhabi: White Saxaul",
+    "https://www.floraofqatar.com/acacia_tortilis.htm": "Flora of Qatar: Vachellia tortilis",
+    "https://www.floraofqatar.com/haloxylon_salicornicum.htm": "Flora of Qatar: Haloxylon salicornicum",
+    "https://www.floraofqatar.com/rhanterium_epapposum.htm": "Flora of Qatar: Rhanterium epapposum",
+    "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/": "Slow Food Ark of Taste: Otum Wild Olives",
+    "https://www.mdpi.com/2071-1050/18/21/11238": "Towards Sustainable Rangeland Management in Saudi Arabia",
+    "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/": "Ocular toxicity by latex of Calotropis procera (Sodom apple) (2009)",
+    "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/": "New Zealand Plant Conservation Network: Olea europaea subsp. cuspidata",
+    "https://www.uaeflora.ae/plant/442": "UAE Flora: Haloxylon persicum",
+    "https://www.wildflowers.co.il/english/plant.asp?ID=619": "Wild Flowers of Israel: Moringa peregrina"
+  },
+  "plants": [
+    {
+      "scientific_name": "Avicennia marina",
+      "family": "Acanthaceae",
+      "common_name": {
+        "ar": "القرم (الشورى)",
+        "en": "Qurm (Shura, Grey Mangrove)"
+      },
+      "description": {
+        "ar": "شجيرة، ونادرًا شجرة صغيرة، أوراقها جلدية رمحية إلى بيضاوية، خضراء لامعة وأسفلها أبيض. أزهارها صفراء داكنة.",
+        "en": "A shrub, rarely a small tree, with leathery, lanceolate to oval leaves, glossy green above and white below. The flowers are dark yellow."
+      },
+      "native_habitat": {
+        "ar": "سواحل البحر الأحمر والخليج العربي.",
+        "en": "Red Sea and Arabian Gulf coasts."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "lanceolate",
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/avicennia-marina.webp",
+        "image_type": "habit",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/222208764",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582903",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/861130-1"
+        ],
+        "description": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions",
+          "https://powo.science.kew.org/taxon/861130-1",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
+        ],
+        "plant_type": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions",
+          "https://powo.science.kew.org/taxon/861130-1"
+        ],
+        "leaf_shape": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
+        ],
+        "leaf_color": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
+        ],
+        "flower_color": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Calligonum comosum",
+      "family": "Polygonaceae",
+      "common_name": {
+        "ar": "الأرطى",
+        "en": "Arta"
+      },
+      "description": {
+        "ar": "شجيرة أوراقها دقيقة جدًا وتسقط مبكرًا. أزهارها بيضاء أو وردية أو بيضاء مخضرّة، ومتوكها حمراء.",
+        "en": "A shrub with tiny leaves that fall early. The flowers are white, pink or greenish white, with red anthers."
+      },
+      "native_habitat": {
+        "ar": "الكثبان الرملية في الوسط والشمال والشرق.",
+        "en": "Sand dunes of the center, north and east."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "flower_color": [
+          "white",
+          "pink"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/calligonum-comosum.webp",
+        "image_type": "habit",
+        "photographer": "Robert Hoehndorf",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/321457608",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Calligonum-comosum"
+        ],
+        "family": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1752",
+          "https://temperate.theferns.info/plant/Calligonum+comosum"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1752",
+          "https://temperate.theferns.info/plant/Calligonum+comosum",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Calligonum-comosum"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1752",
+          "https://temperate.theferns.info/plant/Calligonum+comosum"
+        ],
+        "flower_color": [
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Calligonum-comosum"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Calotropis procera",
+      "family": "Apocynaceae",
+      "common_name": {
+        "ar": "العُشر",
+        "en": "Ushar (Sodom Apple)"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة صغيرة، أوراقها لحمية مستطيلة إلى بيضاوية مقلوبة، لونها أخضر باهت. أزهارها بيضاء مخضرّة بأطراف بنفسجية، والإكليل بنفسجي.",
+        "en": "A shrub or small tree with fleshy, pale green, oblong to obovate leaves. The flowers are greenish white with purple tips and a purple corona."
+      },
+      "native_habitat": {
+        "ar": "نجد.",
+        "en": "Najd."
+      },
+      "toxicity_information": {
+        "ar": "سام، وعصارته اللبنية تؤذي العين. تُغسل اليدان بعد لمسه.",
+        "en": "Poisonous. The milky sap harms the eyes. Wash your hands after touching it."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "white",
+          "purple"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/calotropis-procera.webp",
+        "image_type": "flower",
+        "photographer": "Johnny Altomonte",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/415250844",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/1004515-2"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/1004515-2",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/",
+          "https://floraofksa.myspecies.info/taxonomy/term/1412"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/1004515-2",
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1412"
+        ],
+        "leaf_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1412"
+        ],
+        "flower_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1412"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/",
+          "https://medicinalplants.doh.gov.ae/Toxic-plants-in-UAE/Calotropis-procera-L"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Citrullus colocynthis",
+      "family": "Cucurbitaceae",
+      "common_name": {
+        "ar": "الحنظل",
+        "en": "Hanzal"
+      },
+      "description": {
+        "ar": "عشبة معمّرة زاحفة، أوراقها مفصصة بعمق، وأزهارها صفراء.",
+        "en": "A creeping perennial herb with deeply lobed leaves and yellow flowers."
+      },
+      "native_habitat": {
+        "ar": "الأودية ومجاري مياه الأمطار، وسُجّل في وادي عرعر.",
+        "en": "Valleys and rainwater channels. Recorded in Wadi Arar."
+      },
+      "toxicity_information": {
+        "ar": "سام، وسُجّلت حالات نزف معوي بعد تناوله.",
+        "en": "Poisonous. Cases of intestinal bleeding were recorded after eating it."
+      },
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "lobed"
+        ],
+        "flower_color": [
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/citrullus-colocynthis.webp",
+        "image_type": "leaf",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/219833310",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis"
+        ],
+        "family": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis",
+          "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions",
+          "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506"
+        ],
+        "flower_color": [
+          "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis"
+        ],
+        "native_habitat": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4250517"
+        ],
+        "toxicity_information": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC3683433",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Dodonaea viscosa subsp. angustifolia",
+      "family": "Sapindaceae",
+      "common_name": {
+        "ar": "الشث",
+        "en": "Shath"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة صغيرة، أوراقها بيضاوية مقلوبة وبعضها رمحي، لونها أخضر داكن. أزهارها صفراء غالبًا.",
+        "en": "A shrub or small tree with dark green leaves, obovate and sometimes lanceolate. The flowers are mostly yellow."
+      },
+      "native_habitat": {
+        "ar": "مرتفعات عسير والجنوب والغرب، وسُجّل في الباحة.",
+        "en": "Highlands of Asir, the south and the west. Recorded in Al-Baha."
+      },
+      "toxicity_information": {
+        "ar": "سام للأبقار.",
+        "en": "Poisonous to cattle."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "oval",
+          "lanceolate"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/dodonaea-viscosa-angustifolia.webp",
+        "image_type": "fruit",
+        "photographer": "Jacky Judas",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/318356823",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "description": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "plant_type": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "leaf_shape": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "leaf_color": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "flower_color": [
+          "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176062"
+        ],
+        "toxicity_information": [
+          "https://scielo.br/j/pvb/a/48WXFqcmxGYxGqmGcD5GZ4h/?lang=en"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Haloxylon persicum",
+      "family": "Amaranthaceae",
+      "common_name": {
+        "ar": "الغضا",
+        "en": "Ghada"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة، أوراقها حرشفية مثلثة ملتصقة بالغصن، وأزهارها صغيرة لها أجنحة صفراء فاتحة.",
+        "en": "A shrub or tree with triangular, scale-like leaves pressed against the branch. The small flowers have pale yellow wings."
+      },
+      "native_habitat": {
+        "ar": "رمال الدهناء والنفود والشمال.",
+        "en": "Sands of the Dahna, the Nafud and the north."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "scale"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/haloxylon-persicum.webp",
+        "image_type": "habit",
+        "photographer": "Robert Hoehndorf",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/314284323",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.ead.gov.ae/Discover-Our-Biodiversity/Plants/White-Saxaul",
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/165849-1"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/165849-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873",
+          "https://www.uaeflora.ae/plant/442"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/165849-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873"
+        ],
+        "leaf_shape": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873",
+          "https://www.uaeflora.ae/plant/442"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Haloxylon salicornicum",
+      "family": "Amaranthaceae",
+      "common_name": {
+        "ar": "الرمث",
+        "en": "Rimth"
+      },
+      "description": {
+        "ar": "شجيرة سيقانها مفصلية خضراء رمادية، وأوراقها حرشفية مختزلة، وأزهارها مصفرّة.",
+        "en": "A shrub with jointed, grey-green stems, leaves reduced to scales and yellowish flowers."
+      },
+      "native_habitat": {
+        "ar": "نجد والشمال ورمال الدهناء والنفود.",
+        "en": "Najd, the north, and the sands of the Dahna and the Nafud."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "scale"
+        ],
+        "flower_color": [
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/haloxylon-salicornicum.webp",
+        "image_type": "leaf",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/217784862",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information"
+        ],
+        "description": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information",
+          "https://www.floraofqatar.com/haloxylon_salicornicum.htm"
+        ],
+        "plant_type": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information"
+        ],
+        "flower_color": [
+          "https://www.floraofqatar.com/haloxylon_salicornicum.htm"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Hyphaene thebaica",
+      "family": "Arecaceae",
+      "common_name": {
+        "ar": "الدوم",
+        "en": "Doum"
+      },
+      "description": {
+        "ar": "نخلة متفرعة الجذع، أوراقها مروحية لونها أخضر داكن إلى مزرقّ.",
+        "en": "A palm with a branched trunk and fan-shaped, dark green to bluish leaves."
+      },
+      "native_habitat": {
+        "ar": "ساحل البحر الأحمر من تبوك إلى جازان.",
+        "en": "Red Sea coast from Tabuk to Jazan."
+      },
+      "traits": {
+        "plant_type": [
+          "palm"
+        ],
+        "leaf_shape": [
+          "fan"
+        ],
+        "leaf_color": [
+          "green",
+          "blue_green"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/hyphaene-thebaica.webp",
+        "image_type": "habit",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/221075875",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532"
+        ],
+        "family": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://powo.science.kew.org/taxon/667540-1"
+        ],
+        "description": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions",
+          "https://hyphaene.org/index.php/species-and-synonyms/hyphaene-thebaica"
+        ],
+        "plant_type": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions"
+        ],
+        "leaf_shape": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions"
+        ],
+        "leaf_color": [
+          "https://hyphaene.org/index.php/species-and-synonyms/hyphaene-thebaica"
+        ],
+        "native_habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Juniperus procera",
+      "family": "Cupressaceae",
+      "common_name": {
+        "ar": "العرعر",
+        "en": "Arar"
+      },
+      "description": {
+        "ar": "شجرة أوراقها حرشفية عند النضج وإبرية في النبات الصغير، لونها أخضر فاتح أو مصفرّ. لا أزهار لها، ومخاريطها زرقاء مخضرّة ثم بنية أو سوداء.",
+        "en": "A tree with light or yellowish-green leaves, scale-like when mature and needle-like on young plants. It has no flowers. The cones are bluish green, then brown or black."
+      },
+      "native_habitat": {
+        "ar": "مرتفعات عسير وجازان والطائف وجبال الحجاز فوق 1400 م.",
+        "en": "Highlands of Asir, Jazan, Taif and the Hijaz mountains, above 1400 m."
+      },
+      "traits": {
+        "plant_type": [
+          "tree"
+        ],
+        "leaf_shape": [
+          "scale",
+          "needle"
+        ],
+        "leaf_color": [
+          "green"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/juniperus-procera.webp",
+        "image_type": "habit",
+        "photographer": "Jacky Judas",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/318348066",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532"
+        ],
+        "family": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532"
+        ],
+        "description": [
+          "https://conifers.org/cu/Juniperus_procera.php"
+        ],
+        "plant_type": [
+          "https://conifers.org/cu/Juniperus_procera.php"
+        ],
+        "leaf_shape": [
+          "https://conifers.org/cu/Juniperus_procera.php"
+        ],
+        "leaf_color": [
+          "https://conifers.org/cu/Juniperus_procera.php"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://conifers.org/cu/Juniperus_procera.php"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Lavandula dentata",
+      "family": "Lamiaceae",
+      "common_name": {
+        "ar": "الضرم",
+        "en": "Dhurum"
+      },
+      "description": {
+        "ar": "شجيرة عطرية ساقها خشبية، أوراقها ضيقة مسننة الحافة لونها أخضر رمادي، وأزهارها بنفسجية إلى زرقاء بنفسجية.",
+        "en": "An aromatic shrub with woody stems, narrow, toothed, grey-green leaves and purple to violet-blue flowers."
+      },
+      "native_habitat": {
+        "ar": "السراة، نحو 1700–2100 م.",
+        "en": "The Sarawat mountains, at about 1700–2100 m."
+      },
+      "toxicity_information": {
+        "ar": "اللافندر سام للكلاب والقطط والخيل.",
+        "en": "Lavender is poisonous to dogs, cats and horses."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "leaf_color": [
+          "grey_green"
+        ],
+        "flower_color": [
+          "purple"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/lavandula-dentata.webp",
+        "image_type": "flower",
+        "photographer": "Rob Williams",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/264367521",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/449031-1/general-information"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/449031-1/general-information",
+          "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/449031-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions",
+          "https://powo.science.kew.org/taxon/449031-1/general-information"
+        ],
+        "leaf_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions",
+          "https://powo.science.kew.org/taxon/449031-1/general-information"
+        ],
+        "flower_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions",
+          "https://powo.science.kew.org/taxon/449031-1/general-information"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Lycium shawii",
+      "family": "Solanaceae",
+      "common_name": {
+        "ar": "العوسج",
+        "en": "Awsaj (Desert Thorn)"
+      },
+      "description": {
+        "ar": "شجيرة شوكية، أوراقها صغيرة رمحية مقلوبة إلى إهليلجية، لونها أخضر إلى أخضر رمادي. أزهارها بيضاء كريمية أو بنفسجية فاتحة.",
+        "en": "A thorny shrub with small, oblanceolate to elliptic, green to grey-green leaves. The flowers are creamy white or pale purple."
+      },
+      "native_habitat": {
+        "ar": "معظم مناطق المملكة.",
+        "en": "Most regions of Saudi Arabia."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "lanceolate",
+          "oval"
+        ],
+        "leaf_color": [
+          "green",
+          "grey_green"
+        ],
+        "flower_color": [
+          "white",
+          "purple"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/lycium-shawii.webp",
+        "image_type": "flower",
+        "photographer": "Sam Kieschnick",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/202605248",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Lycium-shawii"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1080/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Lycium-shawii"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1080/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1080/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information"
+        ],
+        "leaf_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Lycium-shawii"
+        ],
+        "flower_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Lycium-shawii"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Moringa peregrina",
+      "family": "Moringaceae",
+      "common_name": {
+        "ar": "البان (اليسر)",
+        "en": "Ban (Yusr)"
+      },
+      "description": {
+        "ar": "شجرة أوراقها مركّبة ريشية، تتساقط وريقاتها وتبقى محاورها. أزهارها بيضاء وردية.",
+        "en": "A tree with pinnate compound leaves that drop their leaflets and keep the stalks. The flowers are pinkish white."
+      },
+      "native_habitat": {
+        "ar": "السراة والحجاز، وأودية الغرب.",
+        "en": "The Sarawat and Hijaz mountains, and the western valleys."
+      },
+      "toxicity_information": {
+        "ar": "الجذر ولحاؤه قد لا يكونان آمنين. وفي تجربة على جرذان، كانت الجرعات العالية من المستخلص قاتلة.",
+        "en": "The root and root bark may not be safe. In a study on rats, high doses of the extract were fatal."
+      },
+      "traits": {
+        "plant_type": [
+          "tree"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "white",
+          "pink"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/moringa-peregrina.webp",
+        "image_type": "habit",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/363079301",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584740-1",
+          "https://www.wildflowers.co.il/english/plant.asp?ID=619"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584740-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191",
+          "https://www.wildflowers.co.il/english/plant.asp?ID=619"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584740-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191"
+        ],
+        "leaf_shape": [
+          "https://www.wildflowers.co.il/english/plant.asp?ID=619",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191"
+        ],
+        "flower_color": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191",
+          "https://www.wildflowers.co.il/english/plant.asp?ID=619"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Moringa-Peregrina",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Olea europaea subsp. cuspidata",
+      "family": "Oleaceae",
+      "common_name": {
+        "ar": "العتم (الزيتون البري)",
+        "en": "Itm (Wild Olive)"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة صغيرة دائمة الخضرة، أوراقها رمحية ضيقة إلى إهليلجية، لونها أخضر داكن أو رمادي وأسفلها فضي. أزهارها بيضاء إلى بيضاء مخضرّة.",
+        "en": "An evergreen shrub or small tree with narrowly lanceolate to elliptic leaves, dark green or grey above and silvery below. The flowers are white to greenish white."
+      },
+      "native_habitat": {
+        "ar": "جبال الجنوب الغربي والغرب، نحو 1400–2700 م.",
+        "en": "Mountains of the southwest and west, at about 1400–2700 m."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "lanceolate",
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "white"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/olea-europaea-cuspidata.webp",
+        "image_type": "habit",
+        "photographer": "Jacky Judas",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/537725",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/610675-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532"
+        ],
+        "description": [
+          "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/",
+          "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/"
+        ],
+        "plant_type": [
+          "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/",
+          "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/"
+        ],
+        "leaf_shape": [
+          "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/",
+          "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/"
+        ],
+        "leaf_color": [
+          "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/",
+          "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/"
+        ],
+        "flower_color": [
+          "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Panicum turgidum",
+      "family": "Poaceae",
+      "common_name": {
+        "ar": "الثمام",
+        "en": "Thumam"
+      },
+      "description": {
+        "ar": "عشب نجيلي معمّر، أوراقه شريطية صلبة حادة الطرف لونها أخضر مزرقّ. سنيبلاته في عنقود مفتوح، وليست له أزهار ملونة.",
+        "en": "A perennial grass with stiff, sharp-tipped, blue-green blades. Its spikelets form an open panicle, without colored flowers."
+      },
+      "native_habitat": {
+        "ar": "سهول تهامة، وفي التربة الرملية.",
+        "en": "Tihama plains, on sandy soil."
+      },
+      "traits": {
+        "plant_type": [
+          "grass"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "leaf_color": [
+          "blue_green"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/panicum-turgidum.webp",
+        "image_type": "habit",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/256507342",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1",
+          "https://static1.kew.org/data/grasses-db/www/imp07294"
+        ],
+        "description": [
+          "https://static1.kew.org/data/grasses-db/www/imp07294"
+        ],
+        "plant_type": [
+          "https://static1.kew.org/data/grasses-db/www/imp07294"
+        ],
+        "leaf_shape": [
+          "https://static1.kew.org/data/grasses-db/www/imp07294"
+        ],
+        "leaf_color": [
+          "https://static1.kew.org/data/grasses-db/www/imp07294"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Rhanterium epapposum",
+      "family": "Asteraceae",
+      "common_name": {
+        "ar": "العرفج",
+        "en": "Arfaj"
+      },
+      "description": {
+        "ar": "شجيرة أوراقها صغيرة ضيقة، وأزهارها صفراء.",
+        "en": "A shrub with small, narrow leaves and yellow flowers."
+      },
+      "native_habitat": {
+        "ar": "نجد والمناطق الشمالية.",
+        "en": "Najd and the northern regions."
+      },
+      "toxicity_information": {
+        "ar": "في تجربة على جرذان، أضرّت الكميات الكبيرة منه في العلف بالكبد والكلى.",
+        "en": "In a study on rats, large amounts in the feed damaged the liver and kidneys."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "flower_color": [
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/rhanterium-epapposum.webp",
+        "image_type": "flower",
+        "photographer": "Sam Kieschnick",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/202433377",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.floraofqatar.com/rhanterium_epapposum.htm",
+          "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/241373-1"
+        ],
+        "description": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://powo.science.kew.org/taxon/241373-1",
+          "https://www.floraofqatar.com/rhanterium_epapposum.htm",
+          "https://saudipedia.com/en/rhanterium-epapposum"
+        ],
+        "plant_type": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://powo.science.kew.org/taxon/241373-1"
+        ],
+        "leaf_shape": [
+          "https://www.floraofqatar.com/rhanterium_epapposum.htm"
+        ],
+        "flower_color": [
+          "https://saudipedia.com/en/rhanterium-epapposum",
+          "https://www.floraofqatar.com/rhanterium_epapposum.htm"
+        ],
+        "native_habitat": [
+          "https://www.mdpi.com/2071-1050/18/21/11238",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://scialert.net/fulltext/?doi=jpt.2008.134.140"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Rhazya stricta",
+      "family": "Apocynaceae",
+      "common_name": {
+        "ar": "الحرمل",
+        "en": "Harmal"
+      },
+      "description": {
+        "ar": "شجيرة دائمة الخضرة، أوراقها سميكة رمحية ضيقة إلى إهليلجية، وأزهارها بيضاء.",
+        "en": "An evergreen shrub with thick, narrowly lanceolate to elliptic leaves and white flowers."
+      },
+      "native_habitat": {
+        "ar": "نجد.",
+        "en": "Najd."
+      },
+      "toxicity_information": {
+        "ar": "سام للحملان في التجارب، ويُنصح بعدم تناوله.",
+        "en": "Poisonous to lambs in experiments. Do not take it by mouth."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "lanceolate",
+          "oval"
+        ],
+        "flower_color": [
+          "white"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/rhazya-stricta.webp",
+        "image_type": "flower",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/337438772",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Rhazya-stricta",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532"
+        ],
+        "family": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1116",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:2547-1"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1116",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Rhazya-stricta",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1116",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Rhazya-stricta"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1116",
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Rhazya-stricta"
+        ],
+        "flower_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1116",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226",
+          "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Rhazya-stricta"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Salvadora persica",
+      "family": "Salvadoraceae",
+      "common_name": {
+        "ar": "الأراك",
+        "en": "Arak"
+      },
+      "description": {
+        "ar": "شجرة صغيرة أو شجيرة، أوراقها عصارية بيضاوية إلى شبه مستديرة، لونها أخضر فاتح إلى داكن. أزهارها بيضاء مخضرّة.",
+        "en": "A small tree or shrub with succulent, oval to nearly round, light to dark green leaves and greenish-white flowers."
+      },
+      "native_habitat": {
+        "ar": "أودية ساحل البحر الأحمر في مكة وجازان وعسير.",
+        "en": "Red Sea coastal valleys in Makkah, Jazan and Asir."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "white"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/salvadora-persica.webp",
+        "image_type": "leaf",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/221818380",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
+          "https://powo.science.kew.org/taxon/779348-1/general-information"
+        ],
+        "description": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
+          "https://ffa.myspecies.info/taxonomy/term/264/descriptions",
+          "https://powo.science.kew.org/taxon/779348-1/general-information"
+        ],
+        "plant_type": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
+          "https://ffa.myspecies.info/taxonomy/term/264/descriptions"
+        ],
+        "leaf_shape": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
+        ],
+        "leaf_color": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
+          "https://powo.science.kew.org/taxon/779348-1/general-information"
+        ],
+        "flower_color": [
+          "https://ffa.myspecies.info/taxonomy/term/264/descriptions",
+          "https://powo.science.kew.org/taxon/779348-1/general-information"
+        ],
+        "native_habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Vachellia tortilis",
+      "family": "Fabaceae",
+      "common_name": {
+        "ar": "السمر",
+        "en": "Samur (Umbrella Thorn)"
+      },
+      "description": {
+        "ar": "شجرة مظلية التاج، أوراقها مركّبة ريشية مضاعفة، وأزهارها بيضاء إلى كريمية.",
+        "en": "A tree with an umbrella-shaped crown, twice-pinnate compound leaves and white to cream flowers."
+      },
+      "native_habitat": {
+        "ar": "سهول تهامة وأودية الغرب.",
+        "en": "Tihama plains and the valleys of western Saudi Arabia."
+      },
+      "traits": {
+        "plant_type": [
+          "tree"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "white"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/vachellia-tortilis.webp",
+        "image_type": "habit",
+        "photographer": "Rabah Al-Shammary",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/63056936",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.floraofqatar.com/acacia_tortilis.htm",
+          "https://pza.sanbi.org/node/9642"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/77132778-1",
+          "https://pza.sanbi.org/node/9642"
+        ],
+        "description": [
+          "https://ffa.myspecies.info/taxonomy/term/147/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information",
+          "https://pza.sanbi.org/node/9642"
+        ],
+        "plant_type": [
+          "https://ffa.myspecies.info/taxonomy/term/147/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://ffa.myspecies.info/taxonomy/term/147/descriptions",
+          "https://pza.sanbi.org/node/9642"
+        ],
+        "flower_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information",
+          "https://pza.sanbi.org/node/9642"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Ziziphus spina-christi",
+      "family": "Rhamnaceae",
+      "common_name": {
+        "ar": "السدر (النبق)",
+        "en": "Sidr"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة، أوراقها بيضاوية إلى إهليلجية وحافتها دقيقة التسنن، وأزهارها خضراء مصفرّة.",
+        "en": "A shrub or tree with oval to elliptic, finely toothed leaves and yellowish-green flowers."
+      },
+      "native_habitat": {
+        "ar": "شعاب عسير وأوديتها، ومنتشر في معظم المملكة.",
+        "en": "Ravines and valleys of Asir, and most of Saudi Arabia."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "flower_color": [
+          "green",
+          "yellow"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/ziziphus-spina-christi.webp",
+        "image_type": "flower",
+        "photographer": "Abu Hamas",
+        "license": "CC BY-SA 4.0",
+        "source_url": "https://www.inaturalist.org/observations/147616242",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1"
+        ],
+        "description": [
+          "https://ffa.myspecies.info/taxonomy/term/257/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1",
+          "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18002"
+        ],
+        "plant_type": [
+          "https://ffa.myspecies.info/taxonomy/term/257/descriptions",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1"
+        ],
+        "leaf_shape": [
+          "https://ffa.myspecies.info/taxonomy/term/257/descriptions",
+          "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18002"
+        ],
+        "flower_color": [
+          "https://ffa.myspecies.info/taxonomy/term/257/descriptions"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ]
+      }
+    }
+  ]
+}

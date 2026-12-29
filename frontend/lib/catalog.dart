@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'api_config.dart';
 
+enum ReviewStatus { demo, sourced, approved }
+
 typedef Json = Map<String, dynamic>;
 typedef PlantList = ({int count, List<Plant> plants});
 typedef TraitOption = ({String code, String label, Map<String, String> values});
@@ -51,11 +53,11 @@ class Plant {
     this.commonName, {
     required this.id,
     this.imageUrl,
-    this.approved = false,
+    this.status = ReviewStatus.demo,
   });
   final String id, scientificName;
   final String? commonName, imageUrl;
-  final bool approved;
+  final ReviewStatus status;
 
   factory Plant.fromJson(Json row) {
     final id = _text(row['id']);
@@ -68,7 +70,9 @@ class Plant {
       _text(row['common_name']),
       id: id,
       imageUrl: _imageUrl(row['image_url']),
-      approved: row['review_status'] == 'approved',
+      status:
+          ReviewStatus.values.asNameMap()[row['review_status']] ??
+          ReviewStatus.demo,
     );
   }
 }
@@ -210,13 +214,19 @@ class Catalog {
 
   Future<List<Trait>> traits(String language, String id) async {
     final data = await _get('${Uri.encodeComponent(id)}/traits', language);
+    final values = <String, List<String>>{};
+    for (final row in data['traits'] as List) {
+      if ((_content(row['trait_label']), _content(row['value_label'])) case (
+        final String label,
+        final String value,
+      )) {
+        values.putIfAbsent(label, () => []).add(value);
+      }
+    }
+    final comma = language == 'ar' ? '، ' : ', ';
     return [
-      for (final row in data['traits'] as List)
-        if ((_content(row['trait_label']), _content(row['value_label'])) case (
-          String label,
-          String value,
-        ))
-          (label: label, value: value),
+      for (final MapEntry(key: label, value: names) in values.entries)
+        (label: label, value: names.join(comma)),
     ];
   }
 }
