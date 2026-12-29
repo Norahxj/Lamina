@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "demo": "Demo data awaiting scientific review",
+  "sourced": "Sourced, not yet reviewed by a specialist",
   "loadingData": "Loading data…",
   "removeFilter": "Remove {filter}",
   "activeFilters": "Selected traits",

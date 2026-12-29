@@ -178,6 +178,7 @@ as ي and ة as ه. `العشر` therefore finds `العُشر`.
 
 Every plant has a `review_status`. Plants with `pending` are left out of all
 responses, and requests for them return 404. Show the demo notice for `demo`.
+A `sourced` plant has sources but no reviewer yet, so show that it is not reviewed.
 For `approved`, `reviewed_by` and `reviewed_on` are always set.
 
 Each entry in `plant.sources` contains `fact`, `title` and `url`. `fact` is one of

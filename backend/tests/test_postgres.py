@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 from pathlib import Path
@@ -145,6 +146,77 @@ def test_new_plant_stays_hidden_until_approved(client):
         "title": "Flora of KSA",
         "url": "https://example.org/lavandula",
     }]
+
+
+@pytest.fixture
+def sourced_client(client):
+    load_plants(sourced_catalog())
+    return client
+
+
+def sourced_catalog():
+    return json.loads((DATABASE / "catalog" / "plants.json").read_text(encoding="utf-8"))
+
+
+def load_plants(catalog):
+    from load_catalog import load_catalog
+    from postgres import postgres_engine
+
+    with postgres_engine().begin() as connection:
+        return load_catalog(connection, catalog)
+
+
+def test_sourced_plants_are_published_without_a_reviewer(sourced_client):
+    plants = sourced_client.get("/plants/").json()["plants"]
+
+    assert len(plants) == 19
+    assert {plant["review_status"] for plant in plants} == {"sourced"}
+    assert {plant["reviewed_by"] for plant in plants} == {None}
+
+
+def test_every_published_fact_has_a_source_and_a_label(sourced_client):
+    for listed in sourced_client.get("/plants/").json()["plants"]:
+        path = f"/plants/{listed['id']}"
+        plant = sourced_client.get(path).json()["plant"]
+        traits = sourced_client.get(f"{path}/traits").json()["traits"]
+        texts = ("common_name", "family", "description", "native_habitat", "toxicity_information")
+        facts = {fact for fact in texts if plant[fact]} | {row["trait_name"] for row in traits}
+
+        assert facts == {source["fact"] for source in plant["sources"]}
+        assert all(row["value_label"] != row["value_code"] for row in traits)
+        photo = Path(__file__).resolve().parents[2] / "frontend/web" / plant["image_url"][1:]
+        assert photo.is_file()
+
+
+def test_sourced_plants_replace_the_demo_values(sourced_client):
+    found = sourced_client.get("/plants/", params={"search": "السدر"}).json()["plants"]
+    traits = sourced_client.get(f"/plants/{found[0]['id']}/traits").json()["traits"]
+
+    assert "leaf_color" not in {row["trait_name"] for row in traits}
+
+
+def test_loading_again_keeps_an_approved_plant(sourced_client):
+    with psycopg.connect() as connection:
+        connection.execute(
+            "UPDATE plants SET review_status = 'approved', reviewed_by = 'Herbarium', "
+            "reviewed_on = '2026-12-01', family = 'Corrected' "
+            "WHERE scientific_name = 'Lavandula dentata'"
+        )
+
+    assert len(load_plants(sourced_catalog())) == 18
+
+    lavender = sourced_client.get("/plants/", params={"search": "Lavandula"}).json()["plants"][0]
+    assert (lavender["review_status"], lavender["family"]) == ("approved", "Corrected")
+
+
+def test_plant_with_an_unsourced_fact_is_refused(client):
+    catalog = sourced_catalog()
+    del catalog["plants"][-1]["sources"]["family"]
+
+    with pytest.raises(ValueError, match="no source for: family"):
+        load_plants(catalog)
+
+    assert client.get("/plants/").json()["count"] == 3
 
 
 def trait_codes():

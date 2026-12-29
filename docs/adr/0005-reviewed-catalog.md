@@ -1,6 +1,6 @@
 # 0005: Publish plants only after review
 
-Date: 2026-12-28. Status: accepted.
+Date: 2026-12-28. Status: accepted, amended by [0006](0006-sourced-plants.md).
 
 ## Context
 

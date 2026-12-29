@@ -1,6 +1,7 @@
 """Offline only. Both DNS and the PostgreSQL driver are replaced in CLI tests."""
 
 import io
+import json
 import os
 import re
 import socket
@@ -68,7 +69,10 @@ class PlanTests(unittest.TestCase):
         plants = re.findall(r"\('([^']+)', '[^']+'\)", plan.read_sql(plan.ROOT, "beta/plants.sql"))
         self.assertCountEqual([name for name, _, _ in rows], plants)
         photos = plan.ROOT.parent / "frontend/web/photos"
-        self.assertEqual({file for _, file, _ in rows}, {p.name for p in photos.glob("*.webp")})
+        catalog = json.loads((plan.ROOT / "catalog/plants.json").read_text(encoding="utf-8"))
+        files = {Path(plant["image"]["image_url"]).name for plant in catalog["plants"]}
+        self.assertEqual(files, {p.name for p in photos.glob("*.webp")})
+        self.assertLessEqual({file for _, file, _ in rows}, files)
         for _, _, credit in rows:
             self.assertRegex(credit, r"^Photo: © .+, CC BY(-SA)? 4\.0 \(https://.+ via iNaturalist")
 

@@ -16,6 +16,7 @@ class Fixture {
   bool empty = false;
   bool noSections = false;
   bool approved = false;
+  bool sourced = false;
   int count = 1;
   String? photo;
   late final catalog = Catalog(
@@ -30,7 +31,11 @@ class Fixture {
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
         'image_url': photo,
-        'review_status': approved ? 'approved' : 'demo',
+        'review_status': approved
+            ? 'approved'
+            : sourced
+            ? 'sourced'
+            : 'demo',
       };
       final trait = {
         'trait_name': 'leaf_color',
@@ -137,6 +142,8 @@ class Fixture {
                 ? []
                 : [
                     {...trait, ...value},
+                    if (sourced)
+                      {...trait, 'value_code': 'b', 'value_label': 'B'},
                   ],
           };
         default:
@@ -380,6 +387,25 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('sourced plant is never shown as demo or reviewed', (
+    tester,
+  ) async {
+    f.sourced = true;
+    await start(tester);
+    final notice = find.text('موثّق بالمصادر، ولم يراجعه مختص بعد');
+    expect(notice, findsOneWidget);
+    await tap(tester, find.byType(PlantCard));
+    expect(notice, findsOneWidget);
+    expect(find.textContaining('بيانات تجريبية'), findsNothing);
+    expect(find.byIcon(Icons.verified_outlined), findsNothing);
+    expect(find.text('قيمة، B'), findsOneWidget);
+    await tap(tester, find.byTooltip('English'));
+    expect(
+      find.text('Sourced, not yet reviewed by a specialist'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('empty filter results can be cleared and use localized counts', (

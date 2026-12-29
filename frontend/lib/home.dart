@@ -170,10 +170,8 @@ class Home extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 PlantGrid(plants, open: open, preview: true),
-                if (plants.any((plant) => !plant.approved)) ...[
-                  const SizedBox(height: Space.sm),
-                  const DemoNotice(),
-                ],
+                const SizedBox(height: Space.sm),
+                ReviewNotice(plants),
               ],
             );
           },

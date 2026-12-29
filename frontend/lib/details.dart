@@ -192,8 +192,8 @@ class _Overview extends StatelessWidget {
           Text('${s.family}: $family', style: t.bodyLarge),
         ],
         const SizedBox(height: Space.lg),
-        if ((data.plant.approved, data.reviewer, data.reviewedOn) case (
-          true,
+        if ((data.plant.status, data.reviewer, data.reviewedOn) case (
+          ReviewStatus.approved,
           final String reviewer,
           final DateTime date,
         ))
@@ -205,7 +205,7 @@ class _Overview extends StatelessWidget {
             ),
           )
         else
-          const DemoNotice(),
+          ReviewNotice([data.plant]),
       ],
     );
     return Column(
