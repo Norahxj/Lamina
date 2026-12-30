@@ -25,7 +25,28 @@
   "regionNote": "These demo records do not confirm that the plant occurs in these regions.",
   "notFound": "Plant not found",
   "loadError": "Couldn’t load data",
-  "saudiNote": "Regional records await verification. Browse the full catalog in the meantime.",
+  "saudiNote": "Choose a landscape to see its plants. A plant can grow in more than one.",
+  "landscape": "Landscape",
+  "mountains": "Mountains",
+  "valleys": "Valleys",
+  "sands": "Sands",
+  "plains": "Plains and meadows",
+  "coasts": "Coasts and salt flats",
+  "plantCount": "{count, plural, one{1 plant} other{{count} plants}}",
+  "@plantCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "season": "Season",
+  "floweringIn": "Flowering in {place}",
+  "plantingIn": "Planting in {place}",
+  "monthRange": "{first} to {last}",
+  "allYear": "All year",
+  "seasonNote": "The season can differ from one region to another.",
+  "uses": "Uses",
   "learnNote": "We are preparing short, sourced articles about plants, their parts and Saudi habitats.",
   "noDescription": "A verified description is not yet available.",
   "home": "Home",

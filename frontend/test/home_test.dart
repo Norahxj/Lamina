@@ -124,29 +124,19 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('Learn and Saudi shortcuts explain pending content', (
-    tester,
-  ) async {
+  testWidgets('Learn explains pending content', (tester) async {
     await tester.pumpWidget(Lamina(load: (_) async => []));
     await tester.pumpAndSettle();
-    for (final (label, note) in [
-      ('نباتات السعودية', 'نعمل على توثيق'),
-      ('تعلّم', 'نجهّز مقالات'),
-    ]) {
-      final target = find.text(label);
-      await tester.ensureVisible(target);
-      await tester.pumpAndSettle();
-      await tester.tap(target);
-      await tester.pumpAndSettle();
-      expect(find.textContaining(note), findsOneWidget);
-      expect(find.text('قريبًا'), findsOneWidget);
-      await tester.tap(find.text('استكشف النباتات'));
-      await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsOneWidget);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.byType(PlantSearch), findsOneWidget);
-    }
+    await tester.tap(find.text('تعلّم'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('نجهّز مقالات'), findsOneWidget);
+    expect(find.text('قريبًا'), findsOneWidget);
+    await tester.tap(find.text('استكشف النباتات'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TextField), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(PlantSearch), findsOneWidget);
   });
 
   testWidgets('loading cards fit large text', (tester) async {

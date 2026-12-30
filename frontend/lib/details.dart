@@ -4,6 +4,7 @@ import 'package:url_launcher/link.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'l10n/generated/strings.dart';
+import 'seasons.dart';
 import 'theme.dart';
 
 class PlantPage extends StatelessWidget {
@@ -111,6 +112,20 @@ class PlantPage extends StatelessWidget {
                                     ),
                                   ],
                                 ),
+                              ),
+                            if (d.seasons.isNotEmpty)
+                              _Section(
+                                Icons.calendar_month_outlined,
+                                s.season,
+                                expanded: true,
+                                child: Seasons(d.seasons),
+                              ),
+                            if (d.uses case final String uses)
+                              _Section(
+                                Icons.yard_outlined,
+                                s.uses,
+                                expanded: true,
+                                child: Text(uses),
                               ),
                             if (d.habitat case final String habitat)
                               _Section(
@@ -298,6 +313,9 @@ class _Sources extends StatelessWidget {
       'leaf_shape': s.leafShape,
       'leaf_color': s.leafColor,
       'flower_color': s.flowerColor,
+      'habitat': s.landscape,
+      'seasons': s.season,
+      'uses': s.uses,
     };
     final titles = {for (final source in sources) source.url: source.title};
     return Column(
