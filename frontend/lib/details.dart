@@ -86,6 +86,13 @@ class PlantPage extends StatelessWidget {
                                       child: _TraitRows(traits),
                                     ),
                             ),
+                            if (d.toxicity case final String toxicity)
+                              _Section(
+                                Icons.info_outline,
+                                s.toxicity,
+                                expanded: true,
+                                child: Text(toxicity),
+                              ),
                             if (d.regions.isNotEmpty)
                               _Section(
                                 Icons.location_on_outlined,
@@ -123,12 +130,6 @@ class PlantPage extends StatelessWidget {
                                 Icons.water_drop_outlined,
                                 s.care,
                                 child: Text(care),
-                              ),
-                            if (d.toxicity case final String toxicity)
-                              _Section(
-                                Icons.info_outline,
-                                s.toxicity,
-                                child: Text(toxicity),
                               ),
                             if (d.sources.isNotEmpty)
                               _Section(
@@ -330,13 +331,16 @@ class _PhotoCredit extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
+    final credit = photo.credit == 'Resized and cropped'
+        ? s.resizedAndCropped
+        : photo.credit;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (photo.photographer case final String name)
           Text(s.photographer(name)),
         if (photo.license case final String license) Text(s.license(license)),
-        if (photo.credit case final String credit)
+        if (credit != null)
           SelectableText(
             credit,
             textDirection: _directionOf(credit),
