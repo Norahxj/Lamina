@@ -16,8 +16,8 @@ Plants are grouped by landscape: mountains, valleys, sands, plains and meadows, 
 
 ## Alternatives
 
-Grouping by plant type puts 13 of the 19 plants under shrubs. Grouping by use leaves some plants without a group. One season for each plant would be simpler, but it would hide the difference between regions.
+Grouping by plant type puts 29 of the 43 plants under shrubs. Grouping by use leaves some plants without a group. One season for each plant would be simpler, but it would hide the difference between regions.
 
 ## Consequences
 
-Of the 19 plants, 14 have a season, 3 of them with planting months, and 16 have uses. A section stays hidden when a plant has no sourced fact for it. A new place or a corrected month is a change in `database/catalog/plants.json`, not in the code.
+Of the 43 plants, 34 have a season, 5 of them with planting months, and 32 have uses. A section stays hidden when a plant has no sourced fact for it. A new place or a corrected month is a change in `database/catalog/plants.json`, not in the code.
