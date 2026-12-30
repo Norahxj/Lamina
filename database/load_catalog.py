@@ -6,11 +6,12 @@ from sqlalchemy import Connection, text
 from postgres import postgres_engine
 
 CATALOG = Path(__file__).parent / "catalog" / "plants.json"
-TEXT_FACTS = ("common_name", "description", "native_habitat", "toxicity_information")
+TEXT_FACTS = ("common_name", "description", "native_habitat", "toxicity_information", "uses")
 
 
 def check_sources(plant: dict) -> None:
-    facts = {"family", *plant["traits"], *(fact for fact in TEXT_FACTS if fact in plant)}
+    optional = (*TEXT_FACTS, "seasons")
+    facts = {"family", *plant["traits"], *(fact for fact in optional if fact in plant)}
     unsourced = sorted(fact for fact in facts if not plant["sources"].get(fact))
     if unsourced:
         raise ValueError(f"{plant['scientific_name']} has no source for: {', '.join(unsourced)}")
@@ -37,15 +38,30 @@ def save_plant(connection: Connection, plant: dict) -> str | None:
     }).scalar()
 
 
+def save_seasons(connection: Connection, plant_id: str, seasons: list[dict]) -> None:
+    for season in seasons:
+        connection.execute(text("""
+            INSERT INTO plant_seasons (plant_id, kind, place_ar, place_en, months)
+            VALUES (:id, :kind, :place_ar, :place_en, :months)
+        """), {
+            "id": plant_id,
+            "kind": season["kind"],
+            "place_ar": season["place"]["ar"],
+            "place_en": season["place"]["en"],
+            "months": season["months"],
+        })
+
+
 def replace_details(connection: Connection, plant_id: str, plant: dict, titles: dict) -> None:
-    for table in ("plant_translations", "plant_trait_values", "plant_sources", "plant_images"):
+    for table in ("plant_translations", "plant_trait_values", "plant_seasons",
+                  "plant_sources", "plant_images"):
         connection.execute(text(f"DELETE FROM {table} WHERE plant_id = :id"), {"id": plant_id})
 
     connection.execute(text("""
         INSERT INTO plant_translations (plant_id, language_code, common_name,
-            description, native_habitat, toxicity_information)
+            description, native_habitat, toxicity_information, uses)
         VALUES (:id, :language, :common_name, :description, :native_habitat,
-            :toxicity_information)
+            :toxicity_information, :uses)
     """), [
         {
             "id": plant_id,
@@ -62,6 +78,7 @@ def replace_details(connection: Connection, plant_id: str, plant: dict, titles: 
         for trait, values in plant["traits"].items()
         for value in values
     ])
+    save_seasons(connection, plant_id, plant.get("seasons", []))
     connection.execute(text("""
         INSERT INTO plant_sources (plant_id, fact, title, url)
         VALUES (:id, :fact, :title, :url)

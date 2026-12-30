@@ -214,20 +214,25 @@ start as `pending` and stay hidden. The API needs this revision, so upgrade in t
 
 Revision `0003` adds the `sourced` review status and more filter labels.
 
+Revision `0004` adds plant seasons, uses and the `habitat` trait. The API needs it, so
+follow the same order as for `0002`: run `upgrade head`, give the API role access with
+`GRANT SELECT ON plant_seasons TO <api role>`, deploy the backend, the Worker and the
+web app, then load the catalog again.
+
 ## Sourced plants
 
 [catalog/plants.json](catalog/plants.json) holds the 19 sourced plants with their
-Arabic and English text, filter values, photo credit and sources. After revision
-`0003`, and once the matching backend and web app are deployed, load it with:
+Arabic and English text, filter values, seasons, photo credit and sources. After revision
+`0004`, and once the matching backend, Worker and web app are deployed, load it with:
 
 ```sh
 python database/load_catalog.py
 ```
 
 It uses the same `PG*` settings as Alembic. A plant that already exists, such as the
-three demo plants, is replaced with all its translations, filter values, sources and
-photos. Approved plants stay as they are. The run stops without changes if a fact has
-no source.
+three demo plants, is replaced with all its translations, filter values, seasons,
+sources and photos. Approved plants stay as they are, so a reviewer adds new kinds of
+facts to them. The run stops without changes if a fact has no source.
 
 Before changing a hosted database, get approval, take a backup with `pg_dump` and
 try the same upgrade on a restored copy.

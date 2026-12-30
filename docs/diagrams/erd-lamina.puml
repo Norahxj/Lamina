@@ -50,6 +50,16 @@ entity "plant_sources" as sources {
   url : TEXT
 }
 
+entity "plant_seasons" as seasons {
+  * id : INTEGER <<PK>>
+  --
+  plant_id : UUID <<FK>>
+  kind : VARCHAR
+  place_ar : VARCHAR
+  place_en : VARCHAR
+  months : SMALLINT[]
+}
+
 entity "plant_images" as images {
   * id : UUID <<PK>>
   --
@@ -124,6 +134,7 @@ plants |o--o{ candidates : possible_match
 
 plants ||--o{ images : has
 plants ||--o{ sources : documented_by
+plants ||--o{ seasons : flowers_or_planted_in
 
 plants ||--o{ distributions : recorded_in
 regions ||--o{ distributions : contains

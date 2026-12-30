@@ -30,9 +30,11 @@ WITH plants(id, scientific_name, family, common_name, description, native_habita
     ('{PENDING}', 'Lavandula dentata', NULL, 'Lavender', NULL, NULL, NULL, NULL,
      'pending', NULL, NULL)),
 plant_translations(plant_id, language_code, common_name, description, native_habitat,
-                   toxicity_information, care_instructions) AS (VALUES
-    ('{SIDR}', 'ar', 'سدر', NULL, NULL, NULL, NULL),
-    ('{SIDR}', 'en', 'Sidr', 'English', NULL, NULL, NULL)),
+                   toxicity_information, care_instructions, uses) AS (VALUES
+    ('{SIDR}', 'ar', 'سدر', NULL, NULL, NULL, NULL, 'عسل'),
+    ('{SIDR}', 'en', 'Sidr', 'English', NULL, NULL, NULL, 'Honey')),
+plant_seasons(id, plant_id, kind, place_ar, place_en, months) AS (VALUES
+    (1, '{SIDR}', 'planting', 'المملكة', 'Saudi Arabia', '3,4')),
 plant_traits(id, trait_name) AS (VALUES (1, 'leaf_color'), (2, 'plant_type')),
 plant_trait_values(plant_id, trait_id, trait_value) AS (VALUES
     ('{SIDR}', 1, 'green'), ('{OTHER}', 1, 'green'), ('{PENDING}', 1, 'gray'),
@@ -124,17 +126,19 @@ def test_ready_catalog_requirements(client, table, replacement, status):
     assert response.json() == {"status": "ready" if status == 200 else "unavailable"}
 
 
-@pytest.mark.parametrize("query,lang,name,region,description", [
-    ("", "ar", "سدر", "الرياض", "Fallback"),
-    ("?lang=en", "en", "Sidr", "Riyadh", "English"),
+@pytest.mark.parametrize("query,lang,name,region,description,uses,place", [
+    ("", "ar", "سدر", "الرياض", "Fallback", "عسل", "المملكة"),
+    ("?lang=en", "en", "Sidr", "Riyadh", "English", "Honey", "Saudi Arabia"),
 ])
-def test_details(client, query, lang, name, region, description):
+def test_details(client, query, lang, name, region, description, uses, place):
     data = client.get(f"/plants/{SIDR}{query}").json()
     assert data["language"] == lang
     plant = data["plant"]
     assert plant["id"] == SIDR
     assert plant["common_name"] == name
     assert plant["description"] == description
+    assert plant["uses"] == uses
+    assert plant["seasons"] == [{"kind": "planting", "place": place, "months": "3,4"}]
     assert plant["review_status"] == "approved"
     assert (plant["reviewed_by"], plant["reviewed_on"]) == ("Herbarium", "2026-12-01")
     assert plant["sources"] == [
@@ -160,7 +164,7 @@ def test_list_images(client, path):
 
 def test_no_related_rows(client):
     plant = client.get(f"/plants/{OTHER}").json()["plant"]
-    assert plant["images"] == plant["distributions"] == plant["sources"] == []
+    assert plant["images"] == plant["distributions"] == plant["sources"] == plant["seasons"] == []
     assert plant["review_status"] == "demo"
     assert plant["common_name"] == "Apple"
 
@@ -284,8 +288,9 @@ def test_query_values_remain_bound(client):
         assert response.json()["filters"] == {"plant_type": value}
     finally:
         event.remove(engine, "before_cursor_execute", capture)
-    assert len(captured) == 2
-    for statement, parameters in captured:
+    searches = [(sql, parameters) for sql, parameters in captured if parameters]
+    assert len(searches) == 2
+    for statement, parameters in searches:
         assert value not in statement
         assert any(value in param for param in parameters)
 

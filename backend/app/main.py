@@ -153,6 +153,7 @@ _CATALOG_PROBE = text(f"""
            EXISTS (SELECT 1 FROM plant_trait_values),
            EXISTS (SELECT 1 FROM plant_trait_translations),
            EXISTS (SELECT 1 FROM plant_trait_value_translations),
+           EXISTS (SELECT 1 FROM plant_seasons),
            EXISTS (SELECT 1 FROM plant_sources),
            EXISTS (SELECT 1 FROM plant_images),
            EXISTS (SELECT 1 FROM plant_distributions),
