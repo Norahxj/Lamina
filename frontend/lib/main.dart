@@ -11,10 +11,12 @@ import 'components.dart';
 import 'details.dart';
 import 'discovery.dart';
 import 'firebase_config.dart';
+import 'habitat_page.dart';
 import 'home.dart';
 import 'identify.dart';
 import 'l10n/generated/strings.dart';
 import 'navigation.dart';
+import 'saudi_plants.dart';
 import 'theme.dart';
 
 void main() {
@@ -139,6 +141,19 @@ class _LaminaState extends State<Lamina> {
         );
       }
 
+      void openHabitat(String habitat) {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => HabitatPage(
+              catalog: catalog,
+              habitat: habitat,
+              open: open,
+              toggle: toggle,
+            ),
+          ),
+        );
+      }
+
       void identify() {
         Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -226,12 +241,7 @@ class _LaminaState extends State<Lamina> {
                       explore: () => select(PageTab.explore),
                     )
                   else
-                    ComingSoon(
-                      icon: Icons.location_on_outlined,
-                      title: s.saudi,
-                      note: s.saudiNote,
-                      explore: () => select(PageTab.explore),
-                    ),
+                    SaudiPlants(catalog: catalog, open: openHabitat),
                 ],
               ),
             ),

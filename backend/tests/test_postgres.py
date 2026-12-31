@@ -179,13 +179,40 @@ def test_every_published_fact_has_a_source_and_a_label(sourced_client):
         path = f"/plants/{listed['id']}"
         plant = sourced_client.get(path).json()["plant"]
         traits = sourced_client.get(f"{path}/traits").json()["traits"]
-        texts = ("common_name", "family", "description", "native_habitat", "toxicity_information")
-        facts = {fact for fact in texts if plant[fact]} | {row["trait_name"] for row in traits}
+        optional = ("common_name", "family", "description", "native_habitat",
+                    "toxicity_information", "uses", "seasons")
+        facts = {fact for fact in optional if plant[fact]} | {row["trait_name"] for row in traits}
 
         assert facts == {source["fact"] for source in plant["sources"]}
         assert all(row["value_label"] != row["value_code"] for row in traits)
         photo = Path(__file__).resolve().parents[2] / "frontend/web" / plant["image_url"][1:]
         assert photo.is_file()
+
+
+def test_every_plant_belongs_to_a_habitat(sourced_client):
+    plants = sourced_client.get("/plants/").json()["plants"]
+    coasts = sourced_client.get("/plants/search/by-traits", params={"habitat": "coasts"}).json()
+
+    assert all(plant["habitats"] for plant in plants)
+    assert [plant["id"] for plant in coasts["plants"]] == [
+        plant["id"] for plant in plants if "coasts" in plant["habitats"]
+    ]
+
+
+def test_each_season_names_one_of_the_season_sources():
+    for plant in sourced_catalog()["plants"]:
+        sources = {season["source"] for season in plant.get("seasons", [])}
+        assert sources == set(plant["sources"].get("seasons", []))
+
+
+def test_seasons_keep_their_place_and_months(sourced_client):
+    found = sourced_client.get("/plants/", params={"search": "الأراك"}).json()["plants"]
+    plant = sourced_client.get(f"/plants/{found[0]['id']}").json()["plant"]
+
+    assert plant["seasons"] == [
+        {"kind": "flowering", "place": "المملكة", "months": [2, 3, 4]},
+        {"kind": "planting", "place": "المملكة", "months": [2, 3]},
+    ]
 
 
 def test_sourced_plants_replace_the_demo_values(sourced_client):
@@ -209,11 +236,12 @@ def test_loading_again_keeps_an_approved_plant(sourced_client):
     assert (lavender["review_status"], lavender["family"]) == ("approved", "Corrected")
 
 
-def test_plant_with_an_unsourced_fact_is_refused(client):
+@pytest.mark.parametrize("fact", ["family", "habitat", "seasons", "uses"])
+def test_plant_with_an_unsourced_fact_is_refused(client, fact):
     catalog = sourced_catalog()
-    del catalog["plants"][-1]["sources"]["family"]
+    del catalog["plants"][-1]["sources"][fact]
 
-    with pytest.raises(ValueError, match="no source for: family"):
+    with pytest.raises(ValueError, match=f"no source for: {fact}"):
         load_plants(catalog)
 
     assert client.get("/plants/").json()["count"] == 3

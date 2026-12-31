@@ -1,4 +1,5 @@
 import re
+from collections import defaultdict
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -65,6 +66,7 @@ PLANT_SELECT = f"""
                 pt.care_instructions,
                 p.care_instructions
             ) AS care_instructions,
+            pt.uses,
             p.review_status,
             p.reviewed_by,
             p.reviewed_on,
@@ -75,6 +77,15 @@ PLANT_SELECT = f"""
             AND pt.language_code = :lang
         WHERE {PUBLISHED}
     """
+
+HABITATS = """
+    SELECT v.plant_id, v.trait_value
+    FROM plant_trait_values v
+    JOIN plant_traits t ON t.id = v.trait_id
+    WHERE t.trait_name = 'habitat'
+    ORDER BY v.trait_value
+"""
+
 
 @router.get("/")
 def get_plants(
@@ -117,8 +128,12 @@ def get_plants(
             parameters
         )
 
+        habitats = defaultdict(list)
+        for plant_id, habitat in connection.execute(text(HABITATS)):
+            habitats[plant_id].append(habitat)
+
         plants = [
-            dict(row)
+            {**row, "habitats": habitats[row["id"]]}
             for row in results.mappings()
         ]
 
@@ -135,12 +150,14 @@ def search_plants_by_traits(
     flower_color: TraitValue = None,
     leaf_shape: TraitValue = None,
     plant_type: TraitValue = None,
+    habitat: TraitValue = None,
 ):
     filters = {
         "leaf_color": leaf_color,
         "flower_color": flower_color,
         "leaf_shape": leaf_shape,
-        "plant_type": plant_type
+        "plant_type": plant_type,
+        "habitat": habitat
     }
 
     query_sql = f"""
@@ -339,6 +356,14 @@ def get_plant(plant_id: UUID, lang: Literal["ar", "en"] = "ar"):
             WHERE plant_id = CAST(:plant_id AS UUID)
             ORDER BY id
         """), params).mappings().all()
+        seasons = connection.execute(text("""
+            SELECT kind,
+                CASE WHEN :lang = 'ar' THEN place_ar ELSE place_en END AS place,
+                months
+            FROM plant_seasons
+            WHERE plant_id = CAST(:plant_id AS UUID)
+            ORDER BY id
+        """), params).mappings().all()
         distributions = connection.execute(text("""
             SELECT d.region_id,
                 CASE WHEN :lang = 'ar' THEN r.name_ar ELSE r.name_en END AS region_name,
@@ -355,6 +380,7 @@ def get_plant(plant_id: UUID, lang: Literal["ar", "en"] = "ar"):
             **plant,
             "sources": [dict(row) for row in sources],
             "images": [dict(row) for row in images],
+            "seasons": [dict(row) for row in seasons],
             "distributions": [dict(row) for row in distributions],
         },
     }

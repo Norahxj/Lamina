@@ -3,6 +3,7 @@
     "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873": "Flora of China: Haloxylon persicum",
     "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18002": "World Agroforestry tree database: Ziziphus spina-christi",
     "https://conifers.org/cu/Juniperus_procera.php": "The Gymnosperm Database: Juniperus procera",
+    "https://faculty.ksu.edu.sa/sites/default/files/345.pdf": "King Saud University: Flora of Saudi Arabia course",
     "https://ffa.myspecies.info/taxonomy/term/147/descriptions": "Farasan Archipelago Flora: Vachellia tortilis",
     "https://ffa.myspecies.info/taxonomy/term/257/descriptions": "Farasan Archipelago Flora: Ziziphus spina-christi",
     "https://ffa.myspecies.info/taxonomy/term/264/descriptions": "Farasan Archipelago Flora: Salvadora persica",
@@ -28,7 +29,11 @@
     "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx": "Ministry of Environment, Water and Agriculture (Saudi Arabia): plants",
     "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx": "National Center for Vegetation Cover (Saudi Arabia): Hyphaene thebaica",
     "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx": "National Center for Vegetation Cover (Saudi Arabia): Salvadora persica",
+    "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Ziziphus-spina-christi.aspx": "National Center for Vegetation Cover (Saudi Arabia): Ziziphus spina-christi",
+    "https://peerj.com/articles/17236": "Seed germination and seedling growth of Juniperus procera (2024)",
     "https://plantdiversityofsaudiarabia.info/vegetation/": "Plant Diversity of Saudi Arabia: Vegetation",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/": "Plant Species as Potential Forage for Honey Bees in Al-Baha (2023)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/": "Plant diversity of Rawdhat Khuraym, Saudi Arabia (2026)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC3683433": "Citrullus colocynthis as the Cause of Acute Rectorrhagia (2013)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4250517": "Floristic diversity and vegetation analysis of Wadi Arar (2014)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532": "Medicinal plants used by women in Mecca (2017)",
@@ -52,6 +57,7 @@
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1": "Plants of the World Online (Kew): Ziziphus spina-christi",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information": "Plants of the World Online (Kew): Vachellia tortilis",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information": "Plants of the World Online (Kew): Lycium shawii",
+    "https://pubs.sciepub.com/env/6/2/3/index.html": "Haloxylon persicum community at Al-Qassim region (2018)",
     "https://pza.sanbi.org/node/9642": "PlantZAfrica (SANBI): Vachellia tortilis",
     "https://saudipedia.com/en/rhanterium-epapposum": "Saudipedia: Rhanterium Epapposum",
     "https://scialert.net/fulltext/?doi=jpt.2008.134.140": "Evaluation of Toxicity of Rhanterium epapposum in Wistar Rats (2008)",
@@ -61,6 +67,8 @@
     "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506": "VicFlora: Citrullus colocynthis",
     "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender": "ASPCA Poison Control: Lavender",
     "https://www.ead.gov.ae/Discover-Our-Biodiversity/Plants/White-Saxaul": "Environment Agency Abu Dhabi: White Saxaul",
+    "https://www.enature.qa/specie/rimth/": "Qatar e-Nature: Haloxylon salicornicum",
+    "https://www.enature.qa/specie/thamam/": "Qatar e-Nature: Panicum turgidum",
     "https://www.floraofqatar.com/acacia_tortilis.htm": "Flora of Qatar: Vachellia tortilis",
     "https://www.floraofqatar.com/haloxylon_salicornicum.htm": "Flora of Qatar: Haloxylon salicornicum",
     "https://www.floraofqatar.com/rhanterium_epapposum.htm": "Flora of Qatar: Rhanterium epapposum",
@@ -101,7 +109,31 @@
         ],
         "flower_color": [
           "yellow"
+        ],
+        "habitat": [
+          "coasts"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "جزر فرسان",
+            "en": "the Farasan Islands"
+          },
+          "months": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "source": "https://ffa.myspecies.info/taxonomy/term/323/descriptions"
+        }
+      ],
+      "uses": {
+        "ar": "ترعاه الإبل والمواشي، وعسله معروف بجودته.",
+        "en": "Camels and livestock graze on it, and its honey is known for its quality."
       },
       "image": {
         "image_url": "/photos/avicennia-marina.webp",
@@ -143,6 +175,16 @@
         "native_habitat": [
           "https://plantdiversityofsaudiarabia.info/vegetation/",
           "https://ffa.myspecies.info/taxonomy/term/323/descriptions"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions"
+        ],
+        "seasons": [
+          "https://ffa.myspecies.info/taxonomy/term/323/descriptions"
+        ],
+        "uses": [
+          "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina"
         ]
       }
     },
@@ -168,7 +210,28 @@
         "flower_color": [
           "white",
           "pink"
+        ],
+        "habitat": [
+          "sands"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            3,
+            4
+          ],
+          "source": "https://floraofksa.myspecies.info/taxonomy/term/1752"
+        }
+      ],
+      "uses": {
+        "ar": "يُزرع على جوانب الطرق ليحدّ من زحف الرمال، وفي الميادين ومداخل المدن.",
+        "en": "Planted along roads to slow moving sand, and in squares and city entrances."
       },
       "image": {
         "image_url": "/photos/calligonum-comosum.webp",
@@ -202,6 +265,16 @@
         "native_habitat": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://floraofksa.myspecies.info/taxonomy/term/1752"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
         ]
       }
     },
@@ -238,8 +311,46 @@
         "flower_color": [
           "white",
           "purple"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
         ]
       },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            2,
+            3,
+            11
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "months": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
       "image": {
         "image_url": "/photos/calotropis-procera.webp",
         "image_type": "flower",
@@ -280,6 +391,14 @@
         "toxicity_information": [
           "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/",
           "https://medicinalplants.doh.gov.ae/Toxic-plants-in-UAE/Calotropis-procera-L"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
         ]
       }
     },
@@ -311,8 +430,42 @@
         ],
         "flower_color": [
           "yellow"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
         ]
       },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            1,
+            2,
+            6,
+            10
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "months": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
       "image": {
         "image_url": "/photos/citrullus-colocynthis.webp",
         "image_type": "leaf",
@@ -353,6 +506,14 @@
         "toxicity_information": [
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC3683433",
           "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Citrullus-colocynthis"
+        ],
+        "habitat": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC4250517",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
         ]
       }
     },
@@ -389,7 +550,29 @@
         ],
         "flower_color": [
           "yellow"
+        ],
+        "habitat": [
+          "mountains"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "uses": {
+        "ar": "يناسب الحدائق والميادين وأفنية المنازل، ويمكن تقليمه وتشكيله.",
+        "en": "Suits gardens, squares and home yards, and can be trimmed and shaped."
       },
       "image": {
         "image_url": "/photos/dodonaea-viscosa-angustifolia.webp",
@@ -427,6 +610,16 @@
         ],
         "toxicity_information": [
           "https://scielo.br/j/pvb/a/48WXFqcmxGYxGqmGcD5GZ4h/?lang=en"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
         ]
       }
     },
@@ -452,7 +645,14 @@
         ],
         "leaf_shape": [
           "scale"
+        ],
+        "habitat": [
+          "sands"
         ]
+      },
+      "uses": {
+        "ar": "يثبّت الكثبان الرملية ويحفظ التربة، وترعاه المواشي.",
+        "en": "It holds sand dunes in place, protects the soil and feeds livestock."
       },
       "image": {
         "image_url": "/photos/haloxylon-persicum.webp",
@@ -485,6 +685,12 @@
         ],
         "native_habitat": [
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://pubs.sciepub.com/env/6/2/3/index.html"
         ]
       }
     },
@@ -512,7 +718,15 @@
         ],
         "flower_color": [
           "yellow"
+        ],
+        "habitat": [
+          "sands",
+          "coasts"
         ]
+      },
+      "uses": {
+        "ar": "علف جيد للإبل.",
+        "en": "Good fodder for camels."
       },
       "image": {
         "image_url": "/photos/haloxylon-salicornicum.webp",
@@ -547,6 +761,13 @@
         "native_habitat": [
           "https://plantdiversityofsaudiarabia.info/vegetation/",
           "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "uses": [
+          "https://www.enature.qa/specie/rimth/"
         ]
       }
     },
@@ -575,7 +796,39 @@
         "leaf_color": [
           "green",
           "blue_green"
+        ],
+        "habitat": [
+          "valleys",
+          "coasts"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            3
+          ],
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx"
+        },
+        {
+          "kind": "planting",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            10
+          ],
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx"
+        }
+      ],
+      "uses": {
+        "ar": "تُصنع من أوراقه مشغولات يدوية، وتُستعمل جذوعه في البناء وتربية النحل.",
+        "en": "Its leaves are used in handicrafts, and its trunks in construction and beekeeping."
       },
       "image": {
         "image_url": "/photos/hyphaene-thebaica.webp",
@@ -612,6 +865,16 @@
         "native_habitat": [
           "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
           "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions"
+        ],
+        "habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx"
+        ],
+        "uses": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx"
         ]
       }
     },
@@ -640,7 +903,14 @@
         ],
         "leaf_color": [
           "green"
+        ],
+        "habitat": [
+          "mountains"
         ]
+      },
+      "uses": {
+        "ar": "تحمي غاباته التربة من الانجراف، ويستفيد منها مربّو النحل.",
+        "en": "Its forests protect the soil from erosion and support beekeeping."
       },
       "image": {
         "image_url": "/photos/juniperus-procera.webp",
@@ -673,6 +943,13 @@
         "native_habitat": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
           "https://conifers.org/cu/Juniperus_procera.php"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://peerj.com/articles/17236"
         ]
       }
     },
@@ -707,7 +984,33 @@
         ],
         "flower_color": [
           "purple"
+        ],
+        "habitat": [
+          "mountains"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            11,
+            12
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "uses": {
+        "ar": "يصنع النحل من أزهاره عسلًا طيّب الرائحة.",
+        "en": "Bees make a fragrant honey from its flowers."
       },
       "image": {
         "image_url": "/photos/lavandula-dentata.webp",
@@ -749,6 +1052,16 @@
         ],
         "toxicity_information": [
           "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
         ]
       }
     },
@@ -782,7 +1095,46 @@
         "flower_color": [
           "white",
           "purple"
+        ],
+        "habitat": [
+          "plains"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            10,
+            11
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "uses": {
+        "ar": "يناسب زوايا الحدائق ومداخل المدن، ويجمع النحل حبوب لقاحه.",
+        "en": "Suits garden corners and city entrances. Bees collect its pollen."
       },
       "image": {
         "image_url": "/photos/lycium-shawii.webp",
@@ -824,6 +1176,17 @@
         "native_habitat": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
         ]
       }
     },
@@ -856,7 +1219,28 @@
         "flower_color": [
           "white",
           "pink"
+        ],
+        "habitat": [
+          "valleys"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            4,
+            5
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "uses": {
+        "ar": "يناسب الحدائق والأرصفة ومداخل المدن، ويجمع النحل حبوب لقاحه.",
+        "en": "Suits gardens, sidewalks and city entrances. Bees collect its pollen."
       },
       "image": {
         "image_url": "/photos/moringa-peregrina.webp",
@@ -899,6 +1283,16 @@
         "toxicity_information": [
           "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Moringa-Peregrina",
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
         ]
       }
     },
@@ -931,7 +1325,28 @@
         ],
         "flower_color": [
           "white"
+        ],
+        "habitat": [
+          "mountains"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            5,
+            6
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "uses": {
+        "ar": "يناسب الشوارع والحدائق، وتأوي إليه الطيور.",
+        "en": "Suits streets and parks, and shelters birds."
       },
       "image": {
         "image_url": "/photos/olea-europaea-cuspidata.webp",
@@ -971,6 +1386,16 @@
         "native_habitat": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
         ]
       }
     },
@@ -998,7 +1423,15 @@
         ],
         "leaf_color": [
           "blue_green"
+        ],
+        "habitat": [
+          "sands",
+          "plains"
         ]
+      },
+      "uses": {
+        "ar": "علف جيد للمواشي.",
+        "en": "Good fodder for livestock."
       },
       "image": {
         "image_url": "/photos/panicum-turgidum.webp",
@@ -1031,6 +1464,13 @@
         "native_habitat": [
           "https://plantdiversityofsaudiarabia.info/vegetation/",
           "https://www.mdpi.com/2071-1050/18/21/11238"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://www.enature.qa/specie/thamam/"
         ]
       }
     },
@@ -1062,7 +1502,15 @@
         ],
         "flower_color": [
           "yellow"
+        ],
+        "habitat": [
+          "sands",
+          "plains"
         ]
+      },
+      "uses": {
+        "ar": "يُزرع لاستعادة الغطاء النباتي، وفي الشوارع وعلى ضفاف مجاري المياه.",
+        "en": "Planted to restore vegetation, along streets and on the banks of watercourses."
       },
       "image": {
         "image_url": "/photos/rhanterium-epapposum.webp",
@@ -1103,6 +1551,13 @@
         ],
         "toxicity_information": [
           "https://scialert.net/fulltext/?doi=jpt.2008.134.140"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://saudipedia.com/en/rhanterium-epapposum"
         ]
       }
     },
@@ -1135,8 +1590,27 @@
         ],
         "flower_color": [
           "white"
+        ],
+        "habitat": [
+          "plains"
         ]
       },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "months": [
+            1,
+            2,
+            3,
+            12
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
       "image": {
         "image_url": "/photos/rhazya-stricta.webp",
         "image_type": "flower",
@@ -1177,6 +1651,13 @@
         "toxicity_information": [
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226",
           "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Rhazya-stricta"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
         ]
       }
     },
@@ -1208,7 +1689,42 @@
         ],
         "flower_color": [
           "white"
+        ],
+        "habitat": [
+          "valleys",
+          "coasts"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
+        },
+        {
+          "kind": "planting",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            2,
+            3
+          ],
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
+        }
+      ],
+      "uses": {
+        "ar": "يُؤخذ منه المسواك، وهو علف مهم للمواشي.",
+        "en": "It is the natural source of the miswak, and an important fodder plant."
       },
       "image": {
         "image_url": "/photos/salvadora-persica.webp",
@@ -1249,6 +1765,15 @@
         "native_habitat": [
           "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx",
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
+        ],
+        "seasons": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
+        ],
+        "uses": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx"
         ]
       }
     },
@@ -1276,7 +1801,34 @@
         ],
         "flower_color": [
           "white"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            10,
+            11,
+            12
+          ],
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "uses": {
+        "ar": "أوراقه وقرونه علف للمواشي في الصحراء، ويُزرع لتثبيت الكثبان الرملية.",
+        "en": "Its leaves and pods feed desert livestock, and it is planted to hold sand dunes in place."
       },
       "image": {
         "image_url": "/photos/vachellia-tortilis.webp",
@@ -1314,6 +1866,15 @@
         ],
         "native_habitat": [
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "uses": [
+          "https://pza.sanbi.org/node/9642"
         ]
       }
     },
@@ -1343,7 +1904,28 @@
         "flower_color": [
           "green",
           "yellow"
+        ],
+        "habitat": [
+          "valleys"
         ]
+      },
+      "seasons": [
+        {
+          "kind": "planting",
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "months": [
+            3,
+            4
+          ],
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Ziziphus-spina-christi.aspx"
+        }
+      ],
+      "uses": {
+        "ar": "ثمره يؤكل، وعسله مشهور، ويُزرع للظل ولصدّ الرياح المحمّلة بالغبار.",
+        "en": "Its fruit is edible and its honey is well known. It is planted for shade and as a windbreak against dust."
       },
       "image": {
         "image_url": "/photos/ziziphus-spina-christi.webp",
@@ -1379,6 +1961,17 @@
         "native_habitat": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
           "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Ziziphus-spina-christi.aspx"
+        ],
+        "uses": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Ziziphus-spina-christi.aspx"
         ]
       }
     }

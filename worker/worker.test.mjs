@@ -220,7 +220,7 @@ test("all five routes keep their query and send only JSON accept and the origin 
   const paths = [
     "/plants/?lang=ar&search=%D8%B3%D8%AF%D8%B1",
     "/plants/traits/options?lang=en",
-    "/plants/search/by-traits?leaf_shape=x&plant_type=tree&leaf_color=a&flower_color=b",
+    "/plants/search/by-traits?leaf_shape=x&plant_type=tree&leaf_color=a&flower_color=b&habitat=sands",
     "/plants/" + id, "/plants/" + id + "/traits?lang=ar",
   ];
   for (const path of paths) {

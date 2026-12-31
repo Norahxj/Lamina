@@ -95,7 +95,7 @@ still applies. The Worker has no routes to the docs. Restart after changes.
 | Input | Limit | Rejection |
 | --- | --- | --- |
 | `search` | 1–255 Unicode characters when present | 422 |
-| Each of `leaf_color`, `flower_color`, `leaf_shape`, `plant_type` | 1–150 Unicode characters when present | 422 |
+| Each of `leaf_color`, `flower_color`, `leaf_shape`, `plant_type`, `habitat` | 1–150 Unicode characters when present | 422 |
 | Encoded query string | 8,192 bytes | 414 |
 | Query parameters | Up to 16 fields, each key once, valid percent escapes | 400 |
 
@@ -137,7 +137,7 @@ before increasing catalog size.
 | `/health` | Process liveness, independent of PostgreSQL | HTTP 200 `{"status":"healthy"}` |
 | `/ready` | Operator readiness, authenticated in production, one read-only catalog query | HTTP 200 `{"status":"ready"}` or HTTP 503 `{"status":"unavailable"}` |
 
-Readiness requires at least one visible plant and read access to all ten tables used
+Readiness requires at least one visible plant and read access to all eleven tables used
 by the catalog routes. Related tables may be empty. A failed connection, missing
 table or empty plant list returns the same generic 503. A successful check
 does not certify the botanical content.
@@ -168,10 +168,11 @@ looks like this.
 ```
 
 Display labels fall back to codes. Send codes as filter values. Search supports
-`leaf_color`, `flower_color`, `leaf_shape` and `plant_type`.
+`leaf_color`, `flower_color`, `leaf_shape`, `plant_type` and `habitat`.
 
 Plants in list and trait search responses include `image_url`, the first image
 of the plant or `null`. It is the same image as the first one in `plant.images`.
+The plant list also has `habitats`, the codes of the landscapes where each plant grows.
 
 Search ignores case, Arabic diacritics, elongation and hamza forms, and treats ى
 as ي and ة as ه. `العشر` therefore finds `العُشر`.
@@ -183,8 +184,11 @@ For `approved`, `reviewed_by` and `reviewed_on` are always set.
 
 Each entry in `plant.sources` contains `fact`, `title` and `url`. `fact` is one of
 `common_name`, `family`, `description`, `native_habitat`, `toxicity_information`,
-`care_instructions`, `plant_type`, `leaf_shape`, `leaf_color` or `flower_color`.
-A fact can have several sources.
+`care_instructions`, `uses`, `seasons`, `habitat`, `plant_type`, `leaf_shape`,
+`leaf_color` or `flower_color`. A fact can have several sources.
+
+Each entry in `plant.seasons` contains `kind` (`flowering` or `planting`), the
+localized `place` that the source studied, and `months` as numbers from 1 to 12.
 
 Each entry in `plant.images` contains `id`, `image_url`, `image_type`,
 `attribution`, `photographer`, `license` and `source_url`. The last three can be

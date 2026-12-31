@@ -47,7 +47,7 @@ async function signedInUser(request, env) {
 function allowedFields(path) {
   if (path === "/plants/") return ["lang", "search"];
   if (path === "/plants/search/by-traits") {
-    return ["lang", "leaf_color", "flower_color", "leaf_shape", "plant_type"];
+    return ["lang", "leaf_color", "flower_color", "leaf_shape", "plant_type", "habitat"];
   }
   if (path === "/plants/traits/options" || plant.test(path)) return ["lang"];
   return null;

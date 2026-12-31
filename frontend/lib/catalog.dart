@@ -8,6 +8,7 @@ typedef Json = Map<String, dynamic>;
 typedef PlantList = ({int count, List<Plant> plants});
 typedef TraitOption = ({String code, String label, Map<String, String> values});
 typedef Trait = ({String label, String value});
+typedef Season = ({String kind, String place, List<int> months});
 typedef Source = ({String fact, String title, Uri url});
 typedef Photo = ({
   String url,
@@ -54,10 +55,12 @@ class Plant {
     required this.id,
     this.imageUrl,
     this.status = ReviewStatus.demo,
+    this.habitats = const [],
   });
   final String id, scientificName;
   final String? commonName, imageUrl;
   final ReviewStatus status;
+  final List<String> habitats;
 
   factory Plant.fromJson(Json row) {
     final id = _text(row['id']);
@@ -73,6 +76,7 @@ class Plant {
       status:
           ReviewStatus.values.asNameMap()[row['review_status']] ??
           ReviewStatus.demo,
+      habitats: [...?(row['habitats'] as List?)],
     );
   }
 }
@@ -85,6 +89,7 @@ class PlantDetails {
       habitat = _content(row['native_habitat']),
       care = _content(row['care_instructions']),
       toxicity = _content(row['toxicity_information']),
+      uses = _content(row['uses']),
       reviewer = _text(row['reviewed_by']),
       reviewedOn = DateTime.tryParse(_text(row['reviewed_on']) ?? ''),
       sources = [
@@ -94,6 +99,14 @@ class PlantDetails {
             final Uri url,
           ))
             (fact: source['fact'] as String, title: title, url: url),
+      ],
+      seasons = [
+        for (final season in (row['seasons'] as List? ?? const []))
+          (
+            kind: season['kind'] as String,
+            place: season['place'] as String,
+            months: [...season['months'] as List],
+          ),
       ],
       regions = [
         for (final region in (row['distributions'] as List? ?? const []))
@@ -111,9 +124,10 @@ class PlantDetails {
             ),
       ];
   final Plant plant;
-  final String? family, description, habitat, care, toxicity, reviewer;
+  final String? family, description, habitat, care, toxicity, uses, reviewer;
   final DateTime? reviewedOn;
   final List<Source> sources;
+  final List<Season> seasons;
   final List<String> regions;
   final List<Photo> images;
 }
@@ -129,6 +143,7 @@ class Catalog {
     'flower_color',
     'leaf_shape',
     'plant_type',
+    'habitat',
   };
 
   Future<Json> _get(
