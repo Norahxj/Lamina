@@ -33,6 +33,7 @@ flutter:
     - assets/lands/valleys.webp
     - assets/lands/mountains.webp
     - assets/lands/coasts.webp
+    - assets/logo/
   fonts:
     - family: Plex
       fonts:

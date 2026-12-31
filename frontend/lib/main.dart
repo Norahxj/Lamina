@@ -183,7 +183,7 @@ class _LaminaState extends State<Lamina> {
       final header = Row(
         spacing: Space.sm,
         children: [
-          const Expanded(child: Wordmark(color: Palette.white)),
+          const Expanded(child: Wordmark()),
           if (account != null)
             _AccountMenu(account, signOut: widget.accounts!.signOut),
           LanguageButton(toggle),

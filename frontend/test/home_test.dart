@@ -215,6 +215,17 @@ void main() {
     expect(find.text('العرعر').hitTestable(), findsOneWidget);
   });
 
+  testWidgets('the logo follows the language', (tester) async {
+    await tester.pumpWidget(Lamina(load: (_) async => []));
+    await tester.pumpAndSettle();
+    expect(find.image(const AssetImage('assets/logo/ar.webp')), findsOneWidget);
+
+    await tester.tap(find.byTooltip('English'));
+    await tester.pumpAndSettle();
+    expect(find.image(const AssetImage('assets/logo/en.webp')), findsOneWidget);
+    expect(find.bySemanticsLabel('Lamina'), findsOneWidget);
+  });
+
   testWidgets('Learn explains pending content', (tester) async {
     await tester.pumpWidget(Lamina(load: (_) async => []));
     await tester.pumpAndSettle();

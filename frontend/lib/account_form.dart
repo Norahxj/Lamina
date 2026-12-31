@@ -97,7 +97,7 @@ class AccountPage extends StatelessWidget {
         bar: Row(
           children: [
             if (back != null) BackButton(color: Palette.white, onPressed: back),
-            const Expanded(child: Wordmark(color: Palette.white)),
+            const Expanded(child: Wordmark()),
             LanguageButton(toggle),
           ],
         ),
@@ -113,30 +113,14 @@ class AccountPage extends StatelessWidget {
 }
 
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key, this.color = Palette.green});
-  final Color color;
+  const Wordmark({super.key});
 
   @override
-  Widget build(BuildContext context) => Row(
-    spacing: Space.sm,
-    children: [
-      const CircleAvatar(
-        radius: 18,
-        backgroundColor: Palette.yellow,
-        child: Icon(Icons.spa_outlined, color: Palette.green, size: 21),
-      ),
-      Flexible(
-        child: Text(
-          'Lamina',
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w600,
-            fontSize: 21,
-            color: color,
-          ),
-        ),
-      ),
-    ],
+  Widget build(BuildContext context) => Image.asset(
+    'assets/logo/${Strings.of(context).localeName}.webp',
+    height: 48,
+    alignment: AlignmentDirectional.centerStart,
+    semanticLabel: 'Lamina',
   );
 }
 
