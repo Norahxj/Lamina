@@ -98,8 +98,10 @@ The free Spark plan is enough for the beta. Do this once in the
 [Firebase console](https://console.firebase.google.com/).
 
 1. Create a project without Google Analytics.
-2. In Authentication → Sign-in method, enable **Email/Password** only. Leave
-   email link sign-in off.
+2. In Authentication → Sign-in method, enable **Email/Password** and leave email
+   link sign-in off. Then enable **Google** with the public-facing name `Lamina`.
+   The app has no Google button. Firebase takes the name in its emails from there,
+   and shows the project ID without it.
 3. In Authentication → Settings, keep email enumeration protection on and set the
    password policy to at least 8 characters with **Require** enforcement.
 4. In Authentication → Templates, set the sender name to `Lamina` for the address
@@ -114,19 +116,16 @@ they open. The app asks for them in the language it is showing. The Spark plan h
 [daily email limits](https://firebase.google.com/docs/auth/limits). Disabling an
 account stops new tokens at once, but a token already issued works for up to an hour.
 
-## Replacing Cloudflare Access
+## Cloudflare Access
 
-Access sat in front of the first beta. The Worker no longer reads its token, and
-both can run together, so there is no moment without protection.
+Access sat in front of the first beta and still covers the other Workers in the
+account. `lamina-beta` has its own policy, **Make this Worker public** for all
+traffic, so Lamina's sign-in is its only protection. After each deployment, check
+that `/api/plants/` returns 401 without a token.
 
-1. Deploy this Worker with its matching Flutter build while Access stays on.
-2. Pass Access, then create an account, confirm it and open a plant.
-3. In the same browser profile, sign out of Lamina and check that
-   `/api/plants/` returns 401.
-4. Only then remove Access from this hostname. The current policy covers every
-   Worker in the account, so check what else depends on it first.
-
-To go back, turn Access on again before restoring the previous Worker version.
+To close the beta quickly, open the Worker's **Security** tab, choose **Manage
+Worker policies** and remove that policy. The Access page then returns in front of
+the app. Do this before restoring a Worker version older than Firebase sign-in.
 
 ## Traffic controls
 
