@@ -192,6 +192,9 @@ void main() {
     await visit(tester, 'الأودية');
     await tester.tap(find.text('الأراك').hitTestable());
     await tester.pumpAndSettle();
+    final title = tester.getRect(find.text('الأراك'));
+    final note = tester.getRect(find.text('Salvadora persica'));
+    expect(note.top - title.bottom, greaterThan(8));
 
     await tap(tester, find.widgetWithText(PhotoTile, 'السواحل والسبخات'));
     expect(requests.last.queryParameters, {'lang': 'ar', 'habitat': 'coasts'});

@@ -14,7 +14,7 @@ Lamina aims to make plant identification simple, accessible, and educational, en
 
 ## Run it locally
 
-Docker starts PostgreSQL, applies the schema, loads the three sample plants and serves the API at `http://127.0.0.1:8001`.
+Docker starts PostgreSQL, applies the schema, loads the 43 catalog plants and serves the API at `http://127.0.0.1:8001`.
 
 ```bash
 docker compose up --build

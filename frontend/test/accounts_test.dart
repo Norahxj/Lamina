@@ -257,6 +257,7 @@ void main() {
     await tester.pumpWidget(Lamina(accounts: accounts, load: (_) async => []));
     accounts.controller.addError(Exception('blocked'));
     await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(Panel)).height, lessThan(300));
     await tap(tester, find.text('إعادة المحاولة'));
     accounts.controller.add(null);
     await tester.pumpAndSettle();
