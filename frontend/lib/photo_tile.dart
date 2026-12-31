@@ -33,13 +33,13 @@ class PhotoTile extends StatelessWidget {
     required this.height,
     required this.name,
     required this.onTap,
-    this.latinName,
+    this.notes = const [],
     this.selected,
   });
   final Widget photo;
   final double height;
   final String name;
-  final String? latinName;
+  final List<Widget> notes;
   final VoidCallback onTap;
   final bool? selected;
 
@@ -75,17 +75,7 @@ class PhotoTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(name, style: landTitle(17)),
-                      if (latinName case final String latin)
-                        Text(
-                          latin,
-                          textDirection: TextDirection.ltr,
-                          style: Theme.of(context).textTheme.bodySmall!
-                              .copyWith(
-                                color: Palette.white,
-                                fontFamily: 'Inter',
-                                fontStyle: FontStyle.italic,
-                              ),
-                        ),
+                      ...notes,
                     ],
                   ),
                 ),

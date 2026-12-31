@@ -52,12 +52,13 @@ class Plant {
     this.scientificName,
     this.commonName, {
     required this.id,
+    this.englishName,
     this.imageUrl,
     this.status = ReviewStatus.demo,
     this.habitats = const [],
   });
   final String id, scientificName;
-  final String? commonName, imageUrl;
+  final String? commonName, englishName, imageUrl;
   final ReviewStatus status;
   final List<String> habitats;
 
@@ -71,6 +72,7 @@ class Plant {
       name,
       _text(row['common_name']),
       id: id,
+      englishName: _text(row['english_name']),
       imageUrl: _imageUrl(row['image_url']),
       status:
           ReviewStatus.values.asNameMap()[row['review_status']] ??

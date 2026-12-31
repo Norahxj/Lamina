@@ -31,6 +31,7 @@ class Fixture {
         'id': 'abc',
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
+        'english_name': 'Test',
         'image_url': photo,
         'habitats': ['sands'],
         'review_status': approved
@@ -228,6 +229,18 @@ void main() {
     await tap(tester, find.text('Try again'));
     expect(find.text('Results: 1'), findsOneWidget);
     expect(f.requests.last.queryParameters, {'lang': 'en'});
+  });
+
+  testWidgets('cards add the English name to the Arabic one', (tester) async {
+    await start(tester);
+    await tap(tester, find.byType(PlantSearch));
+    final card = find.byType(PlantCard);
+    Finder onCard(String name) =>
+        find.descendant(of: card, matching: find.text(name));
+    expect(onCard('اختبار'), findsOneWidget);
+    expect(onCard('Test'), findsOneWidget);
+    await tap(tester, find.byTooltip('English'));
+    expect(onCard('Test'), findsOneWidget);
   });
 
   testWidgets('optional filters, results, details, language, removal', (

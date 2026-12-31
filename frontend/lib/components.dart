@@ -207,6 +207,22 @@ class PlantGridSkeleton extends StatelessWidget {
   );
 }
 
+class LatinText extends StatelessWidget {
+  const LatinText(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    textDirection: TextDirection.ltr,
+    textAlign: Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left,
+    style: style ?? Theme.of(context).textTheme.bodyMedium,
+  );
+}
+
 class PlantCard extends StatelessWidget {
   const PlantCard(
     this.plant, {
@@ -219,13 +235,30 @@ class PlantCard extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => PhotoTile(
-    photo: PlantPhoto(url: plant.imageUrl, fill: true),
-    height: height,
-    name: plant.commonName ?? plant.scientificName,
-    latinName: plant.commonName == null ? null : plant.scientificName,
-    onTap: () => open(plant),
-  );
+  Widget build(BuildContext context) {
+    final small = Theme.of(
+      context,
+    ).textTheme.bodySmall!.copyWith(color: Palette.white);
+    return PhotoTile(
+      photo: PlantPhoto(url: plant.imageUrl, fill: true),
+      height: height,
+      name: plant.commonName ?? plant.scientificName,
+      notes: [
+        if (plant.englishName case final String english
+            when english != plant.commonName)
+          LatinText(english, style: small),
+        if (plant.commonName != null)
+          LatinText(
+            plant.scientificName,
+            style: small.copyWith(
+              fontFamily: 'Inter',
+              fontStyle: FontStyle.italic,
+            ),
+          ),
+      ],
+      onTap: () => open(plant),
+    );
+  }
 }
 
 class SmallNote extends StatelessWidget {

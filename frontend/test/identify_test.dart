@@ -15,6 +15,29 @@ final png = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
 );
 
+const similarPhoto = {
+  'url': 'https://bs.plantnet.org/image/m/1',
+  'credit': 'Sara / Pl@ntNet, cc-by-sa',
+};
+
+Candidate guess({
+  String? commonName,
+  String? englishName,
+  double score = 0.5,
+  Plant? plant,
+  int photos = 0,
+}) => (
+  scientificName: 'Test A',
+  commonName: commonName,
+  englishName: englishName,
+  score: score,
+  plant: plant,
+  photos: [
+    for (var i = 0; i < photos; i++)
+      (url: similarPhoto['url']!, credit: '${similarPhoto['credit']} $i'),
+  ],
+);
+
 class FakePicker extends ImagePickerPlatform {
   Uint8List? next = png;
   final sources = <ImageSource>[];
@@ -97,8 +120,10 @@ void main() {
               {
                 'scientific_name': 'Test A',
                 'common_name': 'اختبار',
+                'english_name': 'Test',
                 'score': 0.5,
                 'plant_id': 'abc',
+                'images': [similarPhoto],
               },
               {
                 'scientific_name': 'Test B',
@@ -115,7 +140,11 @@ void main() {
     final candidates = await requestCandidates(client, png, 'ar');
     expect(candidates.first.plant!.id, 'abc');
     expect(candidates.first.commonName, 'اختبار');
+    expect(candidates.first.englishName, 'Test');
+    expect(candidates.first.photos.single.credit, similarPhoto['credit']);
     expect(candidates.last.plant, isNull);
+    expect(candidates.last.englishName, isNull);
+    expect(candidates.last.photos, isEmpty);
   });
 
   test('limit and service failures are separate errors', () async {
@@ -154,18 +183,12 @@ void main() {
       return calls++ == 0
           ? first.future
           : Future.value([
-              (
-                scientificName: 'Test A',
+              guess(
                 commonName: 'اختبار',
                 score: 0.614,
                 plant: const Plant('Test A', 'اختبار', id: 'abc'),
               ),
-              (
-                scientificName: 'Test B',
-                commonName: null,
-                score: 0.2,
-                plant: null,
-              ),
+              guess(score: 0.2),
             ]);
     });
     await pick(tester, 'اختيار صورة');
@@ -184,6 +207,28 @@ void main() {
     expect(find.text('نباتات محتملة'), findsNothing);
   });
 
+  testWidgets('Arabic and English names with credited photos', (tester) async {
+    await openPage(
+      tester,
+      (_, _) async => [
+        guess(commonName: 'اختبار', englishName: 'Test (Sample)', photos: 3),
+        guess(commonName: 'Only English', englishName: 'Only English'),
+      ],
+    );
+    await pick(tester, 'اختيار صورة');
+    await tester.tap(find.text('تعرّف على النبات'));
+    await tester.pumpAndSettle();
+    final arabic = tester.getTopLeft(find.text('اختبار'));
+    final english = tester.getTopLeft(find.text('Test (Sample)'));
+    expect(arabic.dy, lessThan(english.dy));
+    expect(find.text('Only English'), findsOneWidget);
+    expect(find.text('صور مشابهة'), findsOneWidget);
+    expect(find.bySemanticsLabel('صور مشابهة'), findsWidgets);
+    for (var i = 0; i < 3; i++) {
+      expect(find.textContaining('Pl@ntNet, cc-by-sa $i'), findsOneWidget);
+    }
+  });
+
   testWidgets('no candidates suggests a clearer photo', (tester) async {
     await openPage(tester, (_, _) async => []);
     await pick(tester, 'اختيار صورة');
@@ -195,9 +240,20 @@ void main() {
   testWidgets('large text on a narrow screen', (tester) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.6;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    await openPage(tester, (_, _) async => []);
+    await openPage(
+      tester,
+      (_, _) async => [
+        guess(commonName: 'اختبار', englishName: 'Test', photos: 3),
+      ],
+    );
     tester.view.physicalSize = const Size(320, 720);
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    tester.view.physicalSize = const Size(320, 4000);
+    await pick(tester, 'اختيار صورة');
+    await tester.tap(find.text('تعرّف على النبات'));
+    await tester.pumpAndSettle();
+    expect(find.text('صور مشابهة'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

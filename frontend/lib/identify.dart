@@ -12,11 +12,15 @@ import 'land_page.dart';
 import 'lands.dart';
 import 'theme.dart';
 
+typedef SimilarPhoto = ({String url, String credit});
+
 typedef Candidate = ({
   String scientificName,
   String? commonName,
+  String? englishName,
   double score,
   Plant? plant,
+  List<SimilarPhoto> photos,
 });
 
 typedef Identifier =
@@ -75,10 +79,15 @@ Candidate _candidate(Json row) {
   return (
     scientificName: scientificName,
     commonName: commonName,
+    englishName: row['english_name'] as String?,
     score: (row['score'] as num).toDouble(),
     plant: plantId == null
         ? null
         : Plant(scientificName, commonName, id: plantId),
+    photos: [
+      for (final image in row['images'] as List? ?? const [])
+        (url: image['url'] as String, credit: image['credit'] as String),
+    ],
   );
 }
 
@@ -324,6 +333,9 @@ class _CandidateCard extends StatelessWidget {
         children: [
           if (candidate.commonName case final String name)
             Text(name, style: t.titleLarge),
+          if (candidate.englishName case final String english
+              when english != candidate.commonName)
+            LatinText(english),
           Text(
             candidate.scientificName,
             textDirection: TextDirection.ltr,
@@ -347,6 +359,7 @@ class _CandidateCard extends StatelessWidget {
             s.confidence((candidate.score * 100).round()),
             style: t.bodyMedium,
           ),
+          if (candidate.photos.isNotEmpty) _SimilarPhotos(candidate.photos),
           Text(
             plant == null ? s.notInCatalog : s.viewDetails,
             style: t.bodyMedium!.copyWith(
@@ -358,4 +371,61 @@ class _CandidateCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _SimilarPhotos extends StatelessWidget {
+  const _SimilarPhotos(this.photos);
+  final List<SimilarPhoto> photos;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Strings.of(context);
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: Space.xs,
+      children: [
+        Text(s.similarPhotos, style: t.titleMedium),
+        CardRows(
+          [
+            for (final photo in photos)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: Space.xs,
+                children: [
+                  _SimilarPhotoFrame(photo.url),
+                  LatinText(photo.credit, style: t.bodySmall),
+                ],
+              ),
+          ],
+          columns: 3,
+          gap: Space.sm,
+        ),
+      ],
+    );
+  }
+}
+
+class _SimilarPhotoFrame extends StatelessWidget {
+  const _SimilarPhotoFrame(this.url);
+  final String url;
+
+  @override
+  Widget build(BuildContext context) => AspectRatio(
+    aspectRatio: 1,
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(Space.sm),
+      child: ColoredBox(
+        color: Palette.sage,
+        child: Image.network(
+          url,
+          fit: BoxFit.contain,
+          semanticLabel: Strings.of(context).similarPhotos,
+          webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+          errorBuilder: (_, _, _) =>
+              const Icon(Icons.broken_image_outlined, color: Palette.green),
+        ),
+      ),
+    ),
+  );
 }

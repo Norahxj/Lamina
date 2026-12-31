@@ -54,6 +54,7 @@ PLANT_SELECT = f"""
             p.family,
             COALESCE(pt.common_name, p.common_name)
                 AS common_name,
+            p.common_name AS english_name,
             COALESCE(pt.description, p.description)
                 AS description,
             COALESCE(pt.native_habitat, p.native_habitat)
@@ -167,6 +168,7 @@ def search_plants_by_traits(
             p.family,
             COALESCE(pt.common_name, p.common_name)
                 AS common_name,
+            p.common_name AS english_name,
             p.review_status,
             {MAIN_IMAGE}
         FROM plants p
