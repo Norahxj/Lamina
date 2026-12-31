@@ -304,19 +304,7 @@ class _Question extends StatelessWidget {
               spacing: Space.sm,
               children: [
                 Expanded(child: PlantSearch(open: search)),
-                IconButton.filled(
-                  tooltip: s.identify,
-                  onPressed: identify,
-                  style: IconButton.styleFrom(
-                    minimumSize: const Size.square(56),
-                    backgroundColor: Palette.green,
-                    foregroundColor: Palette.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Space.radius),
-                    ),
-                  ),
-                  icon: const Icon(Icons.photo_camera_outlined),
-                ),
+                IdentifyButton(identify),
               ],
             ),
           ),

@@ -12,12 +12,14 @@ class Explore extends StatefulWidget {
     required this.bar,
     required this.catalog,
     required this.open,
+    required this.identify,
     required this.autofocus,
   });
   final Widget bar;
   final bool autofocus;
   final Catalog catalog;
   final ValueChanged<Plant> open;
+  final VoidCallback identify;
   @override
   State<Explore> createState() => _ExploreState();
 }
@@ -45,47 +47,58 @@ class _ExploreState extends State<Explore> {
       land: landOf('valleys'),
       bar: widget.bar,
       title: s.catalog,
-      action: ValueListenableBuilder(
-        valueListenable: controller,
-        builder: (context, value, _) => TextField(
-          controller: controller,
-          autofocus: widget.autofocus,
-          textInputAction: TextInputAction.search,
-          onSubmitted: (_) => search(),
-          onChanged: (text) {
-            if (text.isEmpty) search();
-          },
-          decoration: InputDecoration(
-            hintText: s.search,
-            hintMaxLines: 2,
-            filled: true,
-            fillColor: Palette.white,
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: Space.md,
-              vertical: Space.lg,
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Space.radius),
-              borderSide: const BorderSide(color: Palette.sage),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Space.radius),
-              borderSide: const BorderSide(color: Palette.green, width: 2),
-            ),
-            prefixIcon: IconButton(
-              tooltip: s.find,
-              onPressed: search,
-              icon: const Icon(Icons.search, color: Palette.green),
-            ),
-            suffixIcon: value.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: s.clear,
-                    icon: const Icon(Icons.close),
-                    onPressed: clear,
+      action: Row(
+        spacing: Space.sm,
+        children: [
+          Expanded(
+            child: ValueListenableBuilder(
+              valueListenable: controller,
+              builder: (context, value, _) => TextField(
+                controller: controller,
+                autofocus: widget.autofocus,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => search(),
+                onChanged: (text) {
+                  if (text.isEmpty) search();
+                },
+                decoration: InputDecoration(
+                  hintText: s.search,
+                  hintMaxLines: 2,
+                  filled: true,
+                  fillColor: Palette.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: Space.md,
+                    vertical: Space.lg,
                   ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(Space.radius),
+                    borderSide: const BorderSide(color: Palette.sage),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(Space.radius),
+                    borderSide: const BorderSide(
+                      color: Palette.green,
+                      width: 2,
+                    ),
+                  ),
+                  prefixIcon: IconButton(
+                    tooltip: s.find,
+                    onPressed: search,
+                    icon: const Icon(Icons.search, color: Palette.green),
+                  ),
+                  suffixIcon: value.text.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: s.clear,
+                          icon: const Icon(Icons.close),
+                          onPressed: clear,
+                        ),
+                ),
+              ),
+            ),
           ),
-        ),
+          IdentifyButton(widget.identify),
+        ],
       ),
       body: RequestView<PlantList>(
         key: ValueKey((lang, query)),
