@@ -178,11 +178,7 @@ class _LaminaState extends State<Lamina> {
       final wide = MediaQuery.sizeOf(context).width >= 1000;
       final header = Row(
         children: [
-          Expanded(
-            child: Wordmark(
-              color: tab == PageTab.home ? Palette.white : Palette.green,
-            ),
-          ),
+          Expanded(child: Wordmark(onPhoto: tab == PageTab.home)),
           if (account != null)
             _AccountMenu(account, signOut: widget.accounts!.signOut),
           IconButton.filledTonal(

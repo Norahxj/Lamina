@@ -135,31 +135,20 @@ class AccountPage extends StatelessWidget {
 }
 
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key, this.color = Palette.green});
-  final Color color;
+  const Wordmark({super.key, this.onPhoto = false});
+  final bool onPhoto;
 
   @override
-  Widget build(BuildContext context) => Row(
-    spacing: Space.sm,
-    children: [
-      const CircleAvatar(
-        radius: 18,
-        backgroundColor: Palette.yellow,
-        child: Icon(Icons.spa_outlined, color: Palette.green, size: 21),
-      ),
-      Flexible(
-        child: Text(
-          'Lamina',
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontWeight: FontWeight.w600,
-            fontSize: 21,
-            color: color,
-          ),
-        ),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final language = Strings.of(context).localeName;
+    final shade = onPhoto ? 'light' : 'dark';
+    return Image.asset(
+      'assets/logo/${language}_$shade.webp',
+      height: 48,
+      alignment: AlignmentDirectional.centerStart,
+      semanticLabel: 'Lamina',
+    );
+  }
 }
 
 class EmailField extends StatelessWidget {
