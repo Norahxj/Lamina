@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'accounts.dart';
+import 'components.dart';
 import 'l10n/generated/strings.dart';
+import 'land_page.dart';
+import 'lands.dart';
 import 'theme.dart';
 
 final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
@@ -87,47 +90,22 @@ class AccountPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = Strings.of(context);
-    final t = Theme.of(context).textTheme;
-    final wide = MediaQuery.sizeOf(context).width >= 680;
     return Scaffold(
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: SingleChildScrollView(
-            padding: EdgeInsets.symmetric(
-              horizontal: Space.lg,
-              vertical: wide ? Space.xxl * 2 : Space.sm,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    children: [
-                      if (back != null) BackButton(onPressed: back),
-                      const Expanded(child: Wordmark()),
-                      IconButton(
-                        tooltip: s.localeName == 'ar' ? 'English' : 'العربية',
-                        onPressed: toggle,
-                        icon: const Icon(Icons.translate),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: Space.xl),
-                  Semantics(
-                    header: true,
-                    child: Text(title, style: t.headlineSmall),
-                  ),
-                  const SizedBox(height: Space.xs),
-                  Text(note, style: t.bodyLarge),
-                  const SizedBox(height: Space.xl),
-                  ...children,
-                ],
-              ),
-            ),
-          ),
+      body: LandPage(
+        land: landOf('sands'),
+        maxWidth: 480,
+        bar: Row(
+          children: [
+            if (back != null) BackButton(color: Palette.white, onPressed: back),
+            const Expanded(child: Wordmark(color: Palette.white)),
+            LanguageButton(toggle),
+          ],
+        ),
+        title: title,
+        note: Text(note),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: children,
         ),
       ),
     );

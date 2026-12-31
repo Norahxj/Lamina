@@ -132,27 +132,30 @@ class _LaminaState extends State<Lamina> {
   Widget home([Account? account]) => Builder(
     builder: (context) {
       final s = Strings.of(context);
+      late final ValueChanged<String> openHabitat;
       void open(Plant plant) {
         Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) =>
-                PlantPage(catalog: catalog, id: plant.id, toggle: toggle),
-          ),
-        );
-      }
-
-      void openHabitat(String habitat) {
-        Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => HabitatPage(
+            builder: (_) => PlantPage(
               catalog: catalog,
-              habitat: habitat,
-              open: open,
+              plant: plant,
+              openLand: openHabitat,
               toggle: toggle,
             ),
           ),
         );
       }
+
+      openHabitat = (habitat) => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => HabitatPage(
+            catalog: catalog,
+            habitat: habitat,
+            open: open,
+            toggle: toggle,
+          ),
+        ),
+      );
 
       void identify() {
         Navigator.of(context).push(
@@ -178,81 +181,42 @@ class _LaminaState extends State<Lamina> {
       void selectIndex(int index) => select(PageTab.values[index]);
       final wide = MediaQuery.sizeOf(context).width >= 1000;
       final header = Row(
+        spacing: Space.sm,
         children: [
-          Expanded(
-            child: Wordmark(
-              color: tab == PageTab.home ? Palette.white : Palette.green,
-            ),
-          ),
+          const Expanded(child: Wordmark(color: Palette.white)),
           if (account != null)
             _AccountMenu(account, signOut: widget.accounts!.signOut),
-          IconButton.filledTonal(
-            tooltip: arabic ? 'English' : 'العربية',
-            style: IconButton.styleFrom(
-              backgroundColor: Palette.white,
-              foregroundColor: Palette.green,
-              minimumSize: const Size.square(48),
-            ),
-            onPressed: toggle,
-            icon: const Icon(Icons.translate, size: 20),
-          ),
+          LanguageButton(toggle),
         ],
       );
-      final page = tab == PageTab.home
-          ? Home(
-              header: header,
-              plants: plants ??= (widget.load ?? catalog.plants)(
-                arabic ? 'ar' : 'en',
-              ),
-              retry: () => setState(refresh),
-              search: search,
-              identify: identify,
-              open: open,
-              openLand: openHabitat,
-            )
-          : SafeArea(
-              bottom: false,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: tab == PageTab.learn
-                        ? Space.maxWidth
-                        : Space.catalogWidth,
-                  ),
-                  child: SingleChildScrollView(
-                    key: ValueKey(tab),
-                    padding: MediaQuery.sizeOf(context).width >= 680
-                        ? const EdgeInsets.fromLTRB(24, 16, 24, 32)
-                        : const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                    keyboardDismissBehavior:
-                        ScrollViewKeyboardDismissBehavior.onDrag,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        header,
-                        const SizedBox(height: Space.lg),
-                        if (tab == PageTab.explore)
-                          Explore(
-                            catalog: catalog,
-                            open: open,
-                            autofocus: searching,
-                          )
-                        else if (tab == PageTab.traits)
-                          TraitSearch(catalog: catalog, open: open)
-                        else
-                          ComingSoon(
-                            icon: Icons.menu_book_outlined,
-                            title: s.learn,
-                            note: s.learnNote,
-                            explore: () => select(PageTab.explore),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
+      final page = switch (tab) {
+        PageTab.home => Home(
+          header: header,
+          plants: plants ??= (widget.load ?? catalog.plants)(
+            arabic ? 'ar' : 'en',
+          ),
+          retry: () => setState(refresh),
+          search: search,
+          identify: identify,
+          open: open,
+          openLand: openHabitat,
+        ),
+        PageTab.explore => Explore(
+          bar: header,
+          catalog: catalog,
+          open: open,
+          autofocus: searching,
+        ),
+        PageTab.traits => TraitSearch(
+          bar: header,
+          catalog: catalog,
+          open: open,
+        ),
+        PageTab.learn => ComingSoon(
+          bar: header,
+          explore: () => select(PageTab.explore),
+        ),
+      };
       return PopScope(
         canPop: tab == PageTab.home,
         onPopInvokedWithResult: (didPop, _) {
@@ -260,6 +224,7 @@ class _LaminaState extends State<Lamina> {
         },
         child: Scaffold(
           body: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (wide) ...[
                 FocusTraversalGroup(
@@ -303,10 +268,7 @@ class _AccountMenu extends StatelessWidget {
       position: PopupMenuPosition.under,
       color: Palette.white,
       icon: const Icon(Icons.person_outline),
-      style: IconButton.styleFrom(
-        backgroundColor: Palette.white,
-        foregroundColor: Palette.green,
-      ),
+      style: roundButton,
       constraints: const BoxConstraints(minWidth: 200, maxWidth: 320),
       itemBuilder: (_) => [
         PopupMenuItem(
