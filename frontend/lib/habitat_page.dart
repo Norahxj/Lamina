@@ -2,8 +2,16 @@ import 'package:flutter/material.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'l10n/generated/strings.dart';
-import 'saudi_plants.dart';
 import 'theme.dart';
+
+String habitatName(Strings s, String habitat) => switch (habitat) {
+  'mountains' => s.mountains,
+  'valleys' => s.valleys,
+  'sands' => s.sands,
+  'plains' => s.plains,
+  'coasts' => s.coasts,
+  _ => habitat,
+};
 
 class HabitatPage extends StatelessWidget {
   const HabitatPage({

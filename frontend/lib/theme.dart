@@ -8,7 +8,6 @@ abstract final class Palette {
   static const ivory = Color(0xffF8F9F4);
   static const ink = Color(0xff24352E);
   static const muted = Color(0xff53685C);
-  static const ochre = Color(0xff70561D);
   static const white = Colors.white;
 }
 
@@ -21,6 +20,14 @@ final _focusRing = WidgetStateProperty.resolveWith(
   (states) => states.contains(WidgetState.focused)
       ? const BorderSide(color: Palette.ink, width: 2)
       : null,
+);
+
+TextStyle landTitle(double size) => TextStyle(
+  fontFamily: 'Alexandria',
+  fontWeight: FontWeight.w700,
+  fontSize: size,
+  height: 1.35,
+  color: Palette.white,
 );
 
 ThemeData laminaTheme(bool arabic) {

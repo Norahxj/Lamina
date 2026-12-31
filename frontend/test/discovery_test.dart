@@ -31,6 +31,7 @@ class Fixture {
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
         'image_url': photo,
+        'habitats': ['sands'],
         'review_status': approved
             ? 'approved'
             : sourced
@@ -197,6 +198,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openPlant(WidgetTester tester) async {
+    await tap(tester, find.text('استكشف'));
+    await tap(tester, find.byType(PlantCard));
+  }
+
   testWidgets('name search, no matches, clear, failure and retry', (
     tester,
   ) async {
@@ -225,7 +231,7 @@ void main() {
     tester,
   ) async {
     await start(tester);
-    await tap(tester, find.text('البحث بالخصائص'));
+    await tap(tester, find.text('الخصائص'));
     await tap(tester, find.text('قيمة'));
     await tap(tester, find.text('مسح الكل'));
     expect(
@@ -274,11 +280,6 @@ void main() {
       f.count = 3;
       await start(tester, width: width);
       final cards = find.byType(PlantCard);
-      expect(cards, findsNWidgets(2));
-      expect(
-        tester.getTopLeft(cards.first).dy,
-        tester.getTopLeft(cards.last).dy,
-      );
       await tap(tester, find.byType(PlantSearch));
       for (final locale in ['ar', 'en']) {
         if (locale == 'en') await tap(tester, find.byTooltip('English'));
@@ -336,7 +337,7 @@ void main() {
     (tester) async {
       f.noSections = true;
       await start(tester);
-      await tap(tester, find.byType(PlantCard));
+      await openPlant(tester);
       expect(find.textContaining('لا يتوفر وصف موثّق'), findsOneWidget);
       expect(find.textContaining('بانتظار المراجعة العلمية'), findsOneWidget);
       expect(find.byType(ExpansionTile), findsNothing);
@@ -353,6 +354,7 @@ void main() {
   ) async {
     f.photo = '/photos/a.webp';
     await start(tester);
+    await tap(tester, find.text('استكشف'));
     final url = Uri.base.resolve('/photos/a.webp').toString();
     final photo = find.byType(PlantPhoto);
     expect(tester.widget<PlantPhoto>(photo).url, url);
@@ -370,6 +372,7 @@ void main() {
     f.approved = true;
     f.photo = '/photos/a.webp';
     await start(tester);
+    await tap(tester, find.text('استكشف'));
     final notice = find.textContaining('بيانات تجريبية');
     expect(notice, findsNothing);
     await tap(tester, find.byType(PlantCard));
@@ -403,6 +406,7 @@ void main() {
   ) async {
     f.sourced = true;
     await start(tester);
+    await tap(tester, find.text('استكشف'));
     final notice = find.text('موثّق بالمصادر، ولم يراجعه مختص بعد');
     expect(notice, findsOneWidget);
     await tap(tester, find.byType(PlantCard));
@@ -482,10 +486,13 @@ void main() {
     expect(find.byType(TextField), findsOneWidget);
   });
 
-  testWidgets('Home card handles missing details and retries', (tester) async {
+  testWidgets('a plant in the walk handles missing details and retries', (
+    tester,
+  ) async {
     await start(tester);
     f.missing = true;
-    await tap(tester, find.byType(PlantCard));
+    await tester.tap(find.text('اختبار'));
+    await tester.pumpAndSettle();
     expect(find.text('لم يُعثر على النبات'), findsOneWidget);
     f.missing = false;
     await tap(tester, find.text('إعادة المحاولة'));

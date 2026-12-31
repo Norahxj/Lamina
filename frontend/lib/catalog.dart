@@ -193,8 +193,8 @@ class Catalog {
     {if (search.trim().isNotEmpty) 'search': search.trim()},
   );
 
-  Future<List<Plant>> preview(String language) async =>
-      (await explore(language)).plants.take(2).toList();
+  Future<List<Plant>> plants(String language) async =>
+      (await explore(language)).plants;
 
   Future<PlantList> searchTraits(
     String language,

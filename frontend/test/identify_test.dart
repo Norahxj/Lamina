@@ -42,7 +42,7 @@ void main() {
       Lamina(load: (_) async => [], identifier: identifier),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('التعرّف على نبات بصورة'));
+    await tester.tap(find.byTooltip('التعرّف على نبات بصورة'));
     await tester.pumpAndSettle();
   }
 
