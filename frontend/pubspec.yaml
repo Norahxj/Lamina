@@ -27,6 +27,12 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  assets:
+    - assets/lands/sands.webp
+    - assets/lands/plains.webp
+    - assets/lands/valleys.webp
+    - assets/lands/mountains.webp
+    - assets/lands/coasts.webp
   fonts:
     - family: Plex
       fonts:
@@ -36,3 +42,7 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/inter-Inter.ttf
+    - family: Alexandria
+      fonts:
+        - asset: assets/fonts/alexandria-Alexandria-Bold.ttf
+          weight: 700

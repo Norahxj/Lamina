@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
-import 'package:lamina/components.dart';
+import 'package:lamina/land_strip.dart';
 import 'package:lamina/main.dart';
 
 const _juniper = {
@@ -70,18 +70,20 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('each landscape with plants opens its own list', (tester) async {
+  Future<void> visit(WidgetTester tester, String land) async {
+    await tester.tap(
+      find.descendant(of: find.byType(LandStrip), matching: find.text(land)),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('a land opens the full list of its plants', (tester) async {
     await start(tester);
-    await tap(tester, find.text('نباتات السعودية'));
-
-    expect(find.text('الجبال'), findsOneWidget);
-    expect(find.text('الأودية'), findsOneWidget);
-    expect(find.text('السواحل والسبخات'), findsOneWidget);
-    expect(find.text('الرمال'), findsNothing);
-    expect(find.text('نبات واحد'), findsNWidgets(3));
-
-    await tap(tester, find.text('الأودية'));
+    await visit(tester, 'الأودية');
+    await tester.tap(find.text('عرض الكل').hitTestable());
+    await tester.pumpAndSettle();
     expect(requests.last.queryParameters, {'lang': 'ar', 'habitat': 'valleys'});
+    expect(find.text('الأودية'), findsOneWidget);
     expect(find.text('الأراك'), findsOneWidget);
     expect(find.text('العرعر'), findsNothing);
 
@@ -95,19 +97,7 @@ void main() {
 
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Saudi plants'), findsOneWidget);
-  });
-
-  testWidgets('plants without a landscape leave an empty state', (
-    tester,
-  ) async {
-    plants = [
-      {..._arak}..remove('habitats'),
-    ];
-    await start(tester);
-    await tap(tester, find.text('نباتات السعودية'));
-
-    expect(find.text('لا تتوفر نباتات حاليًا'), findsOneWidget);
+    expect(find.byType(LandStrip), findsOneWidget);
   });
 
   testWidgets('seasons are grouped by place and can cross the year', (
@@ -131,7 +121,9 @@ void main() {
       },
     ];
     await start(tester);
-    await tap(tester, find.widgetWithText(PlantCard, 'الأراك'));
+    await visit(tester, 'الأودية');
+    await tester.tap(find.text('الأراك').hitTestable());
+    await tester.pumpAndSettle();
 
     expect(find.text('الإزهار في الباحة'), findsOneWidget);
     expect(find.text('يونيو، نوفمبر إلى فبراير'), findsOneWidget);
@@ -152,8 +144,8 @@ void main() {
       },
     ];
     await start(tester);
-    await tap(tester, find.text('نباتات السعودية'));
-    await tap(tester, find.text('السواحل والسبخات'));
+    await visit(tester, 'السواحل');
+    await tap(tester, find.text('عرض الكل').last);
     await tap(tester, find.text('الأراك'));
 
     expect(find.text('مارس إلى أبريل'), findsOneWidget);
@@ -162,7 +154,9 @@ void main() {
 
   testWidgets('a plant without seasons has no season section', (tester) async {
     await start(tester);
-    await tap(tester, find.widgetWithText(PlantCard, 'الأراك'));
+    await visit(tester, 'الأودية');
+    await tester.tap(find.text('الأراك').hitTestable());
+    await tester.pumpAndSettle();
 
     expect(find.text('الاستخدامات'), findsOneWidget);
     expect(find.text('الموسم'), findsNothing);

@@ -144,22 +144,16 @@ int _gridColumns(BuildContext context, double width, int count) {
 }
 
 class PlantGrid extends StatelessWidget {
-  const PlantGrid(
-    this.plants, {
-    super.key,
-    required this.open,
-    this.preview = false,
-  });
+  const PlantGrid(this.plants, {super.key, required this.open});
   final List<Plant> plants;
   final ValueChanged<Plant> open;
-  final bool preview;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final columns = plants.length == 1
           ? 1
-          : _gridColumns(context, box.maxWidth, preview ? 2 : plants.length);
+          : _gridColumns(context, box.maxWidth, plants.length);
       return CardRows(
         [
           for (final plant in plants)
@@ -395,10 +389,17 @@ class CatalogStatus extends StatelessWidget {
 }
 
 class PlantPhoto extends StatelessWidget {
-  const PlantPhoto({super.key, this.url, this.label, this.large = false});
+  const PlantPhoto({
+    super.key,
+    this.url,
+    this.label,
+    this.large = false,
+    this.fill = false,
+  });
   final String? label;
   final String? url;
   final bool large;
+  final bool fill;
   @override
   Widget build(BuildContext context) {
     final placeholder = ColoredBox(
@@ -410,25 +411,24 @@ class PlantPhoto extends StatelessWidget {
         semanticLabel: Strings.of(context).noPhoto,
       ),
     );
+    final photo = url == null
+        ? placeholder
+        : ColoredBox(
+            color: Palette.sage,
+            child: Image.network(
+              url!,
+              fit: BoxFit.cover,
+              semanticLabel: label,
+              excludeFromSemantics: label == null,
+              errorBuilder: (_, _, _) => placeholder,
+            ),
+          );
+    if (fill) return photo;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: large ? 252 : 162),
       child: AspectRatio(
         aspectRatio: large ? 1.7 : 1.25,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: url == null
-              ? placeholder
-              : ColoredBox(
-                  color: Palette.sage,
-                  child: Image.network(
-                    url!,
-                    fit: BoxFit.cover,
-                    semanticLabel: label,
-                    excludeFromSemantics: label == null,
-                    errorBuilder: (_, _, _) => placeholder,
-                  ),
-                ),
-        ),
+        child: ClipRRect(borderRadius: BorderRadius.circular(12), child: photo),
       ),
     );
   }

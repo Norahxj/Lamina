@@ -135,13 +135,14 @@ class AccountPage extends StatelessWidget {
 }
 
 class Wordmark extends StatelessWidget {
-  const Wordmark({super.key});
+  const Wordmark({super.key, this.color = Palette.green});
+  final Color color;
 
   @override
-  Widget build(BuildContext context) => const Row(
+  Widget build(BuildContext context) => Row(
     spacing: Space.sm,
     children: [
-      CircleAvatar(
+      const CircleAvatar(
         radius: 18,
         backgroundColor: Palette.yellow,
         child: Icon(Icons.spa_outlined, color: Palette.green, size: 21),
@@ -153,7 +154,7 @@ class Wordmark extends StatelessWidget {
             fontFamily: 'Inter',
             fontWeight: FontWeight.w600,
             fontSize: 21,
-            color: Palette.green,
+            color: color,
           ),
         ),
       ),

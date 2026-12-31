@@ -6,7 +6,7 @@ Status: **Approved design direction**, not a statement that the screens are impl
 
 Lamina is a bilingual Arabic-first botanical exploration and educational app with a Saudi-local discovery focus. Flutter frontend is planned; an existing FastAPI + PostgreSQL backend is operational. Do not change `backend/`, `database/`, secrets, migrations, or Git history as part of the first UI task.
 
-**Primary visual reference:** `docs/design/lamina_home_reference.webp` (the user's chosen home screen screenshot). Reproduce its underlying visual language rather than decorative alternative concepts. This screenshot is a visual reference, **not** a source of verified plant photos or scientific facts.
+**Visual reference:** `docs/design/lamina_home_reference.webp` (the first chosen home screen). It still guides color, type and cards on the other screens; Home now follows section 4.A. Reproduce its underlying visual language rather than decorative alternative concepts. This screenshot is a visual reference, **not** a source of verified plant photos or scientific facts.
 
 ## 2. Brand and typography
 
@@ -45,18 +45,16 @@ Bottom navigation for the first milestone, RTL order visually from right to left
 
 ## 4. Screen requirements
 
-### A. Home — airy/spacious, highest priority
+### A. Home — a walk across Saudi lands
 
-Match the screenshot's content hierarchy and restrained visual style:
-1. Simple top row: language toggle and Lamina wordmark with small plant icon on yellow disc.
-2. Friendly heading **ماذا تود أن تكتشف اليوم؟ 🌻** and concise supporting text.
-3. White rounded plant-name search field (opens the Explore/search screen).
-4. Two large pastel shortcut tiles: **نباتات السعودية** and **البحث بالخصائص**.
-5. **استكشف النباتات** preview: two-column plant cards with photo area, Arabic/English display name and Latin scientific name, and **عرض الكل**.
-6. Pale-yellow **معلومة اليوم** panel with clear title, short fact, and **اكتشف المزيد**.
-7. Four-item bottom navigation.
+Home is a vertical walk through five full-screen lands, from east to west: sands, plains, valleys, mountains, coasts. This replaces the first Home design and its "no hero banner" rule.
 
-**Do not** add a large hero banner that changes the chosen screenshot's layout. The screen should feel spacious through generous gutters and breathing room, without losing the two-column card structure that the user explicitly liked.
+1. Top row over the photo: Lamina wordmark, account menu when signed in, language toggle.
+2. The first land also holds the heading **ماذا تود أن تكتشف اليوم؟**, the plant-name search field and the photo-identification button.
+3. Each land shows its photo, name, a short line about where it is, the photo credit, a row of its plants and **عرض الكل**, which opens the full list for that land.
+4. While scrolling, the next land slides over the current one behind a ridge line drawn from its own terrain.
+5. A fixed strip at the bottom shows the terrain profile from the Gulf side to the Red Sea. A leaf marks the current land, and tapping a name goes to it. The strip runs right to left in both languages because it follows the map, not the text.
+6. With reduced motion, photos stay still and the strip jumps instead of scrolling.
 
 ### B. Explore — balanced
 
@@ -84,7 +82,7 @@ Can initially use a filtered/curated verified subset only if data supports it. R
 
 ### H. Daily Plant Fact — planned API-backed feature
 
-Warm yellow informational panel on Home and a dedicated detail view. Use verified bilingual facts, a source link/citation and consistent daily rotation based on `Asia/Riyadh` calendar date once a backend endpoint exists. Avoid changing the fact on every rebuild. **Backend endpoint does not yet exist**; first UI milestone may display a clearly labeled development preview or a non-misleading empty/coming-soon state.
+Warm yellow informational panel, placed when the feature is built, and a dedicated detail view. Use verified bilingual facts, a source link/citation and consistent daily rotation based on `Asia/Riyadh` calendar date once a backend endpoint exists. Avoid changing the fact on every rebuild. **Backend endpoint does not yet exist**, so Home does not mention it.
 
 ### I. Natural-language description and photo identification — later
 
@@ -110,7 +108,7 @@ CORS is opt-in on the existing backend via `LAMINA_CORS_ORIGINS`; only configure
 **Milestone 1: UI foundation and Home**
 - Confirm Flutter SDK, inspect repository, create `frontend/` only if absent.
 - Theme tokens, localization (ARB), reusable components and responsive shell.
-- Home matching chosen reference, with routing to minimal truthful destination states where functionality is not connected.
+- Home as described in section 4.A, with routing to minimal truthful destination states where functionality is not connected.
 - Widget tests, `flutter analyze`, `flutter test`, and a README documenting startup.
 - Do not modify backend/database; do not commit/push without instruction.
 
@@ -123,7 +121,7 @@ CORS is opt-in on the existing backend via `LAMINA_CORS_ORIGINS`; only configure
 ## 7. Definition of done for Milestone 1
 
 - Arabic launches by default; English toggles correctly.
-- Home appears visually close to approved screenshot; responsive without overflow at narrow and wide sizes.
+- Home follows section 4.A; responsive without overflow at narrow and wide sizes.
 - Color and typography theme tokens centralized.
 - Navigation works and labels aren't deceptive.
 - No missing placeholder photos disguised as real catalog photos; test data clearly identified in developer-only examples.
@@ -132,4 +130,4 @@ CORS is opt-in on the existing backend via `LAMINA_CORS_ORIGINS`; only configure
 
 ## 8. Approved reference materials
 
-`docs/design/lamina_home_reference.webp` is the highest-priority design reference. Other generated page concepts are inspiration only; respect the chosen home style, not decorative gradients, excessive leaf ornaments, fake images or questionable botanical captions.
+`docs/design/lamina_home_reference.webp` is the reference for every screen except Home. Other generated page concepts are inspiration only; respect the chosen home style, not decorative gradients, excessive leaf ornaments, fake images or questionable botanical captions.
