@@ -357,9 +357,16 @@ void main() {
     await tap(tester, find.text('استكشف'));
     final url = Uri.base.resolve('/photos/a.webp').toString();
     final photo = find.byType(PlantPhoto);
+    String loaded() {
+      final image = find.descendant(of: photo, matching: find.byType(Image));
+      return (tester.widget<Image>(image).image as NetworkImage).url;
+    }
+
     expect(tester.widget<PlantPhoto>(photo).url, url);
+    expect(loaded(), Uri.base.resolve('/photos/small/a.webp').toString());
     await tap(tester, find.byType(PlantCard));
     expect(tester.widget<PlantPhoto>(photo).url, url);
+    expect(loaded(), url);
     expect(find.text('Photographer'), findsOneWidget);
     // Test requests for images fail, so the placeholder must take over.
     expect(find.bySemanticsLabel('لا تتوفر صورة'), findsOneWidget);

@@ -37,7 +37,9 @@ approved. A deployment makes the hostname reachable immediately.
    the user's identity or the caller's origin header. It declines redirects,
    filters response headers and replaces unexpected upstream pages with
    generic errors. API responses and errors use private, no-store caching.
-   Browsers keep app files and check each one for a new version on every visit.
+   Browsers keep photos and fonts for a day. They keep the other app files too, but
+   check each one for a new version on every visit. A changed photo or font can
+   take a day to appear, so give a changed font a new file name.
 5. `POST /api/plants/identify` is the only route that accepts a body. It needs
    the pilot's own `Origin`, an optional `lang`, a JPEG or PNG content type and a
    `Content-Length` of at most 4 MB. The Worker forwards the photo without
@@ -46,6 +48,16 @@ approved. A deployment makes the hostname reachable immediately.
 6. FastAPI verifies the shared origin credential independently. It cannot
    determine tester identity from this credential. Treat disclosure as an
    immediate incident because its holder could bypass sign-in and Worker limits.
+
+## Keeping the server awake
+
+A free Render service [sleeps after 15 minutes without traffic](https://render.com/docs/free#spinning-down-on-idle)
+and takes about a minute to wake, longer than the app waits. A
+[cron trigger](https://developers.cloudflare.com/workers/configuration/cron-triggers/)
+in `wrangler.jsonc` calls `/health` every 10 minutes, without the origin token.
+This uses up to 744 of the 750 free hours that Render gives a workspace each
+month, so a second free service in the same workspace would stop both. Remove the
+trigger when the service moves to a paid plan.
 
 ## Local tests
 

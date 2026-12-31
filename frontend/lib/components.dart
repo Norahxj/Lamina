@@ -416,7 +416,7 @@ class PlantPhoto extends StatelessWidget {
         : ColoredBox(
             color: Palette.sage,
             child: Image.network(
-              url!,
+              large ? url! : url!.replaceFirst('/photos/', '/photos/small/'),
               fit: BoxFit.cover,
               semanticLabel: label,
               excludeFromSemantics: label == null,

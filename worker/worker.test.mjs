@@ -113,6 +113,31 @@ test("a browser downloads an app file again only after it changes", async () => 
   assert.equal(await changed.text(), "asset");
 });
 
+test("a browser keeps photos and fonts for a day, and other files are checked", async () => {
+  for (const path of ["/photos/a.webp", "/photos/small/a.webp", "/assets/assets/lands/sands.webp", "/assets/assets/fonts/a.ttf"]) {
+    assert.equal((await visit(path)).headers.get("Cache-Control"), "public, max-age=86400");
+    const same = await visit(path, { headers: { "If-None-Match": '"release"' } });
+    assert.equal(same.status, 304);
+    assert.equal(same.headers.get("Cache-Control"), "public, max-age=86400");
+  }
+  for (const path of ["/", "/main.dart.js", "/assets/AssetManifest.bin.json", "/icons/Icon-192.png"]) {
+    assert.equal((await visit(path)).headers.get("Cache-Control"), revalidate);
+  }
+});
+
+test("a missing photo is not kept", async () => {
+  env.ASSETS.fetch = async () => new Response(null, { status: 404, headers: { "Cache-Control": revalidate } });
+  assert.equal((await visit("/photos/none.webp")).headers.get("Cache-Control"), revalidate);
+});
+
+test("every ten minutes the server gets one health request without the origin token", async () => {
+  assert.deepEqual(config.triggers.crons, ["*/10 * * * *"]);
+  await worker.scheduled({}, env);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].url, origin + "/health");
+  assert.equal(new Headers(calls[0].headers).has("X-Lamina-Origin-Token"), false);
+});
+
 test("each account has its own limits and public key requests contain no secrets", async () => {
   const jwt = await sign({ email: "new.user@example.net", sub: "second" });
   assert.equal((await visit("/api/plants/?lang=en", { jwt })).status, 200);

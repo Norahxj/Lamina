@@ -5,6 +5,7 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": false },
+  "triggers": { "crons": ["*/10 * * * *"] },
   "assets": {
     "directory": "../frontend/build/web",
     "binding": "ASSETS",

@@ -7,6 +7,7 @@ const firebaseKeys = "https://www.googleapis.com/service_accounts/v1/jwk/securet
 const clockToleranceSeconds = 30;
 const hex32 = /^[0-9a-f]{64}$/;
 const photoTypes = ["image/jpeg", "image/png"];
+const lastingFile = /^\/(?:photos|assets\/assets)\/.+\.(?:webp|ttf)$/;
 const maxPhotoBytes = 4 * 1024 * 1024;
 const plant = /^\/plants\/[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}(?:\/traits)?$/i;
 
@@ -194,10 +195,14 @@ async function route(request, env) {
   // Flutter uses fragment navigation. No SPA fallback or forwarded browser headers.
   url.search = "";
   const cached = request.headers.get("If-None-Match");
-  return env.ASSETS.fetch(new Request(url, {
+  const response = await env.ASSETS.fetch(new Request(url, {
     method: request.method,
     headers: cached ? { "If-None-Match": cached } : {},
   }));
+  if (![200, 304].includes(response.status) || !lastingFile.test(url.pathname)) return response;
+  const lasting = new Response(response.body, response);
+  lasting.headers.set("Cache-Control", "public, max-age=86400");
+  return lasting;
 }
 
 export default {
@@ -219,5 +224,8 @@ export default {
     result.headers.set("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'");
     result.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
     return result;
+  },
+  async scheduled(controller, env) {
+    await fetch(new URL("/health", env.LAMINA_API_ORIGIN), { signal: AbortSignal.timeout(90000) });
   },
 };

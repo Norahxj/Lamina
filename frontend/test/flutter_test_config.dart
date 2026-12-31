@@ -7,7 +7,7 @@ const _fonts = {
     'ibmplexsansarabic-IBMPlexSansArabic-Regular.ttf',
     'ibmplexsansarabic-IBMPlexSansArabic-SemiBold.ttf',
   ],
-  'Inter': ['inter-Inter.ttf'],
+  'Inter': ['inter-Inter-Latin.ttf'],
   'Alexandria': ['alexandria-Alexandria-Bold.ttf'],
 };
 

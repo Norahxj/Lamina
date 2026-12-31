@@ -72,6 +72,7 @@ class PlanTests(unittest.TestCase):
         catalog = json.loads((plan.ROOT / "catalog/plants.json").read_text(encoding="utf-8"))
         files = {Path(plant["image"]["image_url"]).name for plant in catalog["plants"]}
         self.assertEqual(files, {p.name for p in photos.glob("*.webp")})
+        self.assertEqual(files, {p.name for p in photos.glob("small/*.webp")})
         self.assertLessEqual({file for _, file, _ in rows}, files)
         for _, _, credit in rows:
             self.assertRegex(credit, r"^Photo: © .+, CC BY(-SA)? 4\.0 \(https://.+ via iNaturalist")
