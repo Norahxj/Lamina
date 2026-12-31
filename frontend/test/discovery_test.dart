@@ -101,11 +101,13 @@ class Fixture {
                       'photographer': 'Photographer',
                       'license': 'CC BY 4.0',
                       'source_url': 'https://example.org/photo',
+                      'attribution': 'Resized and cropped',
                     }
                   else
                     {'image_url': photo, 'attribution': 'Photographer'},
               ],
               if (approved) ...{
+                'toxicity_information': 'Harms the eyes',
                 'reviewed_by': 'Reviewer',
                 'reviewed_on': '2026-12-01',
                 'sources': [
@@ -377,6 +379,12 @@ void main() {
     expect(find.text('Unsafe'), findsNothing);
     expect(find.text('تصوير: Photographer'), findsOneWidget);
     expect(find.text('الترخيص: CC BY 4.0'), findsOneWidget);
+    expect(find.text('غُيّر حجم الصورة وقُصّت أطرافها'), findsOneWidget);
+    expect(find.text('Resized and cropped'), findsNothing);
+    expect(
+      tester.getTopLeft(find.text('Harms the eyes')).dy,
+      lessThan(tester.getTopLeft(find.text('العناية')).dy),
+    );
     expect(
       tester.widgetList<Link>(find.byType(Link)).map((link) => '${link.uri}'),
       ['https://example.org/flora', 'https://example.org/photo'],
@@ -386,6 +394,7 @@ void main() {
       find.text('Scientific review: Reviewer, Dec 1, 2026'),
       findsOneWidget,
     );
+    expect(find.text('Resized and cropped'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

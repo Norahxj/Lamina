@@ -84,6 +84,7 @@
   "flowerColor": "لون الأزهار",
   "photographer": "تصوير: {name}",
   "license": "الترخيص: {license}",
+  "resizedAndCropped": "غُيّر حجم الصورة وقُصّت أطرافها",
   "originalPhoto": "صفحة الصورة الأصلية",
   "signIn": "تسجيل الدخول",
   "signInNote": "سجّل دخولك لتبحث عن النباتات وتتعرّف على صفاتها.",

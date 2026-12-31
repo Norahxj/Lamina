@@ -94,6 +94,7 @@
   "flowerColor": "Flower color",
   "photographer": "Photo: {name}",
   "license": "License: {license}",
+  "resizedAndCropped": "Resized and cropped",
   "originalPhoto": "Original photo page",
   "signIn": "Sign in",
   "signInNote": "Sign in to search for plants and learn their traits.",
