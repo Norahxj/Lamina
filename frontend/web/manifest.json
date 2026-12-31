@@ -4,7 +4,7 @@
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F8F9F4",
-    "theme_color": "#35765B",
+    "theme_color": "#F8F9F4",
     "description": "Discover nature around you",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,

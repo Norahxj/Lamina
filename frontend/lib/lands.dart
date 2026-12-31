@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/link.dart';
 import 'l10n/generated/strings.dart';
+import 'theme.dart';
 
 typedef Land = ({
   String habitat,
@@ -125,6 +127,11 @@ const lands = <Land>[
   ),
 ];
 
+Land landOf(String? habitat) => lands.firstWhere(
+  (land) => land.habitat == habitat,
+  orElse: () => lands.first,
+);
+
 ({String name, String about, String photo}) landText(
   Strings s,
   String habitat,
@@ -139,6 +146,29 @@ const lands = <Land>[
   ),
   _ => (name: s.coastsShort, about: s.coastsAbout, photo: s.coastsPhoto),
 };
+
+class LandCredit extends StatelessWidget {
+  const LandCredit(this.land, {super.key});
+  final Land land;
+
+  @override
+  Widget build(BuildContext context) => Link(
+    uri: Uri.parse(land.source),
+    target: LinkTarget.blank,
+    builder: (context, follow) => InkWell(
+      onTap: follow,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Space.xs),
+        child: Text(
+          '${landText(Strings.of(context), land.habitat).photo}\n\u2066${land.author}, ${land.license}\u2069',
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall!.copyWith(color: Palette.white, height: 1.5),
+        ),
+      ),
+    ),
+  );
+}
 
 class RidgeClipper extends CustomClipper<Path> {
   const RidgeClipper(this.land);

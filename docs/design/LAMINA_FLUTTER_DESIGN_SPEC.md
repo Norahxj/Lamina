@@ -6,7 +6,7 @@ Status: **Approved design direction**, not a statement that the screens are impl
 
 Lamina is a bilingual Arabic-first botanical exploration and educational app with a Saudi-local discovery focus. Flutter frontend is planned; an existing FastAPI + PostgreSQL backend is operational. Do not change `backend/`, `database/`, secrets, migrations, or Git history as part of the first UI task.
 
-**Visual reference:** `docs/design/lamina_home_reference.webp` (the first chosen home screen). It still guides color, type and cards on the other screens; Home now follows section 4.A. Reproduce its underlying visual language rather than decorative alternative concepts. This screenshot is a visual reference, **not** a source of verified plant photos or scientific facts.
+**Visual reference:** `docs/design/lamina_home_reference.webp` (the first chosen home screen). It still guides color and type; the pages now follow section 4.A. Reproduce its underlying visual language rather than decorative alternative concepts. This screenshot is a visual reference, **not** a source of verified plant photos or scientific facts.
 
 ## 2. Brand and typography
 
@@ -28,6 +28,7 @@ Lamina is a bilingual Arabic-first botanical exploration and educational app wit
 | deepText | `#24352E` | main readable text |
 | mutedText | `#62776A` | supportive text (verify contrast) |
 | surfaceWhite | `#FFFFFF` | cards and inputs |
+| photoShade | `#14160F` | dark shade behind text on photos |
 
 Use sunflower yellow sparingly with dark text, not white text; the large cards in the screenshot are **pastel yellow**, not saturated yellow. Avoid shadows and illustrations that overpower actual plant photos.
 
@@ -56,13 +57,20 @@ Home is a vertical walk through five full-screen lands, from east to west: sands
 5. A fixed strip at the bottom shows the terrain profile from the Gulf side to the Red Sea. A leaf marks the current land, and tapping a name goes to it. The strip runs right to left in both languages because it follows the map, not the text.
 6. With reduced motion, photos stay still and the strip jumps instead of scrolling.
 
+Every other page opens with a shorter view of one land, built by `LandPage`:
+
+- A photo fills the top of the page, with the title in large white Alexandria over a dark shade and the photo credit under it. The page then rises in front of the photo along that land's ridge line. The photo scrolls slower than the page, or stays with it when motion is reduced.
+- Explore shows the valleys, Traits the coasts, Learn the mountains, photo identification the plains and the account pages the sands. They reuse the five photos of Home, so no page adds a new download.
+- Plants and lands appear as `PhotoTile`: the photo fills the tile and the name sits on it.
+- On pages without the bottom bar, back and language stay at the top. After the photo scrolls away they sit on ivory next to the page title.
+
 ### B. Explore — balanced
 
-Search by plant name, optional type chips only when supported by the data, responsive plant-card grid, loading/empty/error states and tap-through to plant details. No fake result counts; use actual API count. On absent images use an elegant leaf placeholder rather than an unrelated plant picture.
+The search field sits in the photo. Search by plant name, optional type chips only when supported by the data, responsive plant-card grid, loading/empty/error states and tap-through to plant details. No fake result counts; use actual API count. On absent images use an elegant leaf placeholder rather than an unrelated plant picture.
 
 ### C. Trait Search — balanced
 
-Show user-friendly selections generated from `GET /plants/traits/options?lang=ar|en`. Currently supported option categories in live data include leaf color, flower color, leaf shape and plant type. The examples `habitat` and other trait options in concept artwork are **future ideas**, not guaranteed API fields. Allow unspecified values, reset all, and submit selection to the trait-search endpoint. Explain if no matches. Show results from the backend, not manually invented matches.
+Show user-friendly selections generated from `GET /plants/traits/options?lang=ar|en`. Leaf color, flower color, leaf shape and plant type are chips. The land (`habitat`) comes first as photos, and the chosen land becomes the photo of the page. Other trait options in concept artwork are **future ideas**, not guaranteed API fields. Allow unspecified values, reset all, and submit selection to the trait-search endpoint. Explain if no matches. Show results from the backend, not manually invented matches.
 
 ### D. Results — balanced
 
@@ -70,7 +78,7 @@ Show selected filters as removable chips; actual matching count; two-column imag
 
 ### E. Plant Details — airy/spacious
 
-Large photo area / verified placeholder; Arabic/English common name and italic Latin scientific name; plant family; concise description; collapsible sections for botanical traits, region distribution, habitat, care, and toxicity **only when data exists and is usable**. Label missing information respectfully. Do not assert Saudi native/endemic or regional occurrence on the basis of `TEST_DATA` sample records. Avoid fake image galleries if `images: []`.
+The plant's own photo, or the leaf placeholder, fills two thirds of the screen and is cut by the ridge of its land. Over it: the common name in large type, its other name, the italic Latin name and the family. Below: description, toxicity in a warm yellow panel, traits, photos of its lands that open each land's page, habitat, seasons, uses and care, **only when data exists and is usable**. Regional records, sources and the photo credit are collapsible at the end. Label missing information respectfully. Do not assert Saudi native/endemic or regional occurrence on the basis of `TEST_DATA` sample records. Avoid fake image galleries if `images: []`.
 
 ### F. Learn — educational design, planned
 
@@ -130,4 +138,4 @@ CORS is opt-in on the existing backend via `LAMINA_CORS_ORIGINS`; only configure
 
 ## 8. Approved reference materials
 
-`docs/design/lamina_home_reference.webp` is the reference for every screen except Home. Other generated page concepts are inspiration only; respect the chosen home style, not decorative gradients, excessive leaf ornaments, fake images or questionable botanical captions.
+`docs/design/lamina_home_reference.webp` is the first reference for color and type. Pages now follow section 4.A. Other generated page concepts are inspiration only; respect the chosen home style, not decorative gradients, excessive leaf ornaments, fake images or questionable botanical captions.

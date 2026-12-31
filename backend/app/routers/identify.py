@@ -7,6 +7,7 @@ from sqlalchemy import bindparam, text
 from app.catalog import PUBLISHED
 from app.database import engine, settings
 from app.identification import (
+    ARABIC_NAMES,
     IdentificationUnavailable,
     QuotaExceeded,
     identify_with_plantnet,
@@ -42,7 +43,7 @@ def identify_plant(
     if settings.plantnet_api_key is None:
         raise HTTPException(status_code=503, detail="Identification unavailable")
     try:
-        candidates = identify_with_plantnet(*photo, lang, settings.plantnet_api_key)
+        candidates = identify_with_plantnet(*photo, settings.plantnet_api_key)
     except QuotaExceeded:
         logger.warning("Pl@ntNet daily quota reached")
         raise HTTPException(status_code=429, detail="Identification limit reached") from None
@@ -53,12 +54,18 @@ def identify_plant(
     plants = _catalog_plants([c.scientific_name for c in candidates], lang)
     rows = []
     for candidate in candidates:
-        plant = plants.get(candidate.scientific_name.lower())
+        name = candidate.scientific_name.lower()
+        plant = plants.get(name)
+        arabic_name = ARABIC_NAMES.get(name) if lang == "ar" else None
         rows.append({
             "scientific_name": candidate.scientific_name,
-            "common_name": plant["common_name"] if plant else candidate.common_name,
+            "common_name": (
+                plant["common_name"] if plant else arabic_name or candidate.english_name
+            ),
+            "english_name": candidate.english_name or (plant and plant["english_name"]),
             "score": candidate.score,
             "plant_id": plant["id"] if plant else None,
+            "images": candidate.images,
         })
     return {"language": lang, "count": len(rows), "candidates": rows}
 
@@ -68,7 +75,8 @@ def _catalog_plants(names: list[str], lang: str) -> dict:
         return {}
     query = text(f"""
         SELECT p.id, p.scientific_name,
-            COALESCE(pt.common_name, p.common_name) AS common_name
+            COALESCE(pt.common_name, p.common_name) AS common_name,
+            p.common_name AS english_name
         FROM plants p
         LEFT JOIN plant_translations pt
             ON pt.plant_id = p.id AND pt.language_code = :lang

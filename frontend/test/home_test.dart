@@ -215,20 +215,14 @@ void main() {
     expect(find.text('العرعر').hitTestable(), findsOneWidget);
   });
 
-  testWidgets('the logo follows the language and the page', (tester) async {
-    Finder name(String file) =>
-        find.image(AssetImage('assets/logo/$file.webp'));
+  testWidgets('the logo follows the language', (tester) async {
     await tester.pumpWidget(Lamina(load: (_) async => []));
     await tester.pumpAndSettle();
-    expect(name('ar_light'), findsOneWidget);
+    expect(find.image(const AssetImage('assets/logo/ar.webp')), findsOneWidget);
 
     await tester.tap(find.byTooltip('English'));
     await tester.pumpAndSettle();
-    expect(name('en_light'), findsOneWidget);
-
-    await tester.tap(find.text('Learn'));
-    await tester.pumpAndSettle();
-    expect(name('en_dark'), findsOneWidget);
+    expect(find.image(const AssetImage('assets/logo/en.webp')), findsOneWidget);
     expect(find.bySemanticsLabel('Lamina'), findsOneWidget);
   });
 

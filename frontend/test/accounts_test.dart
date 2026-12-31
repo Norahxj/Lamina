@@ -203,6 +203,7 @@ void main() {
     final submit = button('تسجيل الدخول');
     Focus.of(tester.element(find.text('تسجيل الدخول').last)).requestFocus();
     await tester.pump();
+    await tester.ensureVisible(submit);
     await tester.tap(submit);
     await tester.pump();
     await tester.tap(submit);

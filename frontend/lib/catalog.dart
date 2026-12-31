@@ -7,7 +7,6 @@ enum ReviewStatus { demo, sourced, approved }
 typedef Json = Map<String, dynamic>;
 typedef PlantList = ({int count, List<Plant> plants});
 typedef TraitOption = ({String code, String label, Map<String, String> values});
-typedef Trait = ({String label, String value});
 typedef Season = ({String kind, String place, List<int> months});
 typedef Source = ({String fact, String title, Uri url});
 typedef Photo = ({
@@ -53,12 +52,13 @@ class Plant {
     this.scientificName,
     this.commonName, {
     required this.id,
+    this.englishName,
     this.imageUrl,
     this.status = ReviewStatus.demo,
     this.habitats = const [],
   });
   final String id, scientificName;
-  final String? commonName, imageUrl;
+  final String? commonName, englishName, imageUrl;
   final ReviewStatus status;
   final List<String> habitats;
 
@@ -72,6 +72,7 @@ class Plant {
       name,
       _text(row['common_name']),
       id: id,
+      englishName: _text(row['english_name']),
       imageUrl: _imageUrl(row['image_url']),
       status:
           ReviewStatus.values.asNameMap()[row['review_status']] ??
@@ -227,21 +228,22 @@ class Catalog {
     return PlantDetails.fromJson(data['plant'] as Json);
   }
 
-  Future<List<Trait>> traits(String language, String id) async {
+  Future<List<TraitOption>> traits(String language, String id) async {
     final data = await _get('${Uri.encodeComponent(id)}/traits', language);
-    final values = <String, List<String>>{};
+    final traits = <String, TraitOption>{};
     for (final row in data['traits'] as List) {
+      final code = row['trait_name'] as String;
       if ((_content(row['trait_label']), _content(row['value_label'])) case (
         final String label,
         final String value,
       )) {
-        values.putIfAbsent(label, () => []).add(value);
+        final trait = traits.putIfAbsent(
+          code,
+          () => (code: code, label: label, values: {}),
+        );
+        trait.values[row['value_code'] as String] = value;
       }
     }
-    final comma = language == 'ar' ? '، ' : ', ';
-    return [
-      for (final MapEntry(key: label, value: names) in values.entries)
-        (label: label, value: names.join(comma)),
-    ];
+    return [...traits.values];
   }
 }

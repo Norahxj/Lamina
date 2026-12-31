@@ -9,11 +9,12 @@ abstract final class Palette {
   static const ink = Color(0xff24352E);
   static const muted = Color(0xff53685C);
   static const white = Colors.white;
+  static const shade = Color(0xff14160F);
 }
 
 abstract final class Space {
   static const xs = 4.0, sm = 8.0, md = 12.0, lg = 16.0, xl = 24.0, xxl = 32.0;
-  static const radius = 18.0, maxWidth = 720.0, catalogWidth = 840.0;
+  static const radius = 18.0, maxWidth = 720.0, catalogWidth = 1120.0;
 }
 
 final _focusRing = WidgetStateProperty.resolveWith(
@@ -28,6 +29,12 @@ TextStyle landTitle(double size) => TextStyle(
   fontSize: size,
   height: 1.35,
   color: Palette.white,
+);
+
+final roundButton = IconButton.styleFrom(
+  backgroundColor: Palette.white,
+  foregroundColor: Palette.green,
+  elevation: 1,
 );
 
 ThemeData laminaTheme(bool arabic) {

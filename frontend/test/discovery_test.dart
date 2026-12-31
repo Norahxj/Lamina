@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
+import 'package:lamina/details.dart';
 import 'package:lamina/main.dart';
 import 'package:url_launcher/link.dart';
 
@@ -30,6 +31,7 @@ class Fixture {
         'id': 'abc',
         'scientific_name': 'Test A',
         'common_name': ar ? 'اختبار' : 'Test',
+        'english_name': 'Test',
         'image_url': photo,
         'habitats': ['sands'],
         'review_status': approved
@@ -180,7 +182,9 @@ void main() {
     expect(data.count, 1);
     expect(data.plants.single.id, 'abc');
     expect((await f.catalog.details('en', 'abc')).regions, ['Region A']);
-    expect((await f.catalog.traits('ar', 'abc')).single.value, 'قيمة');
+    expect((await f.catalog.traits('ar', 'abc')).single.values, {
+      'code': 'قيمة',
+    });
   });
 
   Future<void> start(WidgetTester tester, {double width = 360}) async {
@@ -227,6 +231,18 @@ void main() {
     expect(f.requests.last.queryParameters, {'lang': 'en'});
   });
 
+  testWidgets('cards add the English name to the Arabic one', (tester) async {
+    await start(tester);
+    await tap(tester, find.byType(PlantSearch));
+    final card = find.byType(PlantCard);
+    Finder onCard(String name) =>
+        find.descendant(of: card, matching: find.text(name));
+    expect(onCard('اختبار'), findsOneWidget);
+    expect(onCard('Test'), findsOneWidget);
+    await tap(tester, find.byTooltip('English'));
+    expect(onCard('Test'), findsOneWidget);
+  });
+
   testWidgets('optional filters, results, details, language, removal', (
     tester,
   ) async {
@@ -246,7 +262,7 @@ void main() {
     });
     expect(find.text('عدد النتائج: 1'), findsOneWidget);
     await tap(tester, find.byType(PlantCard));
-    expect(find.text('تفاصيل النبات'), findsOneWidget);
+    expect(find.byType(PlantPage), findsOneWidget);
     await tap(tester, find.byTooltip('English'));
     expect(find.text('Family: Family A'), findsOneWidget);
     expect(
@@ -296,10 +312,9 @@ void main() {
               : lessThan(positions[1].dx),
         );
         expect(positions[0].dy == positions[2].dy, width >= 768);
-        expect(
-          tester.getSize(find.byType(PlantPhoto).first).height,
-          lessThanOrEqualTo(162),
-        );
+        final card = tester.getSize(cards.first);
+        expect(card.height, greaterThan(card.width));
+        expect(card.height, lessThan(340));
         final wide = width >= 1000;
         final bar = find.byType(NavigationBar);
         final rail = find.byType(NavigationRail);
@@ -320,12 +335,11 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(cards, findsOneWidget);
-      expect(tester.getSize(find.byType(PlantPhoto)), const Size.square(88));
-      expect(tester.getSize(cards).height, lessThan(160));
+      expect(tester.getSize(cards).height, lessThan(340));
       await tap(tester, cards);
       expect(
         tester.getSize(find.byType(PlantPhoto)).height,
-        lessThanOrEqualTo(252),
+        greaterThan(780 / 2),
       );
       expect(find.text('Demo data awaiting scientific review'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -357,9 +371,16 @@ void main() {
     await tap(tester, find.text('استكشف'));
     final url = Uri.base.resolve('/photos/a.webp').toString();
     final photo = find.byType(PlantPhoto);
+    String loaded() {
+      final image = find.descendant(of: photo, matching: find.byType(Image));
+      return (tester.widget<Image>(image).image as NetworkImage).url;
+    }
+
     expect(tester.widget<PlantPhoto>(photo).url, url);
+    expect(loaded(), Uri.base.resolve('/photos/small/a.webp').toString());
     await tap(tester, find.byType(PlantCard));
     expect(tester.widget<PlantPhoto>(photo).url, url);
+    expect(loaded(), url);
     expect(find.text('Photographer'), findsOneWidget);
     // Test requests for images fail, so the placeholder must take over.
     expect(find.bySemanticsLabel('لا تتوفر صورة'), findsOneWidget);

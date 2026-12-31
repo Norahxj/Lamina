@@ -209,16 +209,28 @@ candidates. It does not store or log the photo.
 
 ```json
 {
-  "language": "en",
+  "language": "ar",
   "count": 1,
   "candidates": [{
     "scientific_name": "Ziziphus spina-christi",
-    "common_name": "Sidr",
+    "common_name": "السدر (النبق)",
+    "english_name": "Christ's thorn",
     "score": 0.42,
-    "plant_id": null
+    "plant_id": null,
+    "images": [{
+      "url": "https://bs.plantnet.org/image/m/abc",
+      "credit": "Contributor / Pl@ntNet, cc-by-sa"
+    }]
   }]
 }
 ```
+
+With `lang=ar`, `common_name` comes from the catalog, then from
+`app/arabic_names.json`, then falls back to the English name. That file groups
+Arabic names by the page they were copied from, and a name without a source does not
+belong in it. `english_name` comes from Pl@ntNet, or from the catalog when Pl@ntNet
+has none. `images` holds up to three Pl@ntNet photos that look most like the one
+sent. Show `credit` next to each, because their license requires it.
 
 `score` runs from 0 to 1 and comes from Pl@ntNet. `plant_id` is set when the
 scientific name matches a catalog entry exactly, ignoring case. Synonyms are not
