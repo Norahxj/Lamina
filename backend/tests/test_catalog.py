@@ -162,6 +162,14 @@ def test_list_images(client, path):
     }
 
 
+@pytest.mark.parametrize("path", ["/plants/", "/plants/search/by-traits"])
+def test_list_shows_both_names(client, path):
+    plants = client.get(path, params={"lang": "ar"}).json()["plants"]
+    assert {plant["common_name"]: plant["english_name"] for plant in plants} == {
+        "سدر": "Base", "Apple": "Apple",
+    }
+
+
 def test_no_related_rows(client):
     plant = client.get(f"/plants/{OTHER}").json()["plant"]
     assert plant["images"] == plant["distributions"] == plant["sources"] == plant["seasons"] == []

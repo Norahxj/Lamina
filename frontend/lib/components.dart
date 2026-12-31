@@ -243,6 +243,22 @@ class _SkeletonCard extends StatelessWidget {
   }
 }
 
+class LatinText extends StatelessWidget {
+  const LatinText(this.text, {super.key, this.style});
+  final String text;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) => Text(
+    text,
+    textDirection: TextDirection.ltr,
+    textAlign: Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left,
+    style: style ?? Theme.of(context).textTheme.bodyMedium,
+  );
+}
+
 class PlantCard extends StatelessWidget {
   const PlantCard(
     this.plant, {
@@ -263,6 +279,9 @@ class PlantCard extends StatelessWidget {
       children: [
         if (plant.commonName case final String common)
           Text(common, style: horizontal ? t.titleLarge : t.titleMedium),
+        if (plant.englishName case final String english
+            when english != plant.commonName)
+          LatinText(english),
         Text(
           plant.scientificName,
           textDirection: TextDirection.ltr,
