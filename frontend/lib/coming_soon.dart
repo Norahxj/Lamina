@@ -1,45 +1,37 @@
 import 'package:flutter/material.dart';
-import 'components.dart';
 import 'l10n/generated/strings.dart';
+import 'land_page.dart';
+import 'lands.dart';
 import 'theme.dart';
 
 class ComingSoon extends StatelessWidget {
-  const ComingSoon({
-    super.key,
-    required this.icon,
-    required this.title,
-    required this.note,
-    required this.explore,
-  });
-  final IconData icon;
-  final String title, note;
+  const ComingSoon({super.key, required this.bar, required this.explore});
+  final Widget bar;
   final VoidCallback explore;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    final t = Theme.of(context).textTheme;
-    return Panel(
-      color: Palette.sage,
-      padding: Space.xl,
-      child: Column(
+    return LandPage(
+      land: landOf('mountains'),
+      bar: bar,
+      share: 1,
+      grand: true,
+      title: s.learn,
+      note: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 40, color: Palette.green),
-          const SizedBox(height: Space.md),
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: t.headlineSmall,
-            ),
+          Text(s.pending, style: landTitle(19).copyWith(color: Palette.yellow)),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Text(s.learnNote),
           ),
-          Text(s.pending, style: t.titleMedium),
-          const SizedBox(height: Space.sm),
-          Text(note, textAlign: TextAlign.center, style: t.bodyLarge),
-          const SizedBox(height: Space.xl),
-          FilledButton(onPressed: explore, child: Text(s.catalog)),
         ],
+      ),
+      action: FilledButton(
+        style: FilledButton.styleFrom(minimumSize: const Size(48, 52)),
+        onPressed: explore,
+        child: Text(s.catalog),
       ),
     );
   }

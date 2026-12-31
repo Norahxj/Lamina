@@ -8,6 +8,8 @@ import 'package:image_picker/image_picker.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'l10n/generated/strings.dart';
+import 'land_page.dart';
+import 'lands.dart';
 import 'theme.dart';
 
 typedef Candidate = ({
@@ -136,168 +138,96 @@ class _IdentifyPageState extends State<IdentifyPage> {
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    final t = Theme.of(context).textTheme;
-    final gutter = MediaQuery.sizeOf(context).width >= 680
-        ? Space.xl
-        : Space.lg;
-    const tall = Size(48, 52);
+    final photo = this.photo;
+    final request = this.request;
+    final pickers = _PhotoButtons(
+      pick: picking ? null : pick,
+      again: photo != null,
+    );
     return Scaffold(
-      body: SafeArea(
-        child: Align(
-          alignment: Alignment.topCenter,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: Space.maxWidth),
-            child: Column(
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: gutter - Space.sm,
-                    vertical: Space.xs,
-                  ),
-                  child: Row(
-                    children: [
-                      const BackButton(),
-                      Expanded(
-                        child: Semantics(
-                          header: true,
-                          child: Text(
-                            s.identify,
-                            textAlign: TextAlign.center,
-                            style: t.titleLarge,
-                          ),
-                        ),
-                      ),
-                      IconButton(
-                        tooltip: s.localeName == 'ar' ? 'English' : 'العربية',
-                        icon: const Icon(Icons.translate),
-                        onPressed: widget.toggle,
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: EdgeInsets.fromLTRB(
-                      gutter,
-                      Space.md,
-                      gutter,
-                      Space.xxl,
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      spacing: Space.lg,
-                      children: [
-                        _PhotoFrame(photo),
-                        if (invalid)
-                          CatalogStatus(
-                            s.photoInvalid,
-                            icon: Icons.broken_image_outlined,
-                          ),
-                        if (photo != null && request == null)
-                          FilledButton.icon(
-                            style: FilledButton.styleFrom(minimumSize: tall),
-                            onPressed: picking ? null : identify,
-                            icon: const Icon(Icons.search),
-                            label: Text(s.identifyAction),
-                          ),
-                        if (request == null)
-                          Text(s.photoPrivacy, textAlign: TextAlign.center),
-                        CardRows(
-                          [
-                            FilledButton.tonalIcon(
-                              style: FilledButton.styleFrom(
-                                minimumSize: tall,
-                                backgroundColor: photo == null
-                                    ? Palette.green
-                                    : Palette.sage,
-                                foregroundColor: photo == null
-                                    ? Palette.white
-                                    : Palette.ink,
-                              ),
-                              onPressed: picking
-                                  ? null
-                                  : () => pick(ImageSource.camera),
-                              icon: const Icon(Icons.photo_camera_outlined),
-                              label: Text(
-                                photo == null ? s.takePhoto : s.retakePhoto,
-                              ),
-                            ),
-                            OutlinedButton.icon(
-                              style: OutlinedButton.styleFrom(
-                                minimumSize: tall,
-                              ),
-                              onPressed: picking
-                                  ? null
-                                  : () => pick(ImageSource.gallery),
-                              icon: const Icon(Icons.photo_library_outlined),
-                              label: Text(s.choosePhoto),
-                            ),
-                          ],
-                          columns:
-                              MediaQuery.textScalerOf(context).scale(16) > 22
-                              ? 1
-                              : 2,
-                          gap: Space.sm,
-                        ),
-                        if (request case final Future<List<Candidate>> pending)
-                          _Results(pending, open: widget.open, retry: identify)
-                        else
-                          const _Tips(),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+      body: LandPage(
+        land: landOf('plains'),
+        toggle: widget.toggle,
+        share: request == null ? 0.6 : 0.42,
+        maxWidth: Space.maxWidth,
+        photo: photo == null
+            ? null
+            : Image.memory(
+                photo,
+                fit: BoxFit.cover,
+                semanticLabel: s.yourPhoto,
+              ),
+        title: photo == null ? s.identify : null,
+        note: photo == null ? Text(s.photoPrompt) : null,
+        action: switch ((photo, request)) {
+          (null, _) => pickers,
+          (_, null) => FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(double.infinity, 56),
             ),
+            onPressed: picking ? null : identify,
+            icon: const Icon(Icons.search),
+            label: Text(s.identifyAction),
           ),
+          _ => null,
+        },
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: Space.xl,
+          children: [
+            if (invalid)
+              CatalogStatus(
+                s.photoInvalid,
+                icon: Icons.image_not_supported_outlined,
+              ),
+            if (photo != null) pickers,
+            if (request == null) ...[
+              Text(s.photoPrivacy),
+              const _Tips(),
+            ] else
+              _Results(request, open: widget.open, retry: identify),
+          ],
         ),
       ),
     );
   }
 }
 
-class _PhotoFrame extends StatelessWidget {
-  const _PhotoFrame(this.photo);
-  final Uint8List? photo;
+class _PhotoButtons extends StatelessWidget {
+  const _PhotoButtons({required this.pick, required this.again});
+  final ValueChanged<ImageSource>? pick;
+  final bool again;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(Space.radius),
-      child: ColoredBox(
-        color: Palette.sage,
-        child: photo == null
-            ? Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: Space.xl,
-                  vertical: Space.xxl * 2,
-                ),
-                child: Column(
-                  spacing: Space.md,
-                  children: [
-                    const Icon(
-                      Icons.local_florist_outlined,
-                      size: 56,
-                      color: Palette.green,
-                    ),
-                    Text(
-                      s.photoPrompt,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ],
-                ),
-              )
-            : SizedBox(
-                height: 320,
-                child: Image.memory(
-                  photo!,
-                  fit: BoxFit.contain,
-                  semanticLabel: s.yourPhoto,
-                ),
-              ),
-      ),
+    final pick = this.pick;
+    const size = Size(48, 56);
+    return CardRows(
+      [
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            minimumSize: size,
+            backgroundColor: again ? Palette.sage : Palette.green,
+            foregroundColor: again ? Palette.ink : Palette.white,
+          ),
+          onPressed: pick == null ? null : () => pick(ImageSource.camera),
+          icon: const Icon(Icons.photo_camera_outlined),
+          label: Text(again ? s.retakePhoto : s.takePhoto),
+        ),
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            minimumSize: size,
+            backgroundColor: again ? Palette.sage : Palette.white,
+            foregroundColor: Palette.ink,
+          ),
+          onPressed: pick == null ? null : () => pick(ImageSource.gallery),
+          icon: const Icon(Icons.photo_library_outlined),
+          label: Text(s.choosePhoto),
+        ),
+      ],
+      columns: MediaQuery.textScalerOf(context).scale(16) > 22 ? 1 : 2,
+      gap: Space.sm,
     );
   }
 }
@@ -308,26 +238,26 @@ class _Tips extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    return Panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: Space.md,
-        children: [
-          Text(s.photoTips, style: Theme.of(context).textTheme.titleMedium),
-          for (final (icon, tip) in [
-            (Icons.center_focus_strong_outlined, s.tipOnePlant),
-            (Icons.eco_outlined, s.tipParts),
-            (Icons.wb_sunny_outlined, s.tipLight),
-          ])
-            Row(
-              spacing: Space.md,
-              children: [
-                Icon(icon, color: Palette.green),
-                Expanded(child: Text(tip)),
-              ],
-            ),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: Space.md,
+      children: [
+        PageHeading(s.photoTips),
+        for (final (icon, tip) in [
+          (Icons.center_focus_strong_outlined, s.tipOnePlant),
+          (Icons.eco_outlined, s.tipParts),
+          (Icons.wb_sunny_outlined, s.tipLight),
+        ])
+          Row(
+            spacing: Space.md,
+            children: [
+              Icon(icon, color: Palette.green),
+              Expanded(
+                child: Text(tip, style: Theme.of(context).textTheme.bodyLarge),
+              ),
+            ],
+          ),
+      ],
     );
   }
 }
@@ -364,13 +294,7 @@ class _Results extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: Space.md,
           children: [
-            Semantics(
-              header: true,
-              child: Text(
-                s.candidates,
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-            ),
+            PageHeading(s.candidates),
             Text(s.candidatesNote),
             Text(s.poweredBy, style: Theme.of(context).textTheme.bodySmall),
             for (final candidate in candidates)
@@ -399,7 +323,7 @@ class _CandidateCard extends StatelessWidget {
         spacing: Space.sm,
         children: [
           if (candidate.commonName case final String name)
-            Text(name, style: t.titleMedium),
+            Text(name, style: t.titleLarge),
           Text(
             candidate.scientificName,
             textDirection: TextDirection.ltr,

@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
+import 'package:lamina/details.dart';
 import 'package:lamina/main.dart';
 import 'package:url_launcher/link.dart';
 
@@ -180,7 +181,9 @@ void main() {
     expect(data.count, 1);
     expect(data.plants.single.id, 'abc');
     expect((await f.catalog.details('en', 'abc')).regions, ['Region A']);
-    expect((await f.catalog.traits('ar', 'abc')).single.value, 'قيمة');
+    expect((await f.catalog.traits('ar', 'abc')).single.values, {
+      'code': 'قيمة',
+    });
   });
 
   Future<void> start(WidgetTester tester, {double width = 360}) async {
@@ -246,7 +249,7 @@ void main() {
     });
     expect(find.text('عدد النتائج: 1'), findsOneWidget);
     await tap(tester, find.byType(PlantCard));
-    expect(find.text('تفاصيل النبات'), findsOneWidget);
+    expect(find.byType(PlantPage), findsOneWidget);
     await tap(tester, find.byTooltip('English'));
     expect(find.text('Family: Family A'), findsOneWidget);
     expect(
@@ -296,10 +299,9 @@ void main() {
               : lessThan(positions[1].dx),
         );
         expect(positions[0].dy == positions[2].dy, width >= 768);
-        expect(
-          tester.getSize(find.byType(PlantPhoto).first).height,
-          lessThanOrEqualTo(162),
-        );
+        final card = tester.getSize(cards.first);
+        expect(card.height, greaterThan(card.width));
+        expect(card.height, lessThan(340));
         final wide = width >= 1000;
         final bar = find.byType(NavigationBar);
         final rail = find.byType(NavigationRail);
@@ -320,12 +322,11 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
       expect(cards, findsOneWidget);
-      expect(tester.getSize(find.byType(PlantPhoto)), const Size.square(88));
-      expect(tester.getSize(cards).height, lessThan(160));
+      expect(tester.getSize(cards).height, lessThan(340));
       await tap(tester, cards);
       expect(
         tester.getSize(find.byType(PlantPhoto)).height,
-        lessThanOrEqualTo(252),
+        greaterThan(780 / 2),
       );
       expect(find.text('Demo data awaiting scientific review'), findsOneWidget);
       expect(tester.takeException(), isNull);

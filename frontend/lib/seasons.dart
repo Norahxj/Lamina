@@ -22,7 +22,7 @@ String _monthNames(Strings s, List<int> months) {
       first == last ? name(first) : s.monthRange(name(first), name(last)),
     );
   }
-  return ranges.join(s.localeName == 'ar' ? '، ' : ', ');
+  return ranges.join(s.comma);
 }
 
 class Seasons extends StatelessWidget {
@@ -72,7 +72,7 @@ class _Months extends StatelessWidget {
   );
 
   Widget _cell(int month) {
-    var background = Palette.ivory;
+    var background = Palette.sage;
     var number = Palette.muted;
     if (season.months.contains(month)) {
       final planting = season.kind == 'planting';
@@ -80,11 +80,11 @@ class _Months extends StatelessWidget {
       number = planting ? Palette.white : Palette.ink;
     }
     return Container(
-      height: 32,
+      height: 44,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(6),
+        borderRadius: BorderRadius.circular(Space.sm),
       ),
       child: FittedBox(
         child: Text(

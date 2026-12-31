@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/link.dart';
 import 'catalog.dart';
 import 'components.dart';
 import 'l10n/generated/strings.dart';
@@ -362,20 +361,7 @@ class _LandDetails extends StatelessWidget {
             ),
           ),
           Text(text.about, style: white.copyWith(fontSize: 16)),
-          Link(
-            uri: Uri.parse(land.source),
-            target: LinkTarget.blank,
-            builder: (context, follow) => InkWell(
-              onTap: follow,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: Space.xs),
-                child: Text(
-                  '${text.photo}\n\u2066${land.author}, ${land.license}\u2069',
-                  style: white.copyWith(fontSize: 12),
-                ),
-              ),
-            ),
-          ),
+          LandCredit(land),
         ],
       );
       if (wide) {
