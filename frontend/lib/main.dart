@@ -120,6 +120,7 @@ class _LaminaState extends State<Lamina> {
   Widget app(Widget page, {bool signedIn = false}) => MaterialApp(
     key: ValueKey(signedIn),
     title: 'Lamina',
+    color: Palette.ivory,
     debugShowCheckedModeBanner: false,
     theme: laminaTheme(arabic),
     locale: Locale(arabic ? 'ar' : 'en'),

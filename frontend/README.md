@@ -93,4 +93,4 @@ An `image_url` can be an absolute HTTPS URL or a path such as `/photos/name.webp
 
 Run `flutter analyze` and `flutter test` from this directory before the validated build. Flutter generates localizations from the ARB files. Run `flutter gen-l10n` after editing them if necessary.
 
-[IBM Plex Sans Arabic](https://github.com/google/fonts/tree/main/ofl/ibmplexsansarabic) and [Inter](https://github.com/google/fonts/tree/main/ofl/inter) are bundled with their SIL Open Font Licenses in `assets/fonts/`.
+[IBM Plex Sans Arabic](https://github.com/google/fonts/tree/main/ofl/ibmplexsansarabic) and [Inter](https://github.com/google/fonts/tree/main/ofl/inter) are bundled with their SIL Open Font Licenses in `assets/fonts/`. The Inter file is a subset with Latin letters and the weights 400 to 700, because every font loads before the first screen.

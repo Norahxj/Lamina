@@ -41,7 +41,7 @@ flutter:
           weight: 600
     - family: Inter
       fonts:
-        - asset: assets/fonts/inter-Inter.ttf
+        - asset: assets/fonts/inter-Inter-Latin.ttf
     - family: Alexandria
       fonts:
         - asset: assets/fonts/alexandria-Alexandria-Bold.ttf

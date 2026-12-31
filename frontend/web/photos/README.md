@@ -53,3 +53,7 @@ resized or cropped from the originals, and the app crops them for display.
 CC BY-SA is share-alike: an edited copy of the Sidr photo must keep the same
 license. When adding a photo, add its row here and its credit in
 `database/catalog/plants.json`.
+
+`small/` holds a copy of each photo under the same name, for cards and for Home.
+The shorter side is 540 px, saved as WebP at quality 60. The plant page shows the
+full photo. A new or changed photo needs its small copy too.
