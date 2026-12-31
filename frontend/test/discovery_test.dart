@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
 import 'package:lamina/details.dart';
+import 'package:lamina/land_page.dart';
 import 'package:lamina/main.dart';
 import 'package:url_launcher/link.dart';
 
@@ -229,6 +230,17 @@ void main() {
     await tap(tester, find.text('Try again'));
     expect(find.text('Results: 1'), findsOneWidget);
     expect(f.requests.last.queryParameters, {'lang': 'en'});
+  });
+
+  testWidgets('a short page starts at the top of a wide screen', (
+    tester,
+  ) async {
+    f.offline = true;
+    await start(tester, width: 1440);
+    for (final icon in [Icons.search, Icons.tune]) {
+      await tap(tester, find.byIcon(icon).last);
+      expect(tester.getTopLeft(find.byType(LandPage)), Offset.zero);
+    }
   });
 
   testWidgets('cards add the English name to the Arabic one', (tester) async {

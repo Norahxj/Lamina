@@ -224,6 +224,7 @@ class _LaminaState extends State<Lamina> {
         },
         child: Scaffold(
           body: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (wide) ...[
                 FocusTraversalGroup(
