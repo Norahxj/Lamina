@@ -169,7 +169,7 @@ def load_plants(catalog):
 def test_sourced_plants_are_published_without_a_reviewer(sourced_client):
     plants = sourced_client.get("/plants/").json()["plants"]
 
-    assert len(plants) == 19
+    assert len(plants) == 43
     assert {plant["review_status"] for plant in plants} == {"sourced"}
     assert {plant["reviewed_by"] for plant in plants} == {None}
 
@@ -216,7 +216,7 @@ def test_seasons_keep_their_place_and_months(sourced_client):
 
 
 def test_sourced_plants_replace_the_demo_values(sourced_client):
-    found = sourced_client.get("/plants/", params={"search": "السدر"}).json()["plants"]
+    found = sourced_client.get("/plants/", params={"search": "Ziziphus spina-christi"}).json()["plants"]
     traits = sourced_client.get(f"/plants/{found[0]['id']}/traits").json()["traits"]
 
     assert "leaf_color" not in {row["trait_name"] for row in traits}
@@ -230,7 +230,7 @@ def test_loading_again_keeps_an_approved_plant(sourced_client):
             "WHERE scientific_name = 'Lavandula dentata'"
         )
 
-    assert len(load_plants(sourced_catalog())) == 18
+    assert len(load_plants(sourced_catalog())) == 42
 
     lavender = sourced_client.get("/plants/", params={"search": "Lavandula"}).json()["plants"][0]
     assert (lavender["review_status"], lavender["family"]) == ("approved", "Corrected")

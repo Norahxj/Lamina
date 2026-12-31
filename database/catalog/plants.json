@@ -1,7 +1,15 @@
 {
   "source_titles": {
     "http://www.efloras.org/florataxon.aspx?flora_id=2&taxon_id=200006873": "Flora of China: Haloxylon persicum",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=200009171": "Flora of Pakistan: Capparis spinosa",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220008027": "Flora of Pakistan: Maerua crassifolia",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220009336": "Flora of Pakistan: Ochradenus baccatus",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=242422451": "Flora of Pakistan: Ficus palmata",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250063266": "Flora of Pakistan: Capparis decidua",
+    "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250075386": "Flora of Pakistan: Ziziphus nummularia",
+    "https://apps.worldagroforestry.org/treedb/AFTPDFS/Prosopis_cineraria.PDF": "World Agroforestry tree database: Prosopis cineraria",
     "https://apps.worldagroforestry.org/treedb2/speciesprofile.php?Spid=18002": "World Agroforestry tree database: Ziziphus spina-christi",
+    "https://apps.worldagroforestry.org/usefultrees/pdflib/Acacia_gerrardii_UGA.pdf": "World Agroforestry: Acacia gerrardii",
     "https://conifers.org/cu/Juniperus_procera.php": "The Gymnosperm Database: Juniperus procera",
     "https://faculty.ksu.edu.sa/sites/default/files/345.pdf": "King Saud University: Flora of Saudi Arabia course",
     "https://ffa.myspecies.info/taxonomy/term/147/descriptions": "Farasan Archipelago Flora: Vachellia tortilis",
@@ -9,12 +17,15 @@
     "https://ffa.myspecies.info/taxonomy/term/264/descriptions": "Farasan Archipelago Flora: Salvadora persica",
     "https://ffa.myspecies.info/taxonomy/term/323/descriptions": "Farasan Archipelago Flora: Avicennia marina",
     "https://floraofksa.myspecies.info/taxonomy/term/1080/descriptions": "Flora of KSA: Lycium shawii",
+    "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions": "Flora of KSA: Adenium obesum",
     "https://floraofksa.myspecies.info/taxonomy/term/1116": "Flora of KSA: Rhazya stricta",
     "https://floraofksa.myspecies.info/taxonomy/term/1145/descriptions": "Flora of KSA: Citrullus colocynthis",
     "https://floraofksa.myspecies.info/taxonomy/term/1262/descriptions": "Flora of KSA: Lavandula dentata",
     "https://floraofksa.myspecies.info/taxonomy/term/1412": "Flora of KSA: Calotropis procera",
     "https://floraofksa.myspecies.info/taxonomy/term/1752": "Flora of KSA: Calligonum comosum",
+    "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions": "Flora of KSA: Senna italica",
     "https://floraofksa.myspecies.info/taxonomy/term/406/descriptions": "Flora of KSA: Hyphaene thebaica",
+    "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions": "Flora of KSA: Anastatica hierochuntica",
     "https://hyphaene.org/index.php/species-and-synonyms/hyphaene-thebaica": "hyphaene.org: Hyphaene thebaica",
     "https://jksus.org/biological-and-phytochemicals-review-of-omani-medicinal-plant-dodonaea-viscosa/": "Biological and phytochemicals review of Omani medicinal plant Dodonaea viscosa",
     "https://medicinalplants.doh.gov.ae/Encyclopedia-of-medicine-plant-of-UAE/Avicennia-marina": "Department of Health Abu Dhabi, medicinal plants: Avicennia marina",
@@ -26,11 +37,18 @@
     "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Moringa-Peregrina": "Department of Health Abu Dhabi, medicinal plants: Moringa peregrina",
     "https://medicinalplants.doh.gov.ae/Public-education-plants-leaflets/Rhazya-stricta": "Department of Health Abu Dhabi, medicinal plants: Rhazya stricta",
     "https://medicinalplants.doh.gov.ae/Toxic-plants-in-UAE/Calotropis-procera-L": "Department of Health Abu Dhabi, toxic plants: Calotropis procera",
+    "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica": "Department of Health Abu Dhabi, medicinal plants: Leptadenia pyrotechnica",
     "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx": "Ministry of Environment, Water and Agriculture (Saudi Arabia): plants",
+    "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx": "National Center for Vegetation Cover (Saudi Arabia): Carissa spinarum",
     "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Hyphaene-thebaica.aspx": "National Center for Vegetation Cover (Saudi Arabia): Hyphaene thebaica",
     "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Salvadora-Persica-L.aspx": "National Center for Vegetation Cover (Saudi Arabia): Salvadora persica",
+    "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx": "National Center for Vegetation Cover (Saudi Arabia): Tamarix aphylla",
     "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Ziziphus-spina-christi.aspx": "National Center for Vegetation Cover (Saudi Arabia): Ziziphus spina-christi",
     "https://peerj.com/articles/17236": "Seed germination and seedling growth of Juniperus procera (2024)",
+    "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/": "Plant Diversity of Saudi Arabia: Arabic plant names",
+    "https://plantdiversityofsaudiarabia.info/asir/": "Plant Diversity of Saudi Arabia: Asir",
+    "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/": "Plant Diversity of Saudi Arabia: Deserts",
+    "https://plantdiversityofsaudiarabia.info/poisonous-plants/": "Plant Diversity of Saudi Arabia: Poisonous plants",
     "https://plantdiversityofsaudiarabia.info/vegetation/": "Plant Diversity of Saudi Arabia: Vegetation",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/": "Plant Species as Potential Forage for Honey Bees in Al-Baha (2023)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/": "Plant diversity of Rawdhat Khuraym, Saudi Arabia (2026)",
@@ -39,6 +57,7 @@
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5693532": "Medicinal plants used by women in Mecca (2017)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC5958191": "Moringa peregrina: a review (2018)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC6582903": "Ethnobotanical Study of Indigenous Medicinal Plants of Jazan Region (2019)",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857": "Rumex nervosus leaves meal in broiler chickens",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8176062": "Natural plant species inventory: Southwest Al-Baha region (2021)",
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8619226": "A Review of Rhazya stricta Decne (2021)",
     "https://powo.science.kew.org/taxon/1004515-2": "Plants of the World Online (Kew): Calotropis procera",
@@ -50,36 +69,374 @@
     "https://powo.science.kew.org/taxon/77132778-1": "Plants of the World Online (Kew): Vachellia tortilis",
     "https://powo.science.kew.org/taxon/779348-1/general-information": "Plants of the World Online (Kew): Salvadora persica",
     "https://powo.science.kew.org/taxon/861130-1": "Plants of the World Online (Kew): Avicennia marina",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146394-1": "Plants of the World Online (Kew): Capparis decidua",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146789-1": "Plants of the World Online (Kew): Capparis spinosa",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1": "Plants of the World Online (Kew): Maerua crassifolia",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1/general-information": "Plants of the World Online (Kew): Maerua crassifolia",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:165853-1/general-information": "Plants of the World Online (Kew): Haloxylon salicornicum",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:20010326-1": "Plants of the World Online (Kew): Ziziphus nummularia",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:240619-1/general-information": "Plants of the World Online (Kew): Pulicaria undulata",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:2547-1": "Plants of the World Online (Kew): Rhazya stricta",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:285377-1": "Plants of the World Online (Kew): Horwoodia dicksoniae",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291161-1": "Plants of the World Online (Kew): Zilla spinosa",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:413428-1": "Plants of the World Online (Kew): Panicum turgidum",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information": "Plants of the World Online (Kew): Delonix elata",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:515801-1": "Plants of the World Online (Kew): Prosopis cineraria",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:518341-1": "Plants of the World Online (Kew): Senna italica",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:531576-1": "Plants of the World Online (Kew): Asphodelus tenuifolius",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:584740-1": "Plants of the World Online (Kew): Moringa peregrina",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information": "Plants of the World Online (Kew): Rosa abyssinica",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:661974-1": "Plants of the World Online (Kew): Cistanche tubulosa",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:686655-1": "Plants of the World Online (Kew): Limonium axillare",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:697339-1": "Plants of the World Online (Kew): Rumex nervosus",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719427-1": "Plants of the World Online (Kew): Ziziphus spina-christi",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information": "Plants of the World Online (Kew): Adenium obesum",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77089274-1": "Plants of the World Online (Kew): Vachellia gerrardi",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77132778-1/general-information": "Plants of the World Online (Kew): Vachellia tortilis",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information": "Plants of the World Online (Kew): Carissa spinarum",
     "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:816629-1/general-information": "Plants of the World Online (Kew): Lycium shawii",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853358-1": "Plants of the World Online (Kew): Ficus palmata",
+    "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:98980-1": "Plants of the World Online (Kew): Leptadenia pyrotechnica",
     "https://pubs.sciepub.com/env/6/2/3/index.html": "Haloxylon persicum community at Al-Qassim region (2018)",
     "https://pza.sanbi.org/node/9642": "PlantZAfrica (SANBI): Vachellia tortilis",
+    "https://saudipedia.com/en/onionweed": "Saudipedia: Onionweed",
     "https://saudipedia.com/en/rhanterium-epapposum": "Saudipedia: Rhanterium Epapposum",
+    "https://saudipedia.com/en/ruby-dock": "Saudipedia: Ruby Dock",
     "https://scialert.net/fulltext/?doi=jpt.2008.134.140": "Evaluation of Toxicity of Rhanterium epapposum in Wistar Rats (2008)",
     "https://scielo.br/j/pvb/a/48WXFqcmxGYxGqmGcD5GZ4h/?lang=en": "Spontaneous poisoning by Dodonaea viscosa in cattle in Southern Brazil (2021)",
     "https://static1.kew.org/data/grasses-db/www/imp07294": "GrassBase (Kew): Panicum turgidum",
     "https://temperate.theferns.info/plant/Calligonum+comosum": "Temperate Plants Database: Calligonum comosum",
     "https://vicflora.rbg.vic.gov.au/flora/taxon/bfc99861-013e-4b68-962c-39a3e969c506": "VicFlora: Citrullus colocynthis",
+    "https://www.arabnews.com/node/2605226/saudi-arabia": "Arab News: How Saudi Arabia's native wildflowers play a vital role in sustainability",
     "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender": "ASPCA Poison Control: Lavender",
+    "https://www.birdsofsaudiarabia.com/2013/02/desert-hyacinth-cistanche-tubulosa-ash.html": "Birds of Saudi Arabia: Desert Hyacinth",
+    "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html": "Birds of Saudi Arabia: Horwoodia dicksoniae, Dibdibah Plains",
     "https://www.ead.gov.ae/Discover-Our-Biodiversity/Plants/White-Saxaul": "Environment Agency Abu Dhabi: White Saxaul",
+    "https://www.enature.qa/specie/barwaq/": "Qatar e-Nature: Asphodelus tenuifolius",
+    "https://www.enature.qa/specie/burning-bush/": "Qatar e-Nature: Leptadenia pyrotechnica",
+    "https://www.enature.qa/specie/desert-hyacinth/": "Qatar e-Nature: Cistanche tubulosa",
+    "https://www.enature.qa/specie/kenar/": "Qatar e-Nature: Ziziphus nummularia",
+    "https://www.enature.qa/specie/mountain-tea/": "Qatar e-Nature: Pulicaria undulata",
     "https://www.enature.qa/specie/rimth/": "Qatar e-Nature: Haloxylon salicornicum",
+    "https://www.enature.qa/specie/sea-lavender/": "Qatar e-Nature: Limonium axillare",
+    "https://www.enature.qa/specie/senna/": "Qatar e-Nature: Senna italica",
     "https://www.enature.qa/specie/thamam/": "Qatar e-Nature: Panicum turgidum",
     "https://www.floraofqatar.com/acacia_tortilis.htm": "Flora of Qatar: Vachellia tortilis",
     "https://www.floraofqatar.com/haloxylon_salicornicum.htm": "Flora of Qatar: Haloxylon salicornicum",
     "https://www.floraofqatar.com/rhanterium_epapposum.htm": "Flora of Qatar: Rhanterium epapposum",
     "https://www.fondazioneslowfood.com/en/ark-of-taste-slow-food/otum-wild-olives/": "Slow Food Ark of Taste: Otum Wild Olives",
+    "https://www.ksanature.com/plants/capparis_spinosa/": "Saudi Nature (ksanature.com): Capparis spinosa",
+    "https://www.ksanature.com/plants/horwoodia_dicksoniae/": "Saudi Nature (ksanature.com): Horwoodia dicksoniae",
+    "https://www.ksanature.com/plants/ochradenus_baccatus/": "Saudi Nature (ksanature.com): Ochradenus baccatus",
+    "https://www.ksanature.com/plants/senna_italica/": "Saudi Nature (ksanature.com): Senna italica",
+    "https://www.ksanature.com/plants/zilla_spinosa/": "Saudi Nature (ksanature.com): Zilla spinosa",
     "https://www.mdpi.com/2071-1050/18/21/11238": "Towards Sustainable Rangeland Management in Saudi Arabia",
+    "https://www.medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Cistanche-tubulosa": "Department of Health Abu Dhabi, medicinal plants: Cistanche tubulosa",
+    "https://www.mewa.gov.sa/shareddata/SeedsSeedlingsCenter/CatalogsReferencesResearch/Sidr.pdf": "Seed and Seedling Center (Saudi Arabia): guide to Sidr genetic resources",
+    "https://www.nbat.site/en/khuzama/": "nbat.site: Khuzama (Horwoodia dicksoniae)",
     "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2683444/": "Ocular toxicity by latex of Calotropis procera (Sodom apple) (2009)",
     "https://www.nzpcn.org.nz/flora/species/olea-europaea-subsp-cuspidata/": "New Zealand Plant Conservation Network: Olea europaea subsp. cuspidata",
+    "https://www.rcrc.gov.sa/static/app/uploads/2023/05/006792.pdf": "Royal Commission for Riyadh City: Riyadh Plant Guide",
+    "https://www.uaeflora.ae/plant/118": "UAE Flora: Limonium axillare",
+    "https://www.uaeflora.ae/plant/125": "UAE Flora: Ochradenus baccatus",
+    "https://www.uaeflora.ae/plant/127": "UAE Flora: Ziziphus nummularia",
+    "https://www.uaeflora.ae/plant/17": "UAE Flora: Prosopis cineraria",
+    "https://www.uaeflora.ae/plant/19": "UAE Flora: Rumex vesicarius",
+    "https://www.uaeflora.ae/plant/375": "UAE Flora: Anastatica hierochuntica",
+    "https://www.uaeflora.ae/plant/397": "UAE Flora: Cistanche tubulosa",
     "https://www.uaeflora.ae/plant/442": "UAE Flora: Haloxylon persicum",
+    "https://www.uaeflora.ae/plant/484": "UAE Flora: Zilla spinosa",
+    "https://www.uaeflora.ae/plant/65": "UAE Flora: Pulicaria undulata",
+    "https://www.uaeflora.ae/plant/664": "UAE Flora: Tamarix aphylla",
+    "https://www.uaeflora.ae/plant/688": "UAE Flora: Senna italica",
+    "https://www.uaeflora.ae/plant/73": "UAE Flora: Capparis spinosa",
     "https://www.wildflowers.co.il/english/plant.asp?ID=619": "Wild Flowers of Israel: Moringa peregrina"
   },
   "plants": [
+    {
+      "scientific_name": "Adenium obesum",
+      "family": "Apocynaceae",
+      "common_name": {
+        "ar": "العدن (العدنة)",
+        "en": "Adan (Desert Rose)"
+      },
+      "description": {
+        "ar": "شجيرة عصارية يصل ارتفاعها إلى نحو 2.5 متر، ساقها منتفخة، وأوراقها بيضاوية خضراء، وأزهارها وردية إلى حمراء.",
+        "en": "A succulent shrub up to about 2.5 m tall with a swollen stem, oval green leaves and pink to red flowers."
+      },
+      "native_habitat": {
+        "ar": "جبال جنوب غرب المملكة، ومنها تلال عسير وجبل فيفاء والعارضة في جازان.",
+        "en": "The mountains of the southwest, including the Asir hills, and Jabal Fayfa and Al Aridha in Jazan."
+      },
+      "toxicity_information": {
+        "ar": "شديد السمّية، وفيه مواد تؤثر في القلب. لا تأكل أي جزء منه.",
+        "en": "Very poisonous: it contains substances that affect the heart. Do not eat any part of it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "place": {
+            "ar": "الرياض",
+            "en": "Riyadh"
+          },
+          "source": "https://www.rcrc.gov.sa/static/app/uploads/2023/05/006792.pdf"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "pink",
+          "red"
+        ],
+        "habitat": [
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/adenium-obesum.webp",
+        "image_type": "flower",
+        "photographer": "Adrien Jailloux",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/102776342",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information",
+          "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information",
+          "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions"
+        ],
+        "leaf_shape": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information",
+          "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions"
+        ],
+        "leaf_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information"
+        ],
+        "flower_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information",
+          "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/asir/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/asir/",
+          "https://floraofksa.myspecies.info/taxonomy/term/1106/descriptions"
+        ],
+        "toxicity_information": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:76369-1/general-information",
+          "https://www.rcrc.gov.sa/static/app/uploads/2023/05/006792.pdf",
+          "https://plantdiversityofsaudiarabia.info/poisonous-plants/"
+        ],
+        "seasons": [
+          "https://www.rcrc.gov.sa/static/app/uploads/2023/05/006792.pdf"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Anastatica hierochuntica",
+      "family": "Brassicaceae",
+      "common_name": {
+        "ar": "كف مريم",
+        "en": "Kaff Maryam (Rose of Jericho)"
+      },
+      "description": {
+        "ar": "عشبة حولية قصيرة لا يتجاوز ارتفاعها 10 سنتيمترات، أوراقها ملعقية كاملة الحافة أو مفصّصة قليلًا، وأزهارها بيضاء صغيرة. تلتف أغصانها إلى الداخل عند الجفاف.",
+        "en": "A dwarf annual herb no more than 10 cm tall with spoon-shaped leaves, entire or slightly lobed, and small white flowers. Its branches curl inwards when dry."
+      },
+      "native_habitat": {
+        "ar": "الصحارى الحصوية.",
+        "en": "Gravel deserts."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            3,
+            4
+          ],
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "source": "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "oval",
+          "lobed"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/anastatica-hierochuntica.webp",
+        "image_type": "habit",
+        "photographer": "Robert Hoehndorf",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/326217886",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "family": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "flower_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions",
+          "https://www.uaeflora.ae/plant/375"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "native_habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://floraofksa.myspecies.info/taxonomy/term/737/descriptions"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Asphodelus tenuifolius",
+      "family": "Asphodelaceae",
+      "common_name": {
+        "ar": "البروق",
+        "en": "Barwaq (Onionweed)"
+      },
+      "description": {
+        "ar": "عشبة حولية قائمة يصل ارتفاعها إلى نحو 30 سنتيمترًا، أوراقها ضيقة ملساء تخرج من القاعدة، وأزهارها بيضاء مخططة بالبنفسجي.",
+        "en": "An upright annual herb up to about 30 cm tall with smooth, narrow leaves from the base and white flowers striped with purple."
+      },
+      "native_habitat": {
+        "ar": "الروضات والأودية والترب الطينية والمالحة وبعض المناطق الجبلية، ومنها روضة خريم.",
+        "en": "Meadows, valleys, clay and saline soils and some mountain areas, including Rawdhat Khuraym."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "plains",
+          "valleys",
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/asphodelus-tenuifolius.webp",
+        "image_type": "flower",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/338909413",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.enature.qa/specie/barwaq/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:531576-1"
+        ],
+        "description": [
+          "https://saudipedia.com/en/onionweed",
+          "https://www.enature.qa/specie/barwaq/"
+        ],
+        "plant_type": [
+          "https://saudipedia.com/en/onionweed",
+          "https://www.enature.qa/specie/barwaq/"
+        ],
+        "leaf_shape": [
+          "https://saudipedia.com/en/onionweed"
+        ],
+        "flower_color": [
+          "https://saudipedia.com/en/onionweed"
+        ],
+        "habitat": [
+          "https://saudipedia.com/en/onionweed",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "native_habitat": [
+          "https://saudipedia.com/en/onionweed",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ]
+      }
+    },
     {
       "scientific_name": "Avicennia marina",
       "family": "Acanthaceae",
@@ -403,6 +760,440 @@
       }
     },
     {
+      "scientific_name": "Capparis decidua",
+      "family": "Capparaceae",
+      "common_name": {
+        "ar": "التنضب",
+        "en": "Tundub"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة صغيرة يصل ارتفاعها إلى 5 أمتار، أغصانها خضراء شائكة، وأوراقها ضيقة تسقط مبكرًا، وأزهارها حمراء غالبًا.",
+        "en": "A shrub or small tree up to 5 m tall with green, spiny branches. The narrow leaves fall early, and the flowers are usually red."
+      },
+      "native_habitat": {
+        "ar": "ساحل البحر الأحمر وسهول تهامة وجزر فرسان وأجزاء من نجد.",
+        "en": "The Red Sea coast, the Tihama plains, the Farasan Islands and parts of Najd."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            10,
+            11
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "flower_color": [
+          "red"
+        ],
+        "habitat": [
+          "coasts",
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/capparis-decidua.webp",
+        "image_type": "flower",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/263447829",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146394-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146394-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250063266"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146394-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250063266"
+        ],
+        "leaf_shape": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250063266"
+        ],
+        "flower_color": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250063266"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Capparis spinosa",
+      "family": "Capparaceae",
+      "common_name": {
+        "ar": "الشفلح (الكبر)",
+        "en": "Shafallah (Caper)"
+      },
+      "description": {
+        "ar": "شجيرة شائكة مفترشة، أوراقها بيضاوية إلى مستديرة، خضراء رمادية مائلة إلى الزرقة، وأزهارها بيضاء تتفتح مساءً وتذبل في الصباح التالي.",
+        "en": "A spiny, sprawling shrub with oval to round, grey-green, slightly bluish leaves. The white flowers open in the evening and wilt the next morning."
+      },
+      "native_habitat": {
+        "ar": "المنخفضات الطينية وضفاف الأودية وجوانب الطرق، من شرق جبال السراة والحجاز إلى شرق الجزيرة العربية، ومنها روضة خريم.",
+        "en": "Clay depressions, wadi banks and roadsides, from the eastern side of the Sarat and Hijaz mountains to the east of the Arabian Peninsula, including Rawdhat Khuraym."
+      },
+      "uses": {
+        "ar": "لبّ ثمرته الناضجة حلو ويأكله الناس.",
+        "en": "The sweet pulp of the ripe fruit is eaten."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "grey_green"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/capparis-spinosa.webp",
+        "image_type": "flower",
+        "photographer": "Ryan van Huyssteen",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/229668759",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.uaeflora.ae/plant/73",
+          "https://www.ksanature.com/plants/capparis_spinosa/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146789-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146789-1",
+          "https://www.uaeflora.ae/plant/73",
+          "https://www.ksanature.com/plants/capparis_spinosa/",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=200009171"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:146789-1",
+          "https://www.uaeflora.ae/plant/73"
+        ],
+        "leaf_shape": [
+          "https://www.ksanature.com/plants/capparis_spinosa/",
+          "https://www.uaeflora.ae/plant/73"
+        ],
+        "leaf_color": [
+          "https://www.ksanature.com/plants/capparis_spinosa/"
+        ],
+        "flower_color": [
+          "https://www.ksanature.com/plants/capparis_spinosa/",
+          "https://www.uaeflora.ae/plant/73",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=200009171"
+        ],
+        "habitat": [
+          "https://www.ksanature.com/plants/capparis_spinosa/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "native_habitat": [
+          "https://www.ksanature.com/plants/capparis_spinosa/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "uses": [
+          "https://www.ksanature.com/plants/capparis_spinosa/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Carissa spinarum",
+      "family": "Apocynaceae",
+      "common_name": {
+        "ar": "العرم (الشدن)",
+        "en": "Arm (Shadan)"
+      },
+      "description": {
+        "ar": "شجيرة شائكة يصل ارتفاعها إلى 3 أمتار، أوراقها جلدية خضراء بيضاوية إلى إهليلجية، وأزهارها بيضاء من الداخل ومحمرّة من الخارج.",
+        "en": "A thorny shrub up to 3 m tall with leathery green, oval to elliptic leaves. The flowers are white inside and reddish outside."
+      },
+      "native_habitat": {
+        "ar": "عسير والباحة والطائف، بين 400 و2000 متر.",
+        "en": "Asir, Al-Baha and Taif, between 400 and 2000 m."
+      },
+      "toxicity_information": {
+        "ar": "ثماره غير الناضجة سامة. لا تأكلها.",
+        "en": "The unripe fruits are poisonous. Do not eat them."
+      },
+      "uses": {
+        "ar": "يُستخدم سياجًا وعلفًا، ويرعاه النحل.",
+        "en": "Used for fencing and forage. Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "planting",
+          "months": [
+            10
+          ],
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/carissa-spinarum.webp",
+        "image_type": "flower",
+        "photographer": "mothe",
+        "license": "CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/138987162",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information"
+        ],
+        "plant_type": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information"
+        ],
+        "leaf_color": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx"
+        ],
+        "flower_color": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77756-1/general-information"
+        ],
+        "habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "native_habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "toxicity_information": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx"
+        ],
+        "uses": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Carissa-spinarum-L.aspx"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Cistanche tubulosa",
+      "family": "Orobanchaceae",
+      "common_name": {
+        "ar": "الذانون",
+        "en": "Dhanoon (Desert Hyacinth)"
+      },
+      "description": {
+        "ar": "عشبة معمّرة متطفلة لحمية ارتفاعها 20 إلى 60 سنتيمترًا، ليس فيها أجزاء خضراء، وأوراقها حراشف، وأزهارها صفراء بفصوص بنفسجية.",
+        "en": "A fleshy, parasitic perennial herb 20 to 60 cm tall with no green parts. Its leaves are scales, and the yellow flowers have purplish lobes."
+      },
+      "native_habitat": {
+        "ar": "رمال الدهناء، والأراضي الرملية والمالحة في المنطقة الشرقية وشواطئ الخليج العربي.",
+        "en": "The Dahna sands, and the sandy and saline ground of the Eastern Province and the Arabian Gulf shores."
+      },
+      "toxicity_information": {
+        "ar": "يُذكر أنه سام، وقد يسبب الإفراط في تناوله اضطرابًا في المعدة والأمعاء. لا تتناوله.",
+        "en": "It is said to be poisonous, and too much of it may upset the stomach and bowels. Do not take it by mouth."
+      },
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "scale"
+        ],
+        "flower_color": [
+          "yellow",
+          "purple"
+        ],
+        "habitat": [
+          "sands",
+          "coasts"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/cistanche-tubulosa.webp",
+        "image_type": "flower",
+        "photographer": "Rabah Al-Shammary",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/35566321",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.uaeflora.ae/plant/397"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:661974-1",
+          "https://www.uaeflora.ae/plant/397"
+        ],
+        "description": [
+          "https://www.uaeflora.ae/plant/397",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:661974-1",
+          "https://www.medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Cistanche-tubulosa",
+          "https://www.birdsofsaudiarabia.com/2013/02/desert-hyacinth-cistanche-tubulosa-ash.html"
+        ],
+        "plant_type": [
+          "https://www.uaeflora.ae/plant/397",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:661974-1"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/397",
+          "https://www.medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Cistanche-tubulosa"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/397",
+          "https://www.medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Cistanche-tubulosa"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/",
+          "https://www.birdsofsaudiarabia.com/2013/02/desert-hyacinth-cistanche-tubulosa-ash.html"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/",
+          "https://www.birdsofsaudiarabia.com/2013/02/desert-hyacinth-cistanche-tubulosa-ash.html"
+        ],
+        "toxicity_information": [
+          "https://www.enature.qa/specie/desert-hyacinth/",
+          "https://www.medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Cistanche-tubulosa"
+        ]
+      }
+    },
+    {
       "scientific_name": "Citrullus colocynthis",
       "family": "Cucurbitaceae",
       "common_name": {
@@ -518,6 +1309,99 @@
       }
     },
     {
+      "scientific_name": "Delonix elata",
+      "family": "Fabaceae",
+      "common_name": {
+        "ar": "الرنف",
+        "en": "Ranf"
+      },
+      "description": {
+        "ar": "شجرة ارتفاعها 2.5 إلى 15 مترًا، أوراقها مركّبة مرّتين، وبتلاتها بيضاء والعليا صفراء باهتة، ثم تتحول إلى المشمشي، وخيوط أسديتها حمراء.",
+        "en": "A tree 2.5 to 15 m tall with twice-compound leaves. The petals are white, the upper one pale yellow, and turn apricot with age. The stamens have red stalks."
+      },
+      "native_habitat": {
+        "ar": "جنوب غرب المملكة وغربها، ومنه سفوح عسير وجبل فيفاء.",
+        "en": "The southwest and west, including the slopes of Asir and Jabal Fayfa."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "tree"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/delonix-elata.webp",
+        "image_type": "flower",
+        "photographer": "Joey Bom",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/329476177",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information"
+        ],
+        "flower_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:491229-1/general-information"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
       "scientific_name": "Dodonaea viscosa subsp. angustifolia",
       "family": "Sapindaceae",
       "common_name": {
@@ -620,6 +1504,76 @@
         ],
         "uses": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Ficus palmata",
+      "family": "Moraceae",
+      "common_name": {
+        "ar": "الحماط",
+        "en": "Hamat (Wild Fig)"
+      },
+      "description": {
+        "ar": "شجيرة كبيرة أو شجرة صغيرة تسقط أوراقها، يصل ارتفاعها إلى 10 أمتار. أوراقها بيضاوية عريضة إلى مستديرة، ومفصّصة أحيانًا، وتينها أصفر أو بنفسجي.",
+        "en": "A large shrub or small tree up to 10 m tall that sheds its leaves. The leaves are broadly oval to round and sometimes lobed, and the figs are yellow or purple."
+      },
+      "native_habitat": {
+        "ar": "الجبال الغربية والجنوبية الغربية وأوديتها وسفوحها، وأجزاء من وسط المملكة.",
+        "en": "The western and southwestern mountains with their wadis and foothills, and parts of the center."
+      },
+      "traits": {
+        "plant_type": [
+          "tree",
+          "shrub"
+        ],
+        "leaf_shape": [
+          "oval",
+          "lobed"
+        ],
+        "habitat": [
+          "mountains",
+          "valleys"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/ficus-palmata.webp",
+        "image_type": "leaf",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/338896892",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853358-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=242422451"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853358-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=242422451"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:853358-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=242422451"
+        ],
+        "leaf_shape": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=242422451"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
         ]
       }
     },
@@ -768,6 +1722,109 @@
         ],
         "uses": [
           "https://www.enature.qa/specie/rimth/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Horwoodia dicksoniae",
+      "family": "Brassicaceae",
+      "common_name": {
+        "ar": "الخزامى",
+        "en": "Khuzama"
+      },
+      "description": {
+        "ar": "عشبة حولية عطرية ارتفاعها 15 إلى 40 سنتيمترًا، أوراقها بيضاوية إلى مستطيلة مسننة أو مفصّصة، وأزهارها بنفسجية، وثمرتها قرص مجنّح.",
+        "en": "A fragrant annual herb 15 to 40 cm tall with oval to oblong, toothed or lobed leaves, purple flowers and a winged, disc-shaped fruit."
+      },
+      "native_habitat": {
+        "ar": "الترب الرملية الضحلة والسهول في شمال المملكة ووسطها، ومنها اللبة والحجرة والطويل وسهول الدبدبة.",
+        "en": "Shallow sandy soils and plains in the north and center, including Al-Lubba, Al-Hajra, Al-Tawil and the Dibdibah plains."
+      },
+      "uses": {
+        "ar": "مرعى متوسط القيمة.",
+        "en": "Grazing of medium value."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "place": {
+            "ar": "وسط المملكة وشمالها",
+            "en": "central and northern Saudi Arabia"
+          },
+          "source": "https://www.nbat.site/en/khuzama/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "oval",
+          "lobed"
+        ],
+        "flower_color": [
+          "purple"
+        ],
+        "habitat": [
+          "plains",
+          "sands"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/horwoodia-dicksoniae.webp",
+        "image_type": "flower",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/217158858",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:285377-1",
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:285377-1",
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:285377-1",
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html"
+        ],
+        "leaf_shape": [
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html"
+        ],
+        "flower_color": [
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html"
+        ],
+        "habitat": [
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html",
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/"
+        ],
+        "native_habitat": [
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/",
+          "https://www.birdsofsaudiarabia.com/2017/03/horwoodia-dicksoniae-dibdibah-plains.html",
+          "https://www.nbat.site/en/khuzama/"
+        ],
+        "uses": [
+          "https://www.ksanature.com/plants/horwoodia_dicksoniae/"
+        ],
+        "seasons": [
+          "https://www.nbat.site/en/khuzama/"
         ]
       }
     },
@@ -1066,6 +2123,180 @@
       }
     },
     {
+      "scientific_name": "Leptadenia pyrotechnica",
+      "family": "Apocynaceae",
+      "common_name": {
+        "ar": "المرخ",
+        "en": "Markh"
+      },
+      "description": {
+        "ar": "شجيرة كثيفة ارتفاعها 1.5 إلى 3 أمتار، سيقانها خضراء، وأوراقها صغيرة ضيقة نادرًا ما تُرى، وأزهارها خضراء مصفرّة.",
+        "en": "A dense shrub 1.5 to 3 m tall with green stems. The small, narrow leaves are rarely seen, and the flowers are yellow-green."
+      },
+      "native_habitat": {
+        "ar": "سهول تهامة وأطراف الرمال العميقة.",
+        "en": "The Tihama plains and the edges of deep sands."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            11,
+            12
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "flower_color": [
+          "yellow",
+          "green"
+        ],
+        "habitat": [
+          "sands",
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/leptadenia-pyrotechnica.webp",
+        "image_type": "habit",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/221066534",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:98980-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://www.enature.qa/specie/burning-bush/"
+        ],
+        "description": [
+          "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica",
+          "https://www.enature.qa/specie/burning-bush/"
+        ],
+        "plant_type": [
+          "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica",
+          "https://www.enature.qa/specie/burning-bush/"
+        ],
+        "leaf_shape": [
+          "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica"
+        ],
+        "flower_color": [
+          "https://medicinalplants.doh.gov.ae/en/Encyclopedia-of-medicine-plant-of-UAE/Leptadenia-pyrotechnica"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Limonium axillare",
+      "family": "Plumbaginaceae",
+      "common_name": {
+        "ar": "القطف (الشليلة)",
+        "en": "Qataf (Sea Lavender)"
+      },
+      "description": {
+        "ar": "شجيرة صغيرة يصل ارتفاعها إلى 70 سنتيمترًا، أوراقها لحمية رمحية مقلوبة إلى ملعقية، خضراء رمادية، وأزهارها بنفسجية.",
+        "en": "A small shrub up to 70 cm tall with fleshy, greyish-green leaves, wider towards the tip, and purple flowers."
+      },
+      "native_habitat": {
+        "ar": "السبخات والأراضي الساحلية المالحة، وشواطئ جزر فرسان.",
+        "en": "Salt flats and saline coastal ground, and the shores of the Farasan Islands."
+      },
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "lanceolate"
+        ],
+        "leaf_color": [
+          "grey_green"
+        ],
+        "flower_color": [
+          "purple"
+        ],
+        "habitat": [
+          "coasts"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/limonium-axillare.webp",
+        "image_type": "flower",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/221818280",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.uaeflora.ae/plant/118"
+        ],
+        "family": [
+          "https://www.uaeflora.ae/plant/118"
+        ],
+        "description": [
+          "https://www.uaeflora.ae/plant/118",
+          "https://www.enature.qa/specie/sea-lavender/",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:686655-1"
+        ],
+        "plant_type": [
+          "https://www.uaeflora.ae/plant/118",
+          "https://www.enature.qa/specie/sea-lavender/",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:686655-1"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/118"
+        ],
+        "leaf_color": [
+          "https://www.uaeflora.ae/plant/118"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/118",
+          "https://www.enature.qa/specie/sea-lavender/"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ]
+      }
+    },
+    {
       "scientific_name": "Lycium shawii",
       "family": "Solanaceae",
       "common_name": {
@@ -1191,6 +2422,103 @@
       }
     },
     {
+      "scientific_name": "Maerua crassifolia",
+      "family": "Capparaceae",
+      "common_name": {
+        "ar": "السرح",
+        "en": "Sarh"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة صغيرة ارتفاعها 3 إلى 9 أمتار، أوراقها بيضاوية سميكة قليلًا، وأزهارها خضراء بلا بتلات.",
+        "en": "A shrub or small tree 3 to 9 m tall with oval, slightly fleshy leaves. The flowers are green and have no petals."
+      },
+      "native_habitat": {
+        "ar": "معظم مناطق المملكة، ومنها أودية الجبال الغربية وسفوحها.",
+        "en": "Most of the Kingdom, including the wadis and foothills of the western mountains."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            7,
+            8
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "tree",
+          "shrub"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "flower_color": [
+          "green"
+        ],
+        "habitat": [
+          "valleys",
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/maerua-crassifolia.webp",
+        "image_type": "habit",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/263447569",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220008027",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1/general-information"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220008027"
+        ],
+        "leaf_shape": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220008027",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:147674-1/general-information"
+        ],
+        "flower_color": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220008027"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
       "scientific_name": "Moringa peregrina",
       "family": "Moringaceae",
       "common_name": {
@@ -1292,6 +2620,108 @@
         ],
         "uses": [
           "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Ochradenus baccatus",
+      "family": "Resedaceae",
+      "common_name": {
+        "ar": "القرضي",
+        "en": "Qurdi"
+      },
+      "description": {
+        "ar": "شجيرة كثيرة الأغصان يصل ارتفاعها إلى 3 أمتار، أوراقها قليلة ضيقة كالخيوط، وأزهارها صفراء صغيرة في عناقيد طرفية.",
+        "en": "A many-branched shrub up to 3 m tall with few, thread-like leaves and small yellow flowers in spikes at the branch tips."
+      },
+      "native_habitat": {
+        "ar": "أودية الجبال الغربية وسفوحها، والسهول الصحراوية والروضات، وجزر فرسان.",
+        "en": "The wadis and foothills of the western mountains, desert plains, rawdhat and the Farasan Islands."
+      },
+      "uses": {
+        "ar": "مرعى جيد للماشية، وتأكل الطيور بذوره، ويرعاه النحل.",
+        "en": "Good forage for livestock. Birds eat its seeds, and honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5,
+            6
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "flower_color": [
+          "yellow"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/ochradenus-baccatus.webp",
+        "image_type": "habit",
+        "photographer": "Sam Kieschnick",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/202434604",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://www.uaeflora.ae/plant/125",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/"
+        ],
+        "family": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220009336"
+        ],
+        "description": [
+          "https://www.uaeflora.ae/plant/125",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220009336"
+        ],
+        "plant_type": [
+          "https://www.uaeflora.ae/plant/125",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/125",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=220009336",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/125",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://www.ksanature.com/plants/ochradenus_baccatus/"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "uses": [
+          "https://www.ksanature.com/plants/ochradenus_baccatus/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
           "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
         ]
       }
@@ -1471,6 +2901,202 @@
         ],
         "uses": [
           "https://www.enature.qa/specie/thamam/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Prosopis cineraria",
+      "family": "Fabaceae",
+      "common_name": {
+        "ar": "الغاف",
+        "en": "Ghaf"
+      },
+      "description": {
+        "ar": "شجرة أو شجيرة شائكة، أوراقها مركّبة مرّتين، وأزهارها صفراء.",
+        "en": "A prickly tree or shrub with twice-compound leaves and yellow flowers."
+      },
+      "native_habitat": {
+        "ar": "نبات محلي في المملكة، تلائمه مناطقها كلها عدا المرتفعات فوق 1000 متر. ينمو في المواقع الرملية وعلى ضفاف الأودية.",
+        "en": "Native to Saudi Arabia, and suited to all of it except highlands above 1000 m. It grows in sandy places and on wadi banks."
+      },
+      "traits": {
+        "plant_type": [
+          "tree",
+          "shrub"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "yellow"
+        ],
+        "habitat": [
+          "sands",
+          "valleys"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/prosopis-cineraria.webp",
+        "image_type": "habit",
+        "photographer": "Hopeland",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/234536837",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://www.uaeflora.ae/plant/17"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:515801-1"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:515801-1",
+          "https://www.uaeflora.ae/plant/17",
+          "https://apps.worldagroforestry.org/treedb/AFTPDFS/Prosopis_cineraria.PDF"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:515801-1",
+          "https://www.uaeflora.ae/plant/17",
+          "https://apps.worldagroforestry.org/treedb/AFTPDFS/Prosopis_cineraria.PDF"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/17"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/17",
+          "https://apps.worldagroforestry.org/treedb/AFTPDFS/Prosopis_cineraria.PDF"
+        ],
+        "habitat": [
+          "https://www.uaeflora.ae/plant/17"
+        ],
+        "native_habitat": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:515801-1",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://www.uaeflora.ae/plant/17"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Pulicaria undulata",
+      "family": "Asteraceae",
+      "common_name": {
+        "ar": "الجثجاث",
+        "en": "Jithjath"
+      },
+      "description": {
+        "ar": "عشبة معمّرة عطرية يصل ارتفاعها إلى 45 سنتيمترًا أو أكثر، أوراقها ضيقة قطنية رمادية خضراء، وأزهارها صفراء.",
+        "en": "An aromatic perennial herb up to 45 cm tall or more, with narrow, woolly, grey-green leaves and yellow flowers."
+      },
+      "native_habitat": {
+        "ar": "نجد، ومنها روضة خريم.",
+        "en": "Najd, including Rawdhat Khuraym."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            12,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "months": [
+            1,
+            2,
+            3
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "narrow"
+        ],
+        "leaf_color": [
+          "grey_green"
+        ],
+        "flower_color": [
+          "yellow"
+        ],
+        "habitat": [
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/pulicaria-undulata.webp",
+        "image_type": "habit",
+        "photographer": "Joey Bom",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/327717423",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.uaeflora.ae/plant/65"
+        ],
+        "family": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:240619-1/general-information"
+        ],
+        "description": [
+          "https://www.uaeflora.ae/plant/65",
+          "https://www.enature.qa/specie/mountain-tea/",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:240619-1/general-information"
+        ],
+        "plant_type": [
+          "https://www.uaeflora.ae/plant/65",
+          "https://www.enature.qa/specie/mountain-tea/",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:240619-1/general-information"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/65"
+        ],
+        "leaf_color": [
+          "https://www.uaeflora.ae/plant/65"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/65",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:240619-1/general-information"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
         ]
       }
     },
@@ -1662,6 +3288,286 @@
       }
     },
     {
+      "scientific_name": "Rosa abyssinica",
+      "family": "Rosaceae",
+      "common_name": {
+        "ar": "الورد البري (العبال)",
+        "en": "Wild Rose (Abal)"
+      },
+      "description": {
+        "ar": "شجيرة شائكة متسلقة غالبًا، أوراقها مركّبة من نحو 7 وريقات مسننة، وأزهارها بيضاء إلى صفراء باهتة.",
+        "en": "A prickly, often climbing shrub. Its leaves have about 7 toothed leaflets, and the flowers are white to pale yellow."
+      },
+      "native_habitat": {
+        "ar": "جبال السراة في الجنوب الغربي، ومنها عسير بين 1600 و2200 متر، وهو نادر.",
+        "en": "The Sarat Mountains in the southwest, including Asir between 1600 and 2200 m. It is rare."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "white",
+          "yellow"
+        ],
+        "habitat": [
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/rosa-abyssinica.webp",
+        "image_type": "flower",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/222051445",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information"
+        ],
+        "leaf_shape": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information"
+        ],
+        "flower_color": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:60463771-2/general-information"
+        ],
+        "habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/asir/"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://plantdiversityofsaudiarabia.info/asir/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Rumex nervosus",
+      "family": "Polygonaceae",
+      "common_name": {
+        "ar": "العثرب",
+        "en": "Ithrib"
+      },
+      "description": {
+        "ar": "شجيرة كثيرة التفرع يبلغ ارتفاعها نحو 1.8 متر، أوراقها رمحية أو مستطيلة، خضراء زاهية وملساء.",
+        "en": "A much-branched shrub about 1.8 m tall with smooth, bright green, lance-shaped or oblong leaves."
+      },
+      "native_habitat": {
+        "ar": "مرتفعات عسير بين 2200 و3100 متر، وجبال السروات.",
+        "en": "The Asir highlands between 2200 and 3100 m, and the Sarawat Mountains."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "lanceolate"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "habitat": [
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/rumex-nervosus.webp",
+        "image_type": "flower",
+        "photographer": "Philip Precey",
+        "license": "CC0 1.0",
+        "source_url": "https://www.inaturalist.org/observations/252180733",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:697339-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:697339-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:697339-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "leaf_shape": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "leaf_color": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/asir/",
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/asir/",
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC7647857"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Rumex vesicarius",
+      "family": "Polygonaceae",
+      "common_name": {
+        "ar": "الحميض",
+        "en": "Hummaid (Bladder Dock)"
+      },
+      "description": {
+        "ar": "عشبة حولية ارتفاعها 10 إلى 30 سنتيمترًا، أوراقها بيضاوية إلى مثلثة، وأزهارها محمرّة، ويتحول غلاف ثمارها من الأصفر المخضر إلى الوردي أو المحمر.",
+        "en": "An annual herb 10 to 30 cm tall with oval to triangular leaves and reddish flowers. The fruit covers turn from greenish yellow to pink or reddish."
+      },
+      "native_habitat": {
+        "ar": "مجاري المياه والسهول الداخلية والروضات والسفوح الشرقية للحجاز، والمواقع الصخرية.",
+        "en": "Waterways, inland plains, rawdhat, the eastern slopes of the Hijaz and rocky sites."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            2,
+            3,
+            4
+          ],
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "source": "https://www.arabnews.com/node/2605226/saudi-arabia"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "flower_color": [
+          "red"
+        ],
+        "habitat": [
+          "valleys",
+          "plains",
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/rumex-vesicarius.webp",
+        "image_type": "fruit",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/218414697",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.uaeflora.ae/plant/19"
+        ],
+        "family": [
+          "https://www.uaeflora.ae/plant/19"
+        ],
+        "description": [
+          "https://www.uaeflora.ae/plant/19",
+          "https://saudipedia.com/en/ruby-dock"
+        ],
+        "plant_type": [
+          "https://www.uaeflora.ae/plant/19",
+          "https://saudipedia.com/en/ruby-dock"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/19"
+        ],
+        "flower_color": [
+          "https://saudipedia.com/en/ruby-dock"
+        ],
+        "habitat": [
+          "https://saudipedia.com/en/ruby-dock",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "native_habitat": [
+          "https://saudipedia.com/en/ruby-dock",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "seasons": [
+          "https://www.arabnews.com/node/2605226/saudi-arabia"
+        ]
+      }
+    },
+    {
       "scientific_name": "Salvadora persica",
       "family": "Salvadoraceae",
       "common_name": {
@@ -1778,6 +3684,337 @@
       }
     },
     {
+      "scientific_name": "Senna italica",
+      "family": "Fabaceae",
+      "common_name": {
+        "ar": "العشرق",
+        "en": "Ishriq"
+      },
+      "description": {
+        "ar": "عشبة معمّرة أو شجيرة صغيرة ارتفاعها 40 إلى 80 سنتيمترًا، أوراقها مركّبة خضراء مغبرّة، وأزهارها صفراء.",
+        "en": "A perennial herb or small shrub 40 to 80 cm tall with compound, dusty green leaves and yellow flowers."
+      },
+      "native_habitat": {
+        "ar": "واسع الانتشار في المملكة، في السهول وبطون الأودية والحقول المهملة.",
+        "en": "Widespread in the Kingdom, on plains, in wadi beds and in abandoned fields."
+      },
+      "toxicity_information": {
+        "ar": "يعدّه بعض البدو سامًا للماشية.",
+        "en": "Some Bedouin consider it poisonous to livestock."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            4,
+            5,
+            11
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "herb",
+          "shrub"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "leaf_color": [
+          "grey_green"
+        ],
+        "flower_color": [
+          "yellow"
+        ],
+        "habitat": [
+          "plains",
+          "valleys"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/senna-italica.webp",
+        "image_type": "flower",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/220483708",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:518341-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions",
+          "https://www.uaeflora.ae/plant/688",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "plant_type": [
+          "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions",
+          "https://www.uaeflora.ae/plant/688",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "leaf_shape": [
+          "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions",
+          "https://www.uaeflora.ae/plant/688",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "leaf_color": [
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "flower_color": [
+          "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "habitat": [
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "native_habitat": [
+          "https://floraofksa.myspecies.info/taxonomy/term/368/descriptions",
+          "https://www.ksanature.com/plants/senna_italica/"
+        ],
+        "toxicity_information": [
+          "https://www.enature.qa/specie/senna/",
+          "https://www.uaeflora.ae/plant/688"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Tamarix aphylla",
+      "family": "Tamaricaceae",
+      "common_name": {
+        "ar": "الأثل",
+        "en": "Athel (Athl)"
+      },
+      "description": {
+        "ar": "شجرة دائمة الخضرة يبلغ ارتفاعها 6 إلى 15 مترًا، أوراقها صغيرة تغلّف الأغصان، وأزهارها وردية أو بيضاء.",
+        "en": "An evergreen tree 6 to 15 m tall. Its small leaves sheathe the twigs, and the flowers are pink or white."
+      },
+      "native_habitat": {
+        "ar": "معظم مناطق المملكة، في الأودية والسهول الرملية والمرتفعات، والتربة الرملية والطينية.",
+        "en": "Most of the Kingdom: valleys, sandy plains and highlands, on sandy and clay soils."
+      },
+      "uses": {
+        "ar": "مصدّ للرياح ومثبّت للكثبان، ويُستفاد من عسله.",
+        "en": "Planted as a windbreak and to hold dunes. It also gives honey."
+      },
+      "seasons": [
+        {
+          "kind": "planting",
+          "months": [
+            2
+          ],
+          "place": {
+            "ar": "المملكة",
+            "en": "Saudi Arabia"
+          },
+          "source": "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "tree"
+        ],
+        "leaf_shape": [
+          "scale"
+        ],
+        "flower_color": [
+          "pink",
+          "white"
+        ],
+        "habitat": [
+          "valleys",
+          "plains",
+          "mountains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/tamarix-aphylla.webp",
+        "image_type": "habit",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/221063696",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://www.uaeflora.ae/plant/664"
+        ],
+        "family": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://www.uaeflora.ae/plant/664"
+        ],
+        "description": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx",
+          "https://www.uaeflora.ae/plant/664",
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/"
+        ],
+        "plant_type": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx",
+          "https://www.uaeflora.ae/plant/664"
+        ],
+        "leaf_shape": [
+          "https://plantdiversityofsaudiarabia.info/deserts-in-saudi-arabia/",
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        ],
+        "flower_color": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx",
+          "https://www.uaeflora.ae/plant/664"
+        ],
+        "habitat": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        ],
+        "native_habitat": [
+          "https://mewa.gov.sa/en/Ministry/Agencies/EnvironmentAgency/Topics/Pages/120124124.aspx",
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        ],
+        "uses": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        ],
+        "seasons": [
+          "https://ncvc.gov.sa/en/digitalKnowledge/PlantDiversity/Pages/Tamarix-aphylla.aspx"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Vachellia gerrardi",
+      "family": "Fabaceae",
+      "common_name": {
+        "ar": "الطلح",
+        "en": "Talh"
+      },
+      "description": {
+        "ar": "شجيرة أو شجرة يصل ارتفاعها إلى 15 مترًا، أوراقها مركّبة مرّتين، وأزهارها رؤوس كروية كريمية اللون.",
+        "en": "A shrub or tree up to 15 m tall with twice-compound leaves and round, cream-colored flower heads."
+      },
+      "native_habitat": {
+        "ar": "الأودية الكبيرة والروضات، ومنها روضة خريم شمال شرق الرياض.",
+        "en": "Large valleys and rawdhat, including Rawdhat Khuraym northeast of Riyadh."
+      },
+      "uses": {
+        "ar": "يرعاه النحل.",
+        "en": "Honey bees forage on it."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "place": {
+            "ar": "الباحة",
+            "en": "Al-Baha"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        },
+        {
+          "kind": "flowering",
+          "months": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "tree",
+          "shrub"
+        ],
+        "leaf_shape": [
+          "compound"
+        ],
+        "flower_color": [
+          "white"
+        ],
+        "habitat": [
+          "valleys",
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/vachellia-gerrardi.webp",
+        "image_type": "habit",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/258811243",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77089274-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "description": [
+          "https://apps.worldagroforestry.org/usefultrees/pdflib/Acacia_gerrardii_UGA.pdf",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77089274-1"
+        ],
+        "plant_type": [
+          "https://apps.worldagroforestry.org/usefultrees/pdflib/Acacia_gerrardii_UGA.pdf",
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77089274-1"
+        ],
+        "leaf_shape": [
+          "https://apps.worldagroforestry.org/usefultrees/pdflib/Acacia_gerrardii_UGA.pdf"
+        ],
+        "flower_color": [
+          "https://apps.worldagroforestry.org/usefultrees/pdflib/Acacia_gerrardii_UGA.pdf"
+        ],
+        "habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "native_habitat": [
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "uses": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC10058344/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ]
+      }
+    },
+    {
       "scientific_name": "Vachellia tortilis",
       "family": "Fabaceae",
       "common_name": {
@@ -1875,6 +4112,230 @@
         ],
         "uses": [
           "https://pza.sanbi.org/node/9642"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Zilla spinosa",
+      "family": "Brassicaceae",
+      "common_name": {
+        "ar": "السلة (الشبرم)",
+        "en": "Silla (Shubrum)"
+      },
+      "description": {
+        "ar": "شجيرة شائكة كثيرة التفرع يصل ارتفاعها إلى نحو 70 سنتيمترًا، أوراقها السفلى مفصّصة وتسقط مبكرًا، وأزهارها وردية إلى بنفسجية.",
+        "en": "A spiny, much-branched shrub up to about 70 cm tall. The lower leaves are lobed and fall early, and the flowers are pink to purple."
+      },
+      "native_habitat": {
+        "ar": "الأودية والسهول الصحراوية والروضات ورمال النفود والدهناء، وينتشر في شمال المملكة.",
+        "en": "Valleys, desert plains, rawdhat and the Nefud and Dahna sands. It is widespread in the north."
+      },
+      "uses": {
+        "ar": "مرعى للإبل.",
+        "en": "Grazed by camels."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        },
+        {
+          "kind": "flowering",
+          "months": [
+            2,
+            3
+          ],
+          "place": {
+            "ar": "شمال المملكة",
+            "en": "northern Saudi Arabia"
+          },
+          "source": "https://www.ksanature.com/plants/zilla_spinosa/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub"
+        ],
+        "leaf_shape": [
+          "lobed"
+        ],
+        "flower_color": [
+          "pink",
+          "purple"
+        ],
+        "habitat": [
+          "valleys",
+          "plains",
+          "sands"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/zilla-spinosa.webp",
+        "image_type": "habit",
+        "photographer": "Mahomed Desai",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/338088886",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291161-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291161-1",
+          "https://www.uaeflora.ae/plant/484",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:291161-1",
+          "https://www.uaeflora.ae/plant/484",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/484",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/484",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "habitat": [
+          "https://www.ksanature.com/plants/zilla_spinosa/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf"
+        ],
+        "native_habitat": [
+          "https://www.ksanature.com/plants/zilla_spinosa/",
+          "https://faculty.ksu.edu.sa/sites/default/files/345.pdf",
+          "https://plantdiversityofsaudiarabia.info/vegetation/"
+        ],
+        "uses": [
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/",
+          "https://www.ksanature.com/plants/zilla_spinosa/"
+        ]
+      }
+    },
+    {
+      "scientific_name": "Ziziphus nummularia",
+      "family": "Rhamnaceae",
+      "common_name": {
+        "ar": "السدر البري",
+        "en": "Wild Sidr"
+      },
+      "description": {
+        "ar": "شجيرة شائكة كثيفة أو شجرة، يبلغ ارتفاعها نحو مترين، أوراقها بيضاوية إلى مستديرة خضراء داكنة من أعلى، وأزهارها خضراء مصفرّة.",
+        "en": "A spiny, bushy shrub or tree about 2 m tall with oval to round leaves, dark green above, and yellowish-green flowers."
+      },
+      "native_habitat": {
+        "ar": "نجد، ومنها روضة خريم، ومحافظات كثيرة في المنطقة الشرقية.",
+        "en": "Najd, including Rawdhat Khuraym, and many governorates of the Eastern Province."
+      },
+      "uses": {
+        "ar": "ثماره حلوة تؤكل.",
+        "en": "The sweet fruit is eaten."
+      },
+      "seasons": [
+        {
+          "kind": "flowering",
+          "months": [
+            6,
+            7
+          ],
+          "place": {
+            "ar": "روضة خريم شمال شرق الرياض",
+            "en": "Rawdhat Khuraym, northeast of Riyadh"
+          },
+          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        }
+      ],
+      "traits": {
+        "plant_type": [
+          "shrub",
+          "tree"
+        ],
+        "leaf_shape": [
+          "oval"
+        ],
+        "leaf_color": [
+          "green"
+        ],
+        "flower_color": [
+          "yellow",
+          "green"
+        ],
+        "habitat": [
+          "plains"
+        ]
+      },
+      "image": {
+        "image_url": "/photos/ziziphus-nummularia.webp",
+        "image_type": "leaf",
+        "photographer": "Chase Mathey",
+        "license": "CC BY 4.0",
+        "source_url": "https://www.inaturalist.org/observations/244164873",
+        "attribution": "Resized and cropped"
+      },
+      "sources": {
+        "common_name": [
+          "https://plantdiversityofsaudiarabia.info/%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA%D8%A7%D8%AA/",
+          "https://www.mewa.gov.sa/shareddata/SeedsSeedlingsCenter/CatalogsReferencesResearch/Sidr.pdf"
+        ],
+        "family": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:20010326-1",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "description": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:20010326-1",
+          "https://www.uaeflora.ae/plant/127",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250075386"
+        ],
+        "plant_type": [
+          "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:20010326-1",
+          "https://www.uaeflora.ae/plant/127"
+        ],
+        "leaf_shape": [
+          "https://www.uaeflora.ae/plant/127",
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250075386"
+        ],
+        "leaf_color": [
+          "http://www.efloras.org/florataxon.aspx?flora_id=5&taxon_id=250075386"
+        ],
+        "flower_color": [
+          "https://www.uaeflora.ae/plant/127"
+        ],
+        "habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
+        ],
+        "native_habitat": [
+          "https://plantdiversityofsaudiarabia.info/vegetation/",
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/",
+          "https://www.mewa.gov.sa/shareddata/SeedsSeedlingsCenter/CatalogsReferencesResearch/Sidr.pdf"
+        ],
+        "uses": [
+          "https://www.enature.qa/specie/kenar/"
+        ],
+        "seasons": [
+          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13374360/"
         ]
       }
     },

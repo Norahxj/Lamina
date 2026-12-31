@@ -221,7 +221,7 @@ web app, then load the catalog again.
 
 ## Sourced plants
 
-[catalog/plants.json](catalog/plants.json) holds the 19 sourced plants with their
+[catalog/plants.json](catalog/plants.json) holds the 43 sourced plants with their
 Arabic and English text, filter values, seasons, photo credit and sources. After revision
 `0004`, and once the matching backend, Worker and web app are deployed, load it with:
 
