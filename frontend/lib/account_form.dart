@@ -91,9 +91,11 @@ class AccountPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       body: LandPage(
         land: landOf('sands'),
         maxWidth: 480,
+        share: 0.38,
         bar: Row(
           children: [
             if (back != null) BackButton(color: Palette.white, onPressed: back),
@@ -105,7 +107,10 @@ class AccountPage extends StatelessWidget {
         note: Text(note),
         body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
+          children: [
+            ...children,
+            SizedBox(height: MediaQuery.viewInsetsOf(context).bottom),
+          ],
         ),
       ),
     );
@@ -141,6 +146,7 @@ class EmailField extends StatelessWidget {
     return TextFormField(
       controller: controller,
       focusNode: focus,
+      scrollPadding: keyboardScrollPadding(context),
       style: const TextStyle(color: Palette.ink),
       textDirection: TextDirection.ltr,
       keyboardType: TextInputType.emailAddress,
@@ -184,6 +190,7 @@ class _PasswordFieldState extends State<PasswordField> {
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focus,
+      scrollPadding: keyboardScrollPadding(context),
       style: const TextStyle(color: Palette.ink),
       textDirection: TextDirection.ltr,
       obscureText: !visible,

@@ -78,25 +78,36 @@ class PageHeading extends StatelessWidget {
   );
 }
 
+EdgeInsets keyboardScrollPadding(BuildContext context) =>
+    const EdgeInsets.all(20) + MediaQuery.viewInsetsOf(context);
+
 class PlantSearch extends StatelessWidget {
-  const PlantSearch({super.key, required this.open});
-  final VoidCallback open;
+  const PlantSearch({super.key, required this.search});
+  final ValueChanged<String> search;
+
   @override
-  Widget build(BuildContext context) => Panel(
-    onTap: open,
-    child: Row(
-      children: [
-        const Icon(Icons.search, color: Palette.green),
-        const SizedBox(width: Space.sm),
-        Expanded(
-          child: Text(
-            Strings.of(context).search,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    OutlineInputBorder border(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(Space.radius),
+      borderSide: BorderSide(color: color, width: 2),
+    );
+    return TextField(
+      textInputAction: TextInputAction.search,
+      onSubmitted: search,
+      scrollPadding: keyboardScrollPadding(context),
+      decoration: InputDecoration(
+        hintText: Strings.of(context).search,
+        hintStyle: Theme.of(context).textTheme.bodyLarge,
+        hintMaxLines: 2,
+        filled: true,
+        fillColor: Palette.white,
+        contentPadding: const EdgeInsets.symmetric(vertical: Space.lg),
+        enabledBorder: border(Palette.white),
+        focusedBorder: border(Palette.green),
+        prefixIcon: const Icon(Icons.search, color: Palette.green),
+      ),
+    );
+  }
 }
 
 class IdentifyButton extends StatelessWidget {

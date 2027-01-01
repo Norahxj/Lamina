@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
@@ -113,6 +114,7 @@ class _IdentifyPageState extends State<IdentifyPage> {
   bool invalid = false;
 
   Future<void> pick(ImageSource source) async {
+    if (picking) return;
     setState(() => picking = true);
     Uint8List? bytes;
     var failed = false;
@@ -140,6 +142,7 @@ class _IdentifyPageState extends State<IdentifyPage> {
   }
 
   void identify() => setState(() {
+    if (picking) return;
     final language = Strings.of(context).localeName;
     request = widget.identifier(photo!, language)..ignore();
   });
@@ -149,10 +152,7 @@ class _IdentifyPageState extends State<IdentifyPage> {
     final s = Strings.of(context);
     final photo = this.photo;
     final request = this.request;
-    final pickers = _PhotoButtons(
-      pick: picking ? null : pick,
-      again: photo != null,
-    );
+    final pickers = _PhotoButtons(pick: pick, again: photo != null);
     return Scaffold(
       body: LandPage(
         land: landOf('plains'),
@@ -174,7 +174,7 @@ class _IdentifyPageState extends State<IdentifyPage> {
             style: FilledButton.styleFrom(
               minimumSize: const Size(double.infinity, 56),
             ),
-            onPressed: picking ? null : identify,
+            onPressed: identify,
             icon: const Icon(Icons.search),
             label: Text(s.identifyAction),
           ),
@@ -204,13 +204,12 @@ class _IdentifyPageState extends State<IdentifyPage> {
 
 class _PhotoButtons extends StatelessWidget {
   const _PhotoButtons({required this.pick, required this.again});
-  final ValueChanged<ImageSource>? pick;
+  final ValueChanged<ImageSource> pick;
   final bool again;
 
   @override
   Widget build(BuildContext context) {
     final s = Strings.of(context);
-    final pick = this.pick;
     const size = Size(48, 56);
     return CardRows(
       [
@@ -220,25 +219,44 @@ class _PhotoButtons extends StatelessWidget {
             backgroundColor: again ? Palette.sage : Palette.green,
             foregroundColor: again ? Palette.ink : Palette.white,
           ),
-          onPressed: pick == null ? null : () => pick(ImageSource.camera),
+          onPressed: () => pick(ImageSource.camera),
           icon: const Icon(Icons.photo_camera_outlined),
           label: Text(again ? s.retakePhoto : s.takePhoto),
         ),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(
-            minimumSize: size,
-            backgroundColor: again ? Palette.sage : Palette.white,
-            foregroundColor: Palette.ink,
+        _PhotoMenuAnchor(
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: size,
+              backgroundColor: again ? Palette.sage : Palette.white,
+              foregroundColor: Palette.ink,
+            ),
+            onPressed: () => pick(ImageSource.gallery),
+            icon: const Icon(Icons.photo_library_outlined),
+            label: Text(s.choosePhoto),
           ),
-          onPressed: pick == null ? null : () => pick(ImageSource.gallery),
-          icon: const Icon(Icons.photo_library_outlined),
-          label: Text(s.choosePhoto),
         ),
       ],
       columns: MediaQuery.textScalerOf(context).scale(16) > 22 ? 1 : 2,
       gap: Space.sm,
     );
   }
+}
+
+class _PhotoMenuAnchor extends StatelessWidget {
+  const _PhotoMenuAnchor({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.passthrough,
+    children: [
+      if (kIsWeb)
+        Positioned.fill(
+          child: HtmlElementView.fromTagName(tagName: 'div', isVisible: false),
+        ),
+      child,
+    ],
+  );
 }
 
 class _Tips extends StatelessWidget {

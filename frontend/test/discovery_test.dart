@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
 import 'package:lamina/details.dart';
+import 'package:lamina/discovery.dart';
 import 'package:lamina/identify.dart';
 import 'package:lamina/land_page.dart';
 import 'package:lamina/main.dart';
@@ -255,14 +256,14 @@ void main() {
     f.offline = true;
     await start(tester, width: 1440);
     for (final icon in [Icons.search, Icons.tune]) {
-      await tap(tester, find.byIcon(icon).last);
+      await tap(tester, find.byIcon(icon).first);
       expect(tester.getTopLeft(find.byType(LandPage)), Offset.zero);
     }
   });
 
   testWidgets('cards add the English name to the Arabic one', (tester) async {
     await start(tester);
-    await tap(tester, find.byType(PlantSearch));
+    await tap(tester, find.text('استكشف'));
     final card = find.byType(PlantCard);
     Finder onCard(String name) =>
         find.descendant(of: card, matching: find.text(name));
@@ -325,7 +326,7 @@ void main() {
       f.count = 3;
       await start(tester, width: width);
       final cards = find.byType(PlantCard);
-      await tap(tester, find.byType(PlantSearch));
+      await tap(tester, find.text('استكشف'));
       for (final locale in ['ar', 'en']) {
         if (locale == 'en') await tap(tester, find.byTooltip('English'));
         expect(cards, findsNWidgets(3));
@@ -531,9 +532,65 @@ void main() {
     expect(find.byTooltip('العربية'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pumpAndSettle();
-    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.testTextInput.receiveAction(TextInputAction.search);
     await tester.pumpAndSettle();
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(Explore), findsOneWidget);
+  });
+
+  testWidgets('typing on Home stays there until the search is sent', (
+    tester,
+  ) async {
+    await start(tester);
+    tester.view.physicalSize = const Size(414, 852);
+    await tester.pumpAndSettle();
+    final field = find.byType(TextField);
+    final place = tester.getRect(field);
+    await tester.tap(field);
+    await tester.pump();
+    tester.view.viewInsets = const FakeViewPadding(bottom: 364);
+    await tester.pumpAndSettle();
+    expect(find.byType(Explore), findsNothing);
+    expect(tester.getRect(field), place);
+
+    await tester.enterText(field, ' اختبار ');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(f.requests.last.queryParameters, {'lang': 'ar', 'search': 'اختبار'});
+    expect(tester.widget<TextField>(field).controller!.text, 'اختبار');
+    final explorePlace = tester.getRect(field);
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await tester.pumpAndSettle();
+    expect(tester.getRect(field), explorePlace);
+  });
+
+  testWidgets('a short screen keeps the focused search above the keyboard', (
+    tester,
+  ) async {
+    await start(tester);
+    tester.view.physicalSize = const Size(896, 414);
+    await tester.pumpAndSettle();
+    for (final page in ['الرئيسية', 'استكشف']) {
+      await tap(tester, find.text(page).last);
+      await tester.tap(find.byType(TextField));
+      await tester.pump();
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.byType(TextField)).bottom,
+        lessThan(414 - 200),
+      );
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('an empty search on Home shows every plant', (tester) async {
+    await start(tester);
+    await tester.tap(find.byType(PlantSearch));
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(f.requests.last.queryParameters, {'lang': 'ar'});
+    expect(find.byType(PlantCard), findsOneWidget);
   });
 
   testWidgets('a plant in the walk handles missing details and retries', (
