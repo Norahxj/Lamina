@@ -40,6 +40,7 @@ Candidate guess({
 
 class FakePicker extends ImagePickerPlatform {
   Uint8List? next = png;
+  Completer<void>? pause;
   final sources = <ImageSource>[];
 
   @override
@@ -48,6 +49,7 @@ class FakePicker extends ImagePickerPlatform {
     ImagePickerOptions options = const ImagePickerOptions(),
   }) async {
     sources.add(source);
+    await pause?.future;
     final bytes = next;
     return bytes == null ? null : XFile.fromData(bytes);
   }
@@ -170,6 +172,44 @@ void main() {
     picker.next = null;
     await pick(tester, 'اختيار صورة');
     expect(find.bySemanticsLabel('الصورة التي اخترتها'), findsOneWidget);
+  });
+
+  testWidgets('buttons stay visible and wait while a photo is chosen', (
+    tester,
+  ) async {
+    final sent = <Uint8List>[];
+    await openPage(tester, (photo, _) async {
+      sent.add(photo);
+      return [];
+    });
+    Finder button(String label) => find.widgetWithText(FilledButton, label);
+    bool enabled(String label) =>
+        tester.widget<FilledButton>(button(label)).enabled;
+
+    await pick(tester, 'اختيار صورة');
+    picker.pause = Completer();
+    await pick(tester, 'اختيار صورة');
+    expect(picker.sources, hasLength(2));
+    for (final label in [
+      'التقاط صورة أخرى',
+      'اختيار صورة',
+      'تعرّف على النبات',
+    ]) {
+      expect(enabled(label), isTrue);
+      await pick(tester, label);
+    }
+    expect(picker.sources, hasLength(2));
+    expect(sent, isEmpty);
+
+    picker.next = Uint8List.fromList([...png, 0]);
+    await tester.runAsync(() async {
+      picker.pause!.complete();
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    });
+    await tester.pumpAndSettle();
+    await tester.tap(button('تعرّف على النبات'));
+    await tester.pumpAndSettle();
+    expect(sent, [picker.next]);
   });
 
   testWidgets('failure, retry, ranked candidates and a new photo', (
