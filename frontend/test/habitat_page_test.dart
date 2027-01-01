@@ -250,9 +250,9 @@ void main() {
       tester.view.physicalSize = size;
       for (final language in ['English', 'العربية']) {
         for (final icon in [
-          Icons.search,
           Icons.tune,
           Icons.menu_book_outlined,
+          Icons.search,
         ]) {
           await tester.tap(find.byIcon(icon).last);
           await tester.pumpAndSettle();

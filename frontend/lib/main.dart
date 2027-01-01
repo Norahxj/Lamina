@@ -55,7 +55,7 @@ class _LaminaState extends State<Lamina> {
   late final catalog = widget.catalog ?? Catalog(client);
   bool arabic = true;
   PageTab tab = PageTab.home;
-  bool searching = false;
+  String query = '';
   Future<List<Plant>>? plants;
 
   void refresh() {
@@ -70,12 +70,12 @@ class _LaminaState extends State<Lamina> {
 
   void select(PageTab value) => setState(() {
     tab = value;
-    searching = false;
+    query = '';
   });
 
-  void search() => setState(() {
+  void search(String text) => setState(() {
     tab = PageTab.explore;
-    searching = true;
+    query = text.trim();
   });
 
   void toggle() => setState(() {
@@ -206,7 +206,7 @@ class _LaminaState extends State<Lamina> {
           catalog: catalog,
           open: open,
           identify: identify,
-          autofocus: searching,
+          query: query,
         ),
         PageTab.traits => TraitSearch(
           bar: header,
@@ -224,6 +224,7 @@ class _LaminaState extends State<Lamina> {
           if (!didPop) select(PageTab.home);
         },
         child: Scaffold(
+          resizeToAvoidBottomInset: tab != PageTab.home,
           body: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

@@ -25,7 +25,7 @@ class Home extends StatefulWidget {
   final Widget header;
   final Future<List<Plant>> plants;
   final VoidCallback retry;
-  final VoidCallback search;
+  final ValueChanged<String> search;
   final VoidCallback identify;
   final ValueChanged<Plant> open;
   final ValueChanged<String> openLand;
@@ -275,7 +275,7 @@ class _Scene extends StatelessWidget {
 
 class _Question extends StatelessWidget {
   const _Question({required this.search, required this.identify});
-  final VoidCallback search;
+  final ValueChanged<String> search;
   final VoidCallback identify;
 
   @override
@@ -303,7 +303,7 @@ class _Question extends StatelessWidget {
             child: Row(
               spacing: Space.sm,
               children: [
-                Expanded(child: PlantSearch(open: search)),
+                Expanded(child: PlantSearch(search: search)),
                 IdentifyButton(identify),
               ],
             ),

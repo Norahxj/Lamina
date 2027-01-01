@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
+import 'package:lamina/discovery.dart';
 import 'package:lamina/land_strip.dart';
 import 'package:lamina/main.dart';
 
@@ -188,11 +189,15 @@ void main() {
         words.hitTestable().evaluate(),
         hasLength(words.evaluate().length),
       );
+      if (place.findAncestorWidgetOfExactType<PlantSearch>() != null) {
+        reached.add('search');
+        continue;
+      }
       if (words.evaluate().isEmpty) continue;
       reached.add(tester.widget<Text>(words.last).data!);
     }
     expect(reached.where((words) => !words.startsWith('الصورة')), [
-      'ابحث عن نبات باسمه…',
+      'search',
       'الأراك',
       'عرض الكل',
       'العرعر',
@@ -235,7 +240,7 @@ void main() {
     expect(find.text('قريبًا'), findsOneWidget);
     await tester.tap(find.text('استكشف النباتات'));
     await tester.pumpAndSettle();
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(Explore), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.byType(PlantSearch), findsOneWidget);

@@ -13,10 +13,10 @@ class Explore extends StatefulWidget {
     required this.catalog,
     required this.open,
     required this.identify,
-    required this.autofocus,
+    required this.query,
   });
   final Widget bar;
-  final bool autofocus;
+  final String query;
   final Catalog catalog;
   final ValueChanged<Plant> open;
   final VoidCallback identify;
@@ -25,8 +25,8 @@ class Explore extends StatefulWidget {
 }
 
 class _ExploreState extends State<Explore> {
-  final controller = TextEditingController();
-  String query = '';
+  late final controller = TextEditingController(text: widget.query);
+  late String query = widget.query;
   void search() => setState(() => query = controller.text.trim());
   void clear() {
     controller.clear();
@@ -55,7 +55,6 @@ class _ExploreState extends State<Explore> {
               valueListenable: controller,
               builder: (context, value, _) => TextField(
                 controller: controller,
-                autofocus: widget.autofocus,
                 textInputAction: TextInputAction.search,
                 onSubmitted: (_) => search(),
                 onChanged: (text) {
