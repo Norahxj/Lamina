@@ -78,6 +78,9 @@ class PageHeading extends StatelessWidget {
   );
 }
 
+EdgeInsets keyboardScrollPadding(BuildContext context) =>
+    const EdgeInsets.all(20) + MediaQuery.viewInsetsOf(context);
+
 class PlantSearch extends StatelessWidget {
   const PlantSearch({super.key, required this.open});
   final VoidCallback open;

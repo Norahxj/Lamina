@@ -283,6 +283,63 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the sign-in page stays still when the keyboard opens', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(414, 852);
+    addTearDown(tester.view.reset);
+    await open(tester);
+    final title = find.text('تسجيل الدخول').first;
+    List<double> places() => [
+      for (final part in [title, email, password]) tester.getTopLeft(part).dy,
+    ];
+    final before = places();
+    for (final field in [email, password]) {
+      await tester.tap(field);
+      await tester.pump();
+      tester.view.viewInsets = const FakeViewPadding(bottom: 364);
+      await tester.pumpAndSettle();
+      expect(places(), before);
+      expect(tester.getBottomLeft(field).dy, lessThan(852 - 364));
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await tester.pumpAndSettle();
+    }
+  });
+
+  for (final (size, keyboard, textScale) in const [
+    (Size(375, 647), 300.0, 1.0),
+    (Size(320, 548), 260.0, 2.0),
+  ]) {
+    testWidgets('the keyboard never covers a focused field at $size', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await open(tester);
+      final keyboardTop = size.height - keyboard;
+      for (final field in [email, password]) {
+        await tap(tester, field);
+        tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
+        await tester.pumpAndSettle();
+        expect(tester.getBottomLeft(field).dy, lessThan(keyboardTop));
+      }
+      await tester.ensureVisible(button('تسجيل الدخول'));
+      await tester.drag(
+        find.byType(SingleChildScrollView).first,
+        const Offset(0, -1000),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.getBottomLeft(button('تسجيل الدخول')).dy,
+        lessThan(keyboardTop),
+      );
+    });
+  }
+
   test('Firebase codes map to messages a person can act on', () {
     expect(accountError('user-not-found'), AccountError.wrongCredentials);
     expect(accountError('invalid-credential'), AccountError.wrongCredentials);
