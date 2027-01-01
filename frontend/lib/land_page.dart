@@ -246,8 +246,9 @@ class _Words extends StatelessWidget {
     builder: (context, box) {
       final title = page.title;
       final note = page.note;
-      final grandSize = (box.maxWidth * 0.18).clamp(54.0, 116.0);
-      final size = (box.maxWidth * 0.105).clamp(28.0, 52.0);
+      final size = page.grand
+          ? (box.maxWidth * 0.18).clamp(54.0, 116.0)
+          : (box.maxWidth * 0.105).clamp(28.0, 52.0);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -260,7 +261,7 @@ class _Words extends StatelessWidget {
                       child: Text(
                         title,
                         textScaler: TextScaler.noScaling,
-                        style: landTitle(grandSize),
+                        style: landTitle(size),
                       ),
                     )
                   : Text(
@@ -272,11 +273,14 @@ class _Words extends StatelessWidget {
                     ),
             ),
           if (note != null)
-            DefaultTextStyle(
-              style: Theme.of(
-                context,
-              ).textTheme.bodyLarge!.copyWith(color: Palette.white),
-              child: note,
+            Padding(
+              padding: EdgeInsets.only(top: size * 0.2),
+              child: DefaultTextStyle(
+                style: Theme.of(
+                  context,
+                ).textTheme.bodyLarge!.copyWith(color: Palette.white),
+                child: note,
+              ),
             ),
           if (page.action case final Widget action)
             Padding(

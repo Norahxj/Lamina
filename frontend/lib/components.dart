@@ -318,6 +318,7 @@ class CatalogStatus extends StatelessWidget {
     liveRegion: true,
     child: Panel(
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         spacing: Space.sm,
         children: [
           if (loading)
