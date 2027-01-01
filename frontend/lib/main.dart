@@ -205,6 +205,7 @@ class _LaminaState extends State<Lamina> {
           bar: header,
           catalog: catalog,
           open: open,
+          identify: identify,
           autofocus: searching,
         ),
         PageTab.traits => TraitSearch(

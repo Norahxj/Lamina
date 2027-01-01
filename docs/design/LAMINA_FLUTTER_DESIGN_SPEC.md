@@ -66,7 +66,7 @@ Every other page opens with a shorter view of one land, built by `LandPage`:
 
 ### B. Explore — balanced
 
-The search field sits in the photo. Search by plant name, optional type chips only when supported by the data, responsive plant-card grid, loading/empty/error states and tap-through to plant details. No fake result counts; use actual API count. On absent images use an elegant leaf placeholder rather than an unrelated plant picture.
+The search field sits in the photo, with the same light gold photo-identification button beside it as on Home. Search by plant name, optional type chips only when supported by the data, responsive plant-card grid, loading/empty/error states and tap-through to plant details. No fake result counts; use actual API count. On absent images use an elegant leaf placeholder rather than an unrelated plant picture.
 
 ### C. Trait Search — balanced
 

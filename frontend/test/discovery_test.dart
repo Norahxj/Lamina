@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:lamina/catalog.dart';
 import 'package:lamina/components.dart';
 import 'package:lamina/details.dart';
+import 'package:lamina/identify.dart';
 import 'package:lamina/land_page.dart';
 import 'package:lamina/main.dart';
 import 'package:url_launcher/link.dart';
@@ -230,6 +231,22 @@ void main() {
     await tap(tester, find.text('Try again'));
     expect(find.text('Results: 1'), findsOneWidget);
     expect(f.requests.last.queryParameters, {'lang': 'en'});
+  });
+
+  testWidgets('photo identification opens from Explore and keeps the search', (
+    tester,
+  ) async {
+    await start(tester);
+    await tap(tester, find.byType(PlantSearch));
+    await tester.enterText(find.byType(TextField), 'none');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('لا توجد نتائج'), findsOneWidget);
+    await tap(tester, find.byTooltip('التعرّف على نبات بصورة'));
+    expect(find.byType(IdentifyPage), findsOneWidget);
+    await tap(tester, find.byType(BackButton));
+    expect(find.byType(IdentifyPage), findsNothing);
+    expect(find.text('none'), findsOneWidget);
   });
 
   testWidgets('a short page starts at the top of a wide screen', (

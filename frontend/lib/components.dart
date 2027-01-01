@@ -99,6 +99,26 @@ class PlantSearch extends StatelessWidget {
   );
 }
 
+class IdentifyButton extends StatelessWidget {
+  const IdentifyButton(this.open, {super.key});
+  final VoidCallback open;
+
+  @override
+  Widget build(BuildContext context) => IconButton.filled(
+    tooltip: Strings.of(context).identify,
+    onPressed: open,
+    style: IconButton.styleFrom(
+      minimumSize: const Size.square(56),
+      backgroundColor: Palette.butter,
+      foregroundColor: Palette.green,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(Space.radius),
+      ),
+    ),
+    icon: const Icon(Icons.photo_camera_outlined),
+  );
+}
+
 /// Equal-height rows that grow with their text and keep the last card aligned.
 class CardRows extends StatelessWidget {
   const CardRows(
